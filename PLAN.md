@@ -22,9 +22,11 @@ the published output.
 - D-03 Names, credentials and legal details stay `TODO_OWNER` and are hidden
   from visible pages until supplied.
 - D-04 No analytics, cookies or third-party scripts.
-- D-05 Root-relative assets and extensionless internal links. Preview through
-  `node scripts/serve.mjs`. Double-click `file://` preview is dropped because it
-  cannot support the root-relative model.
+- D-05 Internal links and assets are relative `.html` paths, rebased per page
+  depth at build time. The owner prefers double-click `file://` preview, so
+  extensionless clean URLs and root-relative paths were dropped. Canonicals,
+  Open Graph URLs and sitemap entries use `.html` production URLs. Preview is
+  available both from disk and through `node scripts/serve.mjs`.
 - D-06 The calculators menu becomes native `<details>` with a CSS hover rule so
   desktop hover still works and informational pages can drop JavaScript.
 - D-07 The Python validator is authoritative. The Node checker is kept until
@@ -71,8 +73,14 @@ the published output.
   the PDFs are read.
 - The Node checker was retired in Part 4 once the Python validator had more
   coverage. `npm run check` now runs `scripts/validate.py`.
-- The sitemap is empty while every page is `noindex,follow`. It will be filled
-  from approved launch batches, not from the full page inventory.
-- `/guides` is both a hub URL and a directory prefix. The preview server and the
-  documented nginx rule prefer `guides.html` over `guides/`. The production host
-  must do the same.
+- The sitemap is generated from the full page list on every build and currently
+  lists all 17 pages. Every page remains `noindex,follow` until owner approval,
+  so the validator records each sitemap entry as a warning rather than a failure.
+- The owner asked for double-click `file://` preview. Internal links and assets
+  are therefore rebased to relative `.html` paths, and canonicals, Open Graph
+  URLs and sitemap entries use `.html` production URLs. The earlier
+  root-relative, extensionless model was dropped.
+- `/guides` is both a hub file (`guides.html`) and a directory prefix. The
+  preview server still prefers `guides.html` over `guides/` for clean-URL
+  requests. Built pages link to `guides.html` directly, so no host rewrite rule
+  is required.

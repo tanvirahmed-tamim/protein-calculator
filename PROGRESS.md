@@ -40,12 +40,14 @@ Part 2 complete. Global fixes and the JavaScript audit are done. Part 3 is next.
 Global fixes:
 
 - Every page now sends `noindex,follow`. The launch switch stays owner-gated.
-- Internal links are root-relative and extensionless. Legacy `.html` links are
-  rewritten at build time, so fragments can keep readable source paths.
-- The blog moved to `/guides`: the hub is `/guides`, the three articles are
-  `/guides/uk-protein-recommendations`, `/guides/protein-per-meal` and
-  `/guides/bmi-limitations`. Source fragments moved to `src/pages/guides/`.
-- Assets are root-relative (`/output.css`, `/js/calculators.js`, icons).
+- Internal links and assets are relative `.html` paths, rebased for each page
+  depth at build time. The owner wants to preview by double-clicking files, so
+  the earlier root-relative, extensionless model was dropped.
+- The blog moved to `guides.html` plus `guides/` articles:
+  `guides/uk-protein-recommendations.html`, `guides/protein-per-meal.html` and
+  `guides/bmi-limitations.html`. Source fragments moved to `src/pages/guides/`.
+- Assets are relative (`output.css` or `../output.css`, `js/calculators.js`,
+  icons), so pages open directly from disk.
 - Removed `geo.region`, `geo.placename` and both `hreflang` alternate links.
 - Footer headings are `<p>` elements, not `<h2>`.
 - Corrected the SACN link to the energy report and replaced CG189 with NG246.
@@ -63,10 +65,12 @@ Global fixes:
 Infrastructure:
 
 - `scripts/serve.mjs` prefers `guides.html` over the `guides/` directory, so
-  clean URLs preview correctly.
+  clean-URL requests preview correctly.
 - The build removes stale blog output and the old `dist/js/site.js`.
-- `src/sitemap.xml` is empty until owner approval, because every page is noindex.
-- `src/llms.txt` uses the new guides URLs, NG246 and update dates.
+- `dist/sitemap.xml` is generated from the 17-page list on every build. All 17
+  URLs are present; every page is still noindex, so the validator warns for each
+  sitemap entry until launch approval.
+- `src/llms.txt` uses the `.html` guides URLs, NG246 and update dates.
 
 ## Validator baseline
 
@@ -96,10 +100,12 @@ The validator itself is tested: `python scripts/tests/test_validate.py` reports
 
 ## Validator after Part 2
 
-Command: `python scripts/validate.py --root dist --save reports/validator-checkpoint-2.txt`
-Full report: `reports/validator-checkpoint-2.txt`
+Command: `python scripts/validate.py --root dist --save reports/validator-file-preview.txt`
+Full report: `reports/validator-file-preview.txt`
 
-**Checkpoint 2: 17 pages, 21 fails, 81 warnings.** Down from 916 fails.
+**Current build: 17 pages, 21 fails, 98 warnings.** The 17 extra warnings are
+sitemap entries that still point at noindex pages; they clear as pages are
+approved. FAILs are down from 916 at baseline.
 
 No remaining FAIL is structural. Every remaining FAIL belongs to a later phase:
 
@@ -110,8 +116,8 @@ No remaining FAIL is structural. Every remaining FAIL belongs to a later phase:
 | 7 | Calculator JavaScript is 8,613 bytes gzip, budget 8 KB | Part 5 |
 | 4 | Meta descriptions outside 120 to 155 characters | Part 6 |
 
-Checks now clean: noindex on all 17 pages, no `.html` internal links, canonical
-URLs, root-relative assets, footer headings, `HowTo` removal, `mainEntity`
+Checks now clean: noindex on all 17 pages, relative `.html` internal links,
+canonical URLs, relative assets, footer headings, `HowTo` removal, `mainEntity`
 resolution, JSON-LD parse, FAQ schema parity, external scripts, forbidden APIs,
 duplicate keywords, sitemap URL validity, and JavaScript on informational pages.
 
@@ -144,6 +150,11 @@ duplicate keywords, sitemap URL validity, and JavaScript on informational pages.
 - Browser verification: all calculators still calculate after the link and
   script changes. Native details opens on click and on hover. Mobile menu opens
   with no horizontal overflow at 390 px.
+- `file://` verification: all 17 pages load their stylesheet, use no
+  root-relative links and show no broken images. Article pages load
+  `../output.css`; only calculator pages load `js/calculators.js`. The protein
+  total changes from 105 g to 126 g at 90 kg, and BMI changes from 24.5 to 31.0
+  at 95 kg.
 
 ## Open decisions and blockers
 

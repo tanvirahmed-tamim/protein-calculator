@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync, existsSync, copyFileSync, mkdirSync, rmSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, posix, resolve } from "node:path";
 
 const SITE = "https://proteincalculator.uk";
 const BRAND = "proteincalculator.uk";
@@ -585,19 +585,11 @@ function normaliseSchema(value) {
     "https://proteincalculator.uk/index.html",
     "https://proteincalculator.uk/"
   );
-  text = text.replace(
-    /https:\/\/proteincalculator\.uk\/([a-z0-9-]+)\.html#/g,
-    "https://proteincalculator.uk/$1#"
-  );
-  text = text.replace(
-    /https:\/\/proteincalculator\.uk\/([a-z0-9-]+)\.html/g,
-    "https://proteincalculator.uk/$1"
-  );
   return JSON.parse(text);
 }
 
 function pageUrl(page) {
-  return page.slug ? `${SITE}/${page.slug}` : `${SITE}/`;
+  return page.file === "index.html" ? `${SITE}/` : `${SITE}/${page.file}`;
 }
 
 function escapeHtml(value) {
@@ -656,14 +648,6 @@ function cleanCopy(text) {
   return out;
 }
 
-const LEGACY_PAGE_MAP = new Map([
-  ["index.html", "/"],
-  ["blog.html", "/guides"],
-  ["blog-protein-uk-guide.html", "/guides/uk-protein-recommendations"],
-  ["blog-protein-per-meal.html", "/guides/protein-per-meal"],
-  ["blog-bmi-limitations.html", "/guides/bmi-limitations"]
-]);
-
 const ROOT_ASSETS = new Set([
   "output.css",
   "favicon.ico",
@@ -676,23 +660,35 @@ const ROOT_ASSETS = new Set([
   "icon-48.png",
   "icon-192.png",
   "icon-512.png",
-  "icon-maskable-512.png"
+  "icon-maskable-512.png",
+  "robots.txt",
+  "sitemap.xml",
+  "llms.txt"
 ]);
 
-function cleanLinks(html) {
+function siteFileExists(sitePath) {
+  if (ROOT_ASSETS.has(sitePath) || sitePath.startsWith("js/")) return true;
+  return pages.some((page) => page.file === sitePath);
+}
+
+// The built site opens straight from disk, so every internal link and asset is
+// written as a path relative to the current page. Root-relative and
+// extensionless paths are resolved against the site root, then rebased.
+function relativizeLinks(html, file) {
+  const dir = posix.dirname(file);
   return html.replace(/\b(href|src|action)="([^"]*)"/g, (match, attr, value) => {
     if (!value) return match;
-    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i.test(value)) return match;
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return match;
     const splitAt = value.search(/[?#]/);
-    const path = splitAt === -1 ? value : value.slice(0, splitAt);
+    let path = splitAt === -1 ? value : value.slice(0, splitAt);
     const suffix = splitAt === -1 ? "" : value.slice(splitAt);
     if (!path) return match;
-    let target;
-    if (LEGACY_PAGE_MAP.has(path)) target = LEGACY_PAGE_MAP.get(path);
-    else if (path.endsWith(".html")) target = `/${path.slice(0, -5)}`;
-    else if (ROOT_ASSETS.has(path) || path.startsWith("js/")) target = `/${path}`;
-    else return match;
-    return `${attr}="${target}${suffix}"`;
+    let sitePath = path.startsWith("/") ? path.slice(1) : path;
+    if (sitePath === "") sitePath = "index.html";
+    if (!/\.[a-z0-9]+$/i.test(sitePath)) sitePath += ".html";
+    if (!siteFileExists(sitePath)) return match;
+    const relative = posix.relative(dir, sitePath) || sitePath;
+    return `${attr}="${relative}${suffix}"`;
   });
 }
 
@@ -896,7 +892,7 @@ function breadcrumbSchema(page) {
       item: item.file
         ? item.file === "index.html"
           ? `${SITE}/`
-          : `${SITE}/${item.file.replace(/\.html$/, "")}`
+          : `${SITE}/${item.file}`
         : pageUrl(page)
     }))
   };
@@ -1019,7 +1015,7 @@ function buildGraph(page) {
         "@type": "ListItem",
         position: index + 1,
         name: item.name,
-        url: item.slug ? `${SITE}/${item.slug}` : `${SITE}/`
+        url: pageUrl(item)
       }))
     });
   }
@@ -1376,6 +1372,24 @@ for (const legacy of [
 ]) {
   rmSync(resolve(legacy), { force: true });
 }
+function xmlEscape(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function buildSitemap() {
+  const entries = pages
+    .map((page) => {
+      const loc = pageUrl(page);
+      const lastmod = page.updated || MODIFIED;
+      return `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
+    })
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+}
+
 for (const page of pages) {
   if (page.kind === "article") {
     const fragment = readFileSync(
@@ -1385,14 +1399,17 @@ for (const page of pages) {
     const text = fragment.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     page.wordCount = text.split(" ").filter(Boolean).length;
   }
-  const html = cleanLinks(cleanCopy(renderPage(page)));
+  const html = relativizeLinks(cleanCopy(renderPage(page)), page.file);
   const output = resolve(`dist/${page.file}`);
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, html);
   written += 1;
 }
 
-for (const file of ["llms.txt", "sitemap.xml", "robots.txt"]) {
+for (const file of ["llms.txt", "robots.txt"]) {
   copyFileSync(resolve("src", file), resolve("dist", file));
 }
-console.log(`Generated ${written} pages in dist/ and copied llms.txt, sitemap.xml and robots.txt`);
+writeFileSync(resolve("dist/sitemap.xml"), buildSitemap());
+console.log(
+  `Generated ${written} pages in dist/ with llms.txt, robots.txt and sitemap.xml`
+);

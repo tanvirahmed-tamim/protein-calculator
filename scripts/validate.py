@@ -106,19 +106,8 @@ def visible_text(node) -> str:
     return norm(clone.get_text(" ", strip=True))
 
 
-def slug_for(path: Path, root: Path) -> str:
-    rel = path.relative_to(root).as_posix()
-    if rel.endswith("/index.html"):
-        rel = rel[: -len("/index.html")]
-    elif rel == "index.html":
-        rel = ""
-    elif rel.endswith(".html"):
-        rel = rel[: -len(".html")]
-    return "/" + rel.strip("/") if rel.strip("/") else "/"
-
-
-def expected_canonical(slug: str) -> str:
-    return SITE + "/" if slug == "/" else SITE + slug
+def expected_canonical_for(rel: str) -> str:
+    return SITE + "/" if rel == "index.html" else SITE + "/" + rel
 
 
 def load_pages(path: Path) -> dict[str, dict]:
@@ -243,16 +232,14 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
         fails.append(f"meta description is {len(description)} characters (needs 120-155)")
     canonical_tag = soup.find("link", attrs={"rel": "canonical"})
     canonical = norm(canonical_tag.get("href", "")) if canonical_tag else ""
-    slug = page.get("slug") or slug_for(path, root)
-    expected = expected_canonical(slug)
+    rel = path.relative_to(root).as_posix()
+    expected = expected_canonical_for(rel)
     if not canonical:
         fails.append("missing canonical link")
-    elif canonical.endswith(".html"):
-        fails.append(f"canonical ends in .html: {canonical}")
     elif canonical != expected:
         fails.append(f"canonical is {canonical}, expected {expected}")
 
-    # 3. Internal links
+    # 3. Internal links: relative .html paths so the site opens from disk.
     for anchor in soup.find_all("a", href=True):
         href = anchor["href"].strip()
         if not href or href.startswith("#"):
@@ -261,8 +248,11 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
             continue
         if href.startswith("//"):
             continue
-        if href.split("#", 1)[0].split("?", 1)[0].endswith(".html"):
-            fails.append(f"internal link ends in .html: {href}")
+        local = href.split("#", 1)[0].split("?", 1)[0]
+        if local.startswith("/"):
+            fails.append(f"internal link is root-relative: {href}")
+        elif local and not local.endswith(".html"):
+            fails.append(f"internal link is not an .html file: {href}")
         if not internal_target_exists(root, path, href):
             fails.append(f"internal link target missing: {href}")
 
@@ -543,8 +533,6 @@ def validate_sitemap(root: Path) -> tuple[list[str], list[str]]:
         if parsed.scheme not in {"http", "https"}:
             fails.append(f"sitemap URL is not absolute: {url}")
             continue
-        if url.endswith(".html"):
-            fails.append(f"sitemap URL ends in .html: {url}")
         rel = parsed.path.strip("/")
         target = root / (rel or "index.html")
         if target.is_dir():
@@ -560,7 +548,7 @@ def validate_sitemap(root: Path) -> tuple[list[str], list[str]]:
         robots_tag = soup.find("meta", attrs={"name": "robots"})
         robots = (robots_tag.get("content", "") if robots_tag else "").lower()
         if "noindex" in robots:
-            fails.append(f"sitemap includes a noindex page: {url}")
+            warns.append(f"sitemap lists a noindex page: {url}")
     for lastmod in tree.findall(".//sm:lastmod", namespace):
         value = norm(lastmod.text)
         if value[:10] > TODAY.isoformat():

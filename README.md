@@ -57,7 +57,7 @@ Serve the built site in another:
 npm run preview
 ```
 
-The preview is at `http://localhost:4173`. Open it over HTTP, not `file://`: internal links and assets are root-relative, which needs a server. The preview server resolves clean URLs such as `/bmi-calculator` and `/guides` to the matching `.html` file and prefers `guides.html` over the `guides/` directory.
+The preview is at `http://localhost:4173`. You can also open `dist/index.html` directly from disk: every internal link and asset is written as a relative path, so the pages style and navigate correctly under `file://`. A server is still useful for checking headers and clean-URL fallbacks.
 
 ## Build
 
@@ -68,7 +68,7 @@ npm run build
 This runs four steps in order:
 
 1. `build:icons` renders favicons, PNG icons, the Apple touch icon and `og-image.png` from `src/mark.svg` using the dev-only `sharp` dependency.
-2. `build:pages` assembles all pages from `src/pages/**/*.main.html` using the shared shell in `scripts/build-pages.mjs`. It adds metadata, JSON-LD, the header, the native calculators disclosure, the footer, breadcrumbs and quick-answer blocks, then copies `llms.txt`, `sitemap.xml` and `robots.txt` to `dist/`.
+2. `build:pages` assembles all pages from `src/pages/**/*.main.html` using the shared shell in `scripts/build-pages.mjs`. It adds metadata, JSON-LD, the header, the native calculators disclosure, the footer, breadcrumbs and quick-answer blocks, rebases internal links and assets for the current page depth, generates `dist/sitemap.xml` from the page list, and copies `llms.txt` and `robots.txt` to `dist/`.
 3. `build:js` syntax-checks `src/js/calculators.js` and copies it to `dist/js/`. Only calculator pages load it.
 4. `build:css` compiles and minifies `src/input.css` to `dist/output.css`. It runs last so Tailwind sees every class in the generated HTML.
 
@@ -83,7 +83,7 @@ npm run check
 - one H1 and no skipped heading levels;
 - title, meta description and canonical length and accuracy;
 - `noindex,follow` on every page while launch is gated;
-- extensionless, root-relative internal links that resolve to a real file;
+- relative `.html` internal links that resolve to a real file, with no root-relative page links;
 - no footer headings, no `HowTo` schema and no unresolved JSON-LD `@id`;
 - FAQ schema parity with the visible `details.faq` blocks;
 - image alt text and dimensions;
@@ -91,7 +91,7 @@ npm run check
 - no external scripts and no storage, cookie, fetch, XHR or beacon APIs;
 - no JavaScript on informational pages;
 - duplicate keywords, excluded keywords and placeholder text;
-- sitemap URLs that are absolute, local and indexable.
+- sitemap URLs that are absolute, local and match a real page file, with a warning while a listed page is still noindex.
 
 Run the validator fixtures with:
 
@@ -131,13 +131,12 @@ src/
   pages/*.main.html      Main content fragments, including pages/guides/
   pages/page-schema.json Carried-over WebApplication and FAQ schema
   llms.txt               LLM discovery summary copied to dist/
-  sitemap.xml            Launch-gated sitemap copied to dist/
   robots.txt             Crawler rules copied to dist/
 scripts/
   build-pages.mjs        Assemble pages, metadata, schema and shared shell
   copy-js.mjs            Syntax-check and copy the calculator JavaScript
   generate-icons.mjs     Render icons and the Open Graph image with sharp
-  serve.mjs              Local preview server with clean-URL fallback
+  serve.mjs              Optional local HTTP preview server
   validate.py            Authoritative validator for dist/
   tests/test_validate.py Validator fixture harness
 dist/                    Deployable output (HTML, CSS, JS, icons, sitemap, llms.txt)
@@ -145,24 +144,18 @@ dist/                    Deployable output (HTML, CSS, JS, icons, sitemap, llms.
 
 ## Deployment
 
-Deploy the contents of `dist/` to any static host. Assets and page links are root-relative, so deploy at the domain root.
+Deploy the contents of `dist/` to any static host. Internal links and assets are relative, so the site also works from a subdirectory or straight from disk.
 
-Canonicals, Open Graph URLs and internal links use clean, extensionless URLs, for example:
+Canonicals, Open Graph URLs and sitemap entries use absolute production URLs with `.html`, for example:
 
 ```text
-https://proteincalculator.uk/bmi-calculator
-https://proteincalculator.uk/guides/uk-protein-recommendations
+https://proteincalculator.uk/bmi-calculator.html
+https://proteincalculator.uk/guides/uk-protein-recommendations.html
 ```
 
-The host must serve `/guides` from `guides.html`, not from the `guides/` directory. Example nginx rule that prefers the `.html` file:
+No rewrite rule is required. The host serves the files as they are. If you later want extensionless URLs, add a redirect from each `.html` path to its clean form and update the canonical, sitemap and internal links together.
 
-```nginx
-location / {
-  try_files $uri.html $uri $uri/ =404;
-}
-```
-
-Do not point the sitemap at URLs the host cannot serve. Add pages to `src/sitemap.xml` only after the owner approves launch and the page loses `noindex`.
+`sitemap.xml` is generated from the page list on every build and currently lists all 17 pages. Every page is still `noindex,follow` until owner approval, so the validator reports each sitemap entry as a warning. When a page becomes indexable, remove `noindex` first, then keep it in the sitemap.
 
 ## Notes
 

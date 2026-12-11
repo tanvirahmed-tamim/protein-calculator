@@ -19,7 +19,7 @@ CASES = [
     ("good", 0, None),
     ("bad-multiple-h1", 1, "expected exactly one h1"),
     ("bad-title", 1, "over 60"),
-    ("bad-internal-link", 1, "internal link ends in .html"),
+    ("bad-internal-link", 1, "root-relative"),
 ]
 
 

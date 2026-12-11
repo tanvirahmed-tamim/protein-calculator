@@ -7,26 +7,26 @@ This site is an educational reference, not a medical service. The calculators us
 ## Calculators
 
 - [Daily protein calculator](https://proteincalculator.uk/): Estimate daily protein from body weight, activity and goal, with a comparison to the UK Reference Nutrient Intake of 0.75 g/kg/day.
-- [Goal protein calculator](https://proteincalculator.uk/goal-protein-calculator): Protein ranges for muscle gain, fat loss and body recomposition, split across three to six meals.
-- [Food protein counter](https://proteincalculator.uk/food-protein-calculator): Add common UK foods and portions to total protein and calories by meal.
-- [Macro split calculator](https://proteincalculator.uk/calorie-protein-calculator): Turn a calorie target and protein goal into grams of protein, carbohydrate and fat.
-- [TDEE calculator](https://proteincalculator.uk/tdee-calculator): Mifflin-St Jeor BMR, activity multipliers and maintenance, deficit or surplus calorie targets.
-- [BMI calculator](https://proteincalculator.uk/bmi-calculator): BMI in kilograms or stones and pounds, with NHS adult categories and lower ethnic-specific thresholds.
-- [Scoop and supplement cost calculator](https://proteincalculator.uk/protein-scoop-calculator): Convert a protein gap into scoops, with cost per serving and per 25 g of protein.
+- [Goal protein calculator](https://proteincalculator.uk/goal-protein-calculator.html): Protein ranges for muscle gain, fat loss and body recomposition, split across three to six meals.
+- [Food protein counter](https://proteincalculator.uk/food-protein-calculator.html): Add common UK foods and portions to total protein and calories by meal.
+- [Macro split calculator](https://proteincalculator.uk/calorie-protein-calculator.html): Turn a calorie target and protein goal into grams of protein, carbohydrate and fat.
+- [TDEE calculator](https://proteincalculator.uk/tdee-calculator.html): Mifflin-St Jeor BMR, activity multipliers and maintenance, deficit or surplus calorie targets.
+- [BMI calculator](https://proteincalculator.uk/bmi-calculator.html): BMI in kilograms or stones and pounds, with NHS adult categories and lower ethnic-specific thresholds.
+- [Scoop and supplement cost calculator](https://proteincalculator.uk/protein-scoop-calculator.html): Convert a protein gap into scoops, with cost per serving and per 25 g of protein.
 
 ## Guides
 
-- [UK protein and nutrition guides](https://proteincalculator.uk/guides): The guide hub, linking every plain-English article to the calculator that puts it to use.
-- [Protein in the UK diet](https://proteincalculator.uk/guides/uk-protein-recommendations): What the 0.75 g/kg RNI means, who may need more, realistic UK portions, plant-based planning and a sample day.
-- [How to spread protein across the day](https://proteincalculator.uk/guides/protein-per-meal): Per-meal protein targets and UK breakfast, lunch, dinner and snack ideas.
-- [What BMI can and cannot tell you](https://proteincalculator.uk/guides/bmi-limitations): How BMI is calculated, the UK categories, lower ethnic thresholds and the limits of a single number.
+- [UK protein and nutrition guides](https://proteincalculator.uk/guides.html): The guide hub, linking every plain-English article to the calculator that puts it to use.
+- [Protein in the UK diet](https://proteincalculator.uk/guides/uk-protein-recommendations.html): What the 0.75 g/kg RNI means, who may need more, realistic UK portions, plant-based planning and a sample day.
+- [How to spread protein across the day](https://proteincalculator.uk/guides/protein-per-meal.html): Per-meal protein targets and UK breakfast, lunch, dinner and snack ideas.
+- [What BMI can and cannot tell you](https://proteincalculator.uk/guides/bmi-limitations.html): How BMI is calculated, the UK categories, lower ethnic thresholds and the limits of a single number.
 
 ## Reference
 
-- [All calculators](https://proteincalculator.uk/calculators): A hub explaining which tool to use and how the tools fit together.
-- [Nutrition glossary](https://proteincalculator.uk/glossary): Definitions of RNI, EAR, TDEE, BMR, BMI, muscle protein synthesis, whey isolate and other terms.
-- [About the site](https://proteincalculator.uk/about): Editorial approach, sources, funding and corrections policy.
-- [Contact](https://proteincalculator.uk/contact): Email hello@proteincalculator.uk for corrections, sources, accessibility or general questions.
+- [All calculators](https://proteincalculator.uk/calculators.html): A hub explaining which tool to use and how the tools fit together.
+- [Nutrition glossary](https://proteincalculator.uk/glossary.html): Definitions of RNI, EAR, TDEE, BMR, BMI, muscle protein synthesis, whey isolate and other terms.
+- [About the site](https://proteincalculator.uk/about.html): Editorial approach, sources, funding and corrections policy.
+- [Contact](https://proteincalculator.uk/contact.html): Email hello@proteincalculator.uk for corrections, sources, accessibility or general questions.
 
 ## Key facts
 
