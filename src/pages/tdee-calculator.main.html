@@ -1,0 +1,276 @@
+<div class="container-page">
+      <nav aria-label="Breadcrumb" class="pt-6">
+        <ol class="flex flex-wrap items-center gap-2 text-xs text-muted">
+          <li><a class="prose-link" href="index.html">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">TDEE calculator</li>
+        </ol>
+      </nav>
+
+      <section class="pb-10 pt-8 sm:pt-10" aria-labelledby="page-title">
+        <p class="eyebrow">UK energy needs</p>
+        <h1 id="page-title" class="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">UK TDEE &amp; calorie deficit calculator</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">Estimate basal metabolic rate with the Mifflin-St Jeor equation, multiply it by your activity level, then choose a maintenance, deficit or surplus calorie target with a paired protein range.</p>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Key features">
+          <li class="chip">Mifflin-St Jeor</li>
+          <li class="chip">UK units</li>
+          <li class="chip">Protein pairing</li>
+        </ul>
+      </section>
+
+      <section data-calculator="tdee" aria-labelledby="calc-heading" class="pb-12">
+        <h2 id="calc-heading" class="sr-only">TDEE calculator</h2>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="card p-5 sm:p-7 lg:col-span-7">
+            <form novalidate>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="sex" class="field-label">Sex</label>
+                  <select class="input mt-2" id="sex" name="sex" aria-describedby="sex-help">
+                    <option value="male" selected>Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                  <p id="sex-help" class="field-help">The Mifflin-St Jeor equation uses a sex-specific constant.</p>
+                </div>
+                <div>
+                  <label for="age" class="field-label">Age</label>
+                  <div class="input-suffix mt-2">
+                    <input class="input" id="age" name="age" type="number" inputmode="numeric" min="18" max="100" step="1" value="35" aria-describedby="age-help">
+                    <span>years</span>
+                  </div>
+                  <p id="age-help" class="field-help">Adults 18–100.</p>
+                </div>
+              </div>
+
+              <fieldset class="mt-6">
+                <legend class="field-label">Height</legend>
+                <div class="segmented mt-2">
+                  <input type="radio" name="height-unit" id="height-unit-cm" value="cm" checked>
+                  <label for="height-unit-cm">Centimetres</label>
+                  <input type="radio" name="height-unit" id="height-unit-ft" value="ft">
+                  <label for="height-unit-ft">Feet &amp; inches</label>
+                </div>
+                <div data-unit-panel="height-cm" class="mt-4">
+                  <label for="height-cm" class="sr-only">Height in centimetres</label>
+                  <div class="input-suffix">
+                    <input class="input" id="height-cm" name="height-cm" type="number" inputmode="decimal" min="120" max="230" step="0.1" value="175" aria-describedby="height-help">
+                    <span>cm</span>
+                  </div>
+                </div>
+                <div data-unit-panel="height-ft" class="mt-4 grid grid-cols-2 gap-3" hidden>
+                  <div>
+                    <label for="height-ft" class="text-xs font-medium text-muted">Feet</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="height-ft" name="height-ft" type="number" inputmode="numeric" min="3" max="7" step="1" value="5" aria-describedby="height-help">
+                      <span>ft</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="height-in" class="text-xs font-medium text-muted">Inches</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="height-in" name="height-in" type="number" inputmode="decimal" min="0" max="11.9" step="0.1" value="8.9" aria-describedby="height-help">
+                      <span>in</span>
+                    </div>
+                  </div>
+                </div>
+                <p id="height-help" class="field-help">Between 120 and 230 cm (3 ft 11 in to 7 ft 7 in).</p>
+              </fieldset>
+
+              <fieldset class="mt-6">
+                <legend class="field-label">Weight</legend>
+                <div class="segmented mt-2">
+                  <input type="radio" name="weight-unit" id="weight-unit-kg" value="kg" checked>
+                  <label for="weight-unit-kg">Kilograms</label>
+                  <input type="radio" name="weight-unit" id="weight-unit-st" value="st">
+                  <label for="weight-unit-st">Stones &amp; pounds</label>
+                </div>
+                <div data-unit-panel="weight-kg" class="mt-4">
+                  <label for="weight-kg" class="sr-only">Weight in kilograms</label>
+                  <div class="input-suffix">
+                    <input class="input" id="weight-kg" name="weight-kg" type="number" inputmode="decimal" min="30" max="300" step="0.1" value="75" aria-describedby="weight-help">
+                    <span>kg</span>
+                  </div>
+                </div>
+                <div data-unit-panel="weight-st" class="mt-4 grid grid-cols-2 gap-3" hidden>
+                  <div>
+                    <label for="weight-st" class="text-xs font-medium text-muted">Stones</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="weight-st" name="weight-st" type="number" inputmode="numeric" min="4" max="47" step="1" value="11" aria-describedby="weight-help">
+                      <span>st</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="weight-lb" class="text-xs font-medium text-muted">Pounds</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="weight-lb" name="weight-lb" type="number" inputmode="decimal" min="0" max="13.9" step="0.1" value="11.4" aria-describedby="weight-help">
+                      <span>lb</span>
+                    </div>
+                  </div>
+                </div>
+                <p id="weight-help" class="field-help">Between 30 and 300 kg (4 st 10 lb to 47 st 4 lb).</p>
+              </fieldset>
+
+              <div class="mt-6">
+                <label for="activity" class="field-label">Activity level</label>
+                <select class="input mt-2" id="activity" name="activity" aria-describedby="activity-help">
+                  <option value="sedentary">Sedentary — little or no exercise (×1.2)</option>
+                  <option value="light">Lightly active — 1–3 days/week (×1.375)</option>
+                  <option value="moderate" selected>Moderately active — 3–5 days/week (×1.55)</option>
+                  <option value="high">Very active — 6–7 days/week (×1.725)</option>
+                  <option value="athlete">Extra active — physical job or two sessions/day (×1.9)</option>
+                </select>
+                <p id="activity-help" class="field-help">Choose a typical week, not your busiest week.</p>
+              </div>
+
+              <div class="mt-5">
+                <label for="adjustment" class="field-label">Calorie target</label>
+                <select class="input mt-2" id="adjustment" name="adjustment">
+                  <option value="0" selected>Maintain weight</option>
+                  <option value="-250">Mild deficit — minus 250 kcal</option>
+                  <option value="-500">Deficit — minus 500 kcal</option>
+                  <option value="-750">Larger deficit — minus 750 kcal</option>
+                  <option value="250">Mild surplus — plus 250 kcal</option>
+                  <option value="500">Surplus — plus 500 kcal</option>
+                </select>
+                <p class="field-help">A 500 kcal daily deficit is often used as an example, but individual needs vary.</p>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="reset" class="btn btn-secondary">Reset example</button>
+                <p class="text-xs text-muted">Results update as you type.</p>
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="result-panel" aria-labelledby="results-heading">
+              <h3 id="results-heading" class="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Estimated calorie target</h3>
+              <p class="mt-3 flex items-baseline gap-2">
+                <output class="tnum text-5xl font-semibold tracking-tight sm:text-6xl" data-out="tdee-target">2,594</output>
+                <span class="text-lg text-muted">kcal / day</span>
+              </p>
+              <p class="mt-1 text-sm text-muted" data-out="tdee-status">75.0 kg · male · age 35</p>
+              <p class="mt-1 text-xs text-muted" data-out="tdee-multiplier">BMR × 1.55 · moderately active</p>
+
+              <dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-primary/15 pt-5 text-sm">
+                <div><dt class="text-muted">BMR</dt><dd class="mt-1 font-semibold tnum"><span data-out="tdee-bmr">1,674</span> kcal</dd></div>
+                <div><dt class="text-muted">Maintenance</dt><dd class="mt-1 font-semibold tnum"><span data-out="tdee-maintenance">2,594</span> kcal</dd></div>
+                <div><dt class="text-muted">Protein range</dt><dd class="mt-1 font-semibold tnum" data-out="tdee-protein-range">90–120 g</dd></div>
+                <div><dt class="text-muted">Protein target</dt><dd class="mt-1 font-semibold tnum" data-out="tdee-protein-target">105 g</dd></div>
+              </dl>
+
+              <div class="mt-5 rounded-lg bg-white/70 px-3 py-2 text-sm">
+                <p class="text-xs text-muted">Estimated weekly change</p>
+                <p class="mt-0.5 font-semibold" data-out="tdee-weekly">Weight held steady</p>
+              </div>
+              <p data-hide="tdee-warning" class="callout mt-4" hidden>This calorie target is very low. Consider professional advice before using it.</p>
+              <p class="sr-only" data-out="live-summary" aria-live="polite" aria-atomic="true"></p>
+              <noscript><p class="callout mt-5">Live updates need JavaScript. The example result above remains visible until scripts are enabled.</p></noscript>
+            </div>
+            <div class="mt-3 rounded-lg border border-line bg-white px-4 py-3 text-xs leading-relaxed text-muted">
+              <strong class="font-semibold text-ink">Estimates only.</strong> TDEE varies by person. <a class="prose-link" href="#disclaimer">Read the disclaimer</a>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="multipliers-heading" class="border-t border-line py-12">
+        <h2 id="multipliers-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Activity multipliers</h2>
+        <p class="mt-3 max-w-2xl text-pretty text-muted">The multiplier is applied to BMR. These values are conventional estimates, not measurements of your individual metabolism.</p>
+        <div class="table-wrap mt-6" role="region" aria-label="Activity levels and multipliers used in the TDEE estimate." tabindex="0">
+          <table class="table-base">
+            <caption>Activity levels and multipliers used in the TDEE estimate.</caption>
+            <thead><tr><th scope="col">Activity level</th><th scope="col">Typical week</th><th scope="col" class="text-right">Multiplier</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Sedentary</th><td>Desk job, little or no exercise</td><td class="table-num">1.2</td></tr>
+              <tr><th scope="row">Lightly active</th><td>1–3 exercise days per week</td><td class="table-num">1.375</td></tr>
+              <tr><th scope="row">Moderately active</th><td>3–5 exercise days per week</td><td class="table-num">1.55</td></tr>
+              <tr><th scope="row">Very active</th><td>6–7 exercise days per week</td><td class="table-num">1.725</td></tr>
+              <tr><th scope="row">Extra active</th><td>Physical job or two sessions per day</td><td class="table-num">1.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="method-heading" class="border-t border-line py-12">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="eyebrow">Methodology</p>
+            <h2 id="method-heading" class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">BMR, TDEE and the deficit</h2>
+            <p class="mt-4 text-sm leading-relaxed text-muted">BMR is the energy needed at rest. TDEE adds movement, exercise and digestion. The calculator uses the Mifflin-St Jeor equation, one of the most widely used adult BMR equations.</p>
+          </div>
+          <div class="lg:col-span-7">
+            <dl class="grid gap-4 sm:grid-cols-2">
+              <div class="card p-5"><dt class="font-semibold"><dfn>Basal Metabolic Rate (BMR)</dfn></dt><dd class="mt-2 text-sm leading-relaxed text-muted">10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5 for men, or −161 for women. The result is in kcal per day.</dd></div>
+              <div class="card p-5"><dt class="font-semibold"><dfn>Total Daily Energy Expenditure (TDEE)</dfn></dt><dd class="mt-2 text-sm leading-relaxed text-muted">BMR × activity multiplier. It estimates the calories needed to maintain current weight.</dd></div>
+              <div class="card p-5"><dt class="font-semibold">Deficit or surplus</dt><dd class="mt-2 text-sm leading-relaxed text-muted">Subtract calories for weight loss or add them for weight gain. About 7,700 kcal is often treated as roughly 1 kg of body fat, but real-world change is not linear.</dd></div>
+              <div class="card p-5"><dt class="font-semibold">Weekly change estimate</dt><dd class="mt-2 text-sm leading-relaxed text-muted">Daily adjustment × 7 ÷ 7,700. It is a rough planning figure, not a guarantee.</dd></div>
+            </dl>
+            <p class="mt-4 text-sm leading-relaxed text-muted">UK energy reference values of 2,000 kcal for women and 2,500 kcal for men are population averages, not individual targets. Use your own trend data to adjust.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="related-heading" class="border-t border-line py-12">
+        <h2 id="related-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Related calculators</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="calorie-protein-calculator.html">
+            <h3 class="font-semibold">Macro split</h3>
+            <p class="mt-1 text-sm text-muted">Turn this calorie target into protein, carbs and fat.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Split macros <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="index.html">
+            <h3 class="font-semibold">Daily protein</h3>
+            <p class="mt-1 text-sm text-muted">Set a protein target by weight and goal.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Open protein <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="bmi-calculator.html">
+            <h3 class="font-semibold">BMI calculator</h3>
+            <p class="mt-1 text-sm text-muted">Check where your weight sits for your height.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Open BMI <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" class="border-t border-line py-12">
+        <h2 id="faq-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+        <div class="mt-6 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>How accurate is a TDEE estimate?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">TDEE equations are estimates. Individual energy needs can differ by around 10–15% or more because of body composition, movement, genetics, medication and measurement error. Use the result as a starting point and adjust after two to three weeks of real-world data.</p>
+          </details>
+          <details class="faq">
+            <summary>Which activity multiplier should I choose?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Choose the description that matches a typical week, not your best week. Sedentary is little or no exercise, light is 1–3 days per week, moderate is 3–5, very active is 6–7, and extra active covers a physical job or two sessions per day.</p>
+          </details>
+          <details class="faq">
+            <summary>What calorie deficit should I start with?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">A deficit of 250–500 kcal per day is a common starting point, corresponding to roughly 0.25–0.5 kg per week. Larger deficits can be harder to sustain and may increase the risk of losing lean mass. Individual needs vary.</p>
+          </details>
+          <details class="faq">
+            <summary>Why does the calculator pair calories with protein?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">A higher protein intake during a calorie deficit helps support lean mass retention, especially alongside resistance training. The paired range is a practical starting point, not a prescription.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I use stones, pounds, feet and inches?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Yes. Weight can be entered in kilograms or stones and pounds, and height in centimetres or feet and inches.</p>
+          </details>
+        </div>
+      </section>
+
+      <aside id="disclaimer" aria-labelledby="disclaimer-heading" class="my-10 rounded-xl border border-accent/20 bg-accent-soft p-5 sm:p-6">
+        <h2 id="disclaimer-heading" class="text-sm font-semibold text-accent">Important: calorie estimates, not prescription</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">TDEE and BMR are estimates for healthy adults. They do not account for medical conditions, medication, pregnancy, eating disorders or clinical dietary needs. Very low calorie targets should be discussed with a healthcare professional. Do not use this calculator to diagnose or treat any condition.</p>
+        <p class="mt-2 text-sm"><a class="prose-link" href="disclaimer.html">Read the full disclaimer</a></p>
+      </aside>
+
+      <section id="sources" aria-labelledby="sources-heading" class="border-t border-line py-10">
+        <h2 id="sources-heading" class="text-sm font-semibold">Sources and further reading</h2>
+        <ul class="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
+          <li><a class="prose-link" href="https://pubmed.ncbi.nlm.nih.gov/2305711/" rel="noopener">Mifflin et al. — resting energy expenditure equation</a></li>
+          <li><a class="prose-link" href="https://www.gov.uk/government/publications/sacn-dietary-reference-values-for-energy-and-nutrients" rel="noopener">GOV.UK — SACN dietary reference values</a></li>
+          <li><a class="prose-link" href="https://www.nhs.uk/live-well/healthy-weight/" rel="noopener">NHS — healthy weight</a></li>
+        </ul>
+        <p class="mt-4 text-xs text-muted">Last reviewed <time datetime="2026-12-03">3 December 2026</time>.</p>
+      </section>
+    </div>

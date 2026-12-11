@@ -1,0 +1,238 @@
+<div class="container-page">
+      <nav aria-label="Breadcrumb" class="pt-6">
+        <ol class="flex flex-wrap items-center gap-2 text-xs text-muted">
+          <li><a class="prose-link" href="index.html">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Scoop calculator</li>
+        </ol>
+      </nav>
+
+      <section class="pb-10 pt-8 sm:pt-10" aria-labelledby="page-title">
+        <p class="eyebrow">UK supplement estimate</p>
+        <h1 id="page-title" class="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">Whey scoop &amp; supplement cost calculator</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">Turn the protein left in your day into scoops of whey concentrate, whey isolate, clear whey or plant protein — then see the cost per serving and per 25 g of protein.</p>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Key features">
+          <li class="chip">Four product presets</li>
+          <li class="chip">Cost per 25 g</li>
+          <li class="chip">Editable UK prices</li>
+        </ul>
+      </section>
+
+      <section data-calculator="scoop" aria-labelledby="calc-heading" class="pb-12">
+        <h2 id="calc-heading" class="sr-only">Scoop and supplement cost calculator</h2>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="card p-5 sm:p-7 lg:col-span-7">
+            <form novalidate>
+              <div>
+                <label for="remaining" class="field-label">Protein remaining today</label>
+                <div class="input-suffix mt-2">
+                  <input class="input" id="remaining" name="remaining" type="number" inputmode="numeric" min="0" max="500" step="1" value="55" aria-describedby="remaining-help">
+                  <span>g</span>
+                </div>
+                <p id="remaining-help" class="field-help">Daily target minus protein already eaten. Not sure? <a class="prose-link" href="food-protein-calculator.html">Count your food first</a>.</p>
+              </div>
+
+              <fieldset class="mt-6">
+                <legend class="field-label">Product</legend>
+                <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                  <div class="product-option">
+                    <input type="radio" name="product" id="product-concentrate" value="concentrate" data-name="Whey concentrate" data-scoop-g="30" data-protein="24" data-price="24.99" data-servings="30" checked>
+                    <label for="product-concentrate">
+                      <span class="text-sm font-semibold">Whey concentrate</span>
+                      <span class="text-xs text-muted">Typical 30 g scoop · 24 g protein</span>
+                    </label>
+                  </div>
+                  <div class="product-option">
+                    <input type="radio" name="product" id="product-isolate" value="isolate" data-name="Whey isolate" data-scoop-g="30" data-protein="27" data-price="32.99" data-servings="30">
+                    <label for="product-isolate">
+                      <span class="text-sm font-semibold">Whey isolate</span>
+                      <span class="text-xs text-muted">Typical 30 g scoop · 27 g protein</span>
+                    </label>
+                  </div>
+                  <div class="product-option">
+                    <input type="radio" name="product" id="product-clear" value="clear" data-name="Clear whey" data-scoop-g="25" data-protein="20" data-price="24.99" data-servings="20">
+                    <label for="product-clear">
+                      <span class="text-sm font-semibold">Clear whey</span>
+                      <span class="text-xs text-muted">Typical 25 g scoop · 20 g protein</span>
+                    </label>
+                  </div>
+                  <div class="product-option">
+                    <input type="radio" name="product" id="product-plant" value="plant" data-name="Plant protein" data-scoop-g="30" data-protein="21" data-price="27.99" data-servings="25">
+                    <label for="product-plant">
+                      <span class="text-sm font-semibold">Plant protein</span>
+                      <span class="text-xs text-muted">Typical 30 g scoop · 21 g protein</span>
+                    </label>
+                  </div>
+                </div>
+                <p class="field-help">Preset values are examples. Edit them to match your tub.</p>
+              </fieldset>
+
+              <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="scoop-size" class="field-label">Scoop size</label>
+                  <div class="input-suffix mt-2">
+                    <input class="input" id="scoop-size" name="scoop-size" type="number" inputmode="decimal" min="5" max="200" step="1" value="30" aria-describedby="scoop-size-help">
+                    <span>g</span>
+                  </div>
+                  <p id="scoop-size-help" class="field-help">The scoop weight on your tub.</p>
+                </div>
+                <div>
+                  <label for="protein-per-scoop" class="field-label">Protein per scoop</label>
+                  <div class="input-suffix mt-2">
+                    <input class="input" id="protein-per-scoop" name="protein-per-scoop" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="24" aria-describedby="protein-per-scoop-help">
+                    <span>g</span>
+                  </div>
+                  <p id="protein-per-scoop-help" class="field-help">Check the label, not just the tub weight.</p>
+                </div>
+              </div>
+
+              <fieldset class="mt-6">
+                <legend class="field-label">Optional UK price</legend>
+                <div class="mt-2 grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label for="price" class="text-xs font-medium text-muted">Price per tub</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="price" name="price" type="number" inputmode="decimal" min="0" max="200" step="0.01" value="24.99">
+                      <span>£</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="servings" class="text-xs font-medium text-muted">Servings per tub</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="servings" name="servings" type="number" inputmode="numeric" min="1" max="200" step="1" value="30">
+                      <span>servings</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="field-help">Leave the price blank to hide cost outputs.</p>
+              </fieldset>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="reset" class="btn btn-secondary">Reset example</button>
+                <p class="text-xs text-muted">Results update as you type.</p>
+              </div>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="result-panel" aria-labelledby="results-heading">
+              <h3 id="results-heading" class="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Scoops needed</h3>
+              <p class="mt-3 flex items-baseline gap-2">
+                <output class="tnum text-5xl font-semibold tracking-tight sm:text-6xl" data-out="scoop-rounded">3</output>
+                <span class="text-lg text-muted">scoops</span>
+              </p>
+              <p class="mt-1 text-sm text-muted" data-out="scoop-status">For 55.0 g remaining, use 3 scoops of whey concentrate.</p>
+
+              <dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-primary/15 pt-5 text-sm">
+                <div><dt class="text-muted">Exact scoops</dt><dd class="mt-1 font-semibold tnum" data-out="scoop-exact">2.3</dd></div>
+                <div><dt class="text-muted">Protein delivered</dt><dd class="mt-1 font-semibold tnum"><span data-out="scoop-protein">72.0</span> g</dd></div>
+                <div><dt class="text-muted">Extra above gap</dt><dd class="mt-1 font-semibold tnum"><span data-out="scoop-extra">17.0</span> g</dd></div>
+                <div><dt class="text-muted">Cost per serving</dt><dd class="mt-1 font-semibold tnum" data-out="scoop-cost-serving">£0.83</dd></div>
+                <div><dt class="text-muted">Cost per 25 g protein</dt><dd class="mt-1 font-semibold tnum" data-out="scoop-cost-25">£0.87</dd></div>
+                <div><dt class="text-muted">Cost to cover gap</dt><dd class="mt-1 font-semibold tnum" data-out="scoop-cost-gap">£1.91</dd></div>
+              </dl>
+
+              <p class="mt-4 rounded-lg bg-white/70 px-3 py-2 text-xs leading-relaxed text-slate-700" data-out="scoop-note">That is more than two servings. Consider splitting the gap across two or three servings.</p>
+              <p class="mt-2 text-xs leading-relaxed text-muted" data-cost-note>Costs are illustrative and use the price and serving count you entered.</p>
+              <p class="sr-only" data-out="live-summary" aria-live="polite" aria-atomic="true"></p>
+              <noscript><p class="callout mt-5">Live updates need JavaScript. The example result above remains visible until scripts are enabled.</p></noscript>
+            </div>
+            <div class="mt-3 rounded-lg border border-line bg-white px-4 py-3 text-xs leading-relaxed text-muted">
+              <strong class="font-semibold text-ink">Food first.</strong> Supplements are optional. <a class="prose-link" href="#disclaimer">Read the disclaimer</a>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="products-heading" class="border-t border-line py-12">
+        <h2 id="products-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Typical product comparison</h2>
+        <p class="mt-3 max-w-2xl text-pretty text-muted">Scoop sizes and protein content vary by brand. These presets are only a starting point for the calculator.</p>
+        <div class="table-wrap mt-6" role="region" aria-label="Typical scoop and protein values for four supplement types." tabindex="0">
+          <table class="table-base">
+            <caption>Typical scoop and protein values for four supplement types.</caption>
+            <thead>
+              <tr><th scope="col">Product</th><th scope="col" class="text-right">Scoop</th><th scope="col" class="text-right">Protein / scoop</th><th scope="col" class="text-right">Protein / 100 g</th><th scope="col">Typical use</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><dfn>Whey concentrate</dfn></th><td class="table-num">30 g</td><td class="table-num">24 g</td><td class="table-num">80 g</td><td>Everyday value option</td></tr>
+              <tr><th scope="row"><dfn>Whey isolate</dfn></th><td class="table-num">30 g</td><td class="table-num">27 g</td><td class="table-num">90 g</td><td>Higher protein percentage, lower lactose</td></tr>
+              <tr><th scope="row"><dfn>Clear whey</dfn></th><td class="table-num">25 g</td><td class="table-num">20 g</td><td class="table-num">80 g</td><td>Lighter drink, often fruit-flavoured</td></tr>
+              <tr><th scope="row"><dfn>Plant protein</dfn></th><td class="table-num">30 g</td><td class="table-num">21 g</td><td class="table-num">70 g</td><td>Dairy-free and vegan options</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <div class="card p-5">
+            <h3 class="font-semibold">Cost per 25 g is the fair comparison</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">A cheap tub with a low protein percentage can cost more per gram of protein than a more expensive, more concentrated product. Compare cost per 25 g, not cost per tub.</p>
+          </div>
+          <div class="card p-5">
+            <h3 class="font-semibold">Protein is a food, not a magic powder</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">A supplement is convenient, but it does not replace meals, fibre, vegetables or total energy. Choose a product that fits your budget and digestion.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="related-heading" class="border-t border-line py-12">
+        <h2 id="related-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Related calculators</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="food-protein-calculator.html">
+            <h3 class="font-semibold">Food protein counter</h3>
+            <p class="mt-1 text-sm text-muted">See how much protein your meals already provide.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Count foods <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="index.html">
+            <h3 class="font-semibold">Daily protein</h3>
+            <p class="mt-1 text-sm text-muted">Set the daily target this gap belongs to.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Open protein <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="goal-protein-calculator.html">
+            <h3 class="font-semibold">Goal protein</h3>
+            <p class="mt-1 text-sm text-muted">Plan the full day across three to six meals.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Plan goals <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" class="border-t border-line py-12">
+        <h2 id="faq-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+        <div class="mt-6 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>How many scoops do I need?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Divide the remaining protein gap by the protein in one scoop. The calculator shows the exact decimal and the next whole scoop. Rounding up means you cover the gap, with a small amount of extra protein.</p>
+          </details>
+          <details class="faq">
+            <summary>Is whey protein necessary?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">No. Whey, clear whey and plant powders are convenient foods, not essential supplements. Eggs, dairy, fish, chicken, lentils, beans and tofu can all supply protein. Use a powder only if it helps you meet your target consistently.</p>
+          </details>
+          <details class="faq">
+            <summary>What is the difference between concentrate, isolate and clear whey?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Whey concentrate usually contains more lactose and fat, isolate is filtered to a higher protein percentage, and clear whey is a lighter, juice-like whey product. Protein per scoop and price vary by brand.</p>
+          </details>
+          <details class="faq">
+            <summary>How is cost per 25 g of protein calculated?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Cost per serving is the tub price divided by the number of servings. Cost per 25 g is the cost per serving multiplied by 25 and divided by the protein in one serving. It lets you compare products with different scoop sizes fairly.</p>
+          </details>
+          <details class="faq">
+            <summary>Is whey suitable if I am lactose intolerant?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Whey isolate generally contains less lactose than concentrate, and plant protein is dairy-free. If you have a diagnosed allergy or intolerance, check labels and seek advice from a clinician or registered dietitian.</p>
+          </details>
+        </div>
+      </section>
+
+      <aside id="disclaimer" aria-labelledby="disclaimer-heading" class="my-10 rounded-xl border border-accent/20 bg-accent-soft p-5 sm:p-6">
+        <h2 id="disclaimer-heading" class="text-sm font-semibold text-accent">Important: supplements are optional foods</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">Prices and product values are illustrative. Check the label on your own tub. Supplements are not a substitute for a varied diet, and they are not medicines. If you have a medical condition, allergy, pregnancy or eating disorder, seek individual advice before using a supplement.</p>
+        <p class="mt-2 text-sm"><a class="prose-link" href="disclaimer.html">Read the full disclaimer</a></p>
+      </aside>
+
+      <section id="sources" aria-labelledby="sources-heading" class="border-t border-line py-10">
+        <h2 id="sources-heading" class="text-sm font-semibold">Sources and further reading</h2>
+        <ul class="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
+          <li><a class="prose-link" href="https://pubmed.ncbi.nlm.nih.gov/28698222/" rel="noopener">ISSN position stand — protein and exercise</a></li>
+          <li><a class="prose-link" href="https://www.nutrition.org.uk/healthy-sustainable-diets/protein/" rel="noopener">British Nutrition Foundation — protein</a></li>
+          <li><a class="prose-link" href="https://www.food.gov.uk/business-guidance/supplements" rel="noopener">Food Standards Agency — food supplements</a></li>
+        </ul>
+        <p class="mt-4 text-xs text-muted">Last reviewed <time datetime="2026-12-03">3 December 2026</time>.</p>
+      </section>
+    </div>

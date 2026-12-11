@@ -1,0 +1,1364 @@
+import { readFileSync, writeFileSync, existsSync, copyFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const SITE = "https://proteincalculator.uk";
+const BRAND = "proteincalculator.uk";
+const EMAIL = "hello@proteincalculator.uk";
+const PUBLISHED = "2026-11-01";
+const MODIFIED = "2026-12-03";
+const REVIEWED_LABEL = "3 December 2026";
+const OG_IMAGE = `${SITE}/og-image.png`;
+
+const calculators = [
+  {
+    slug: "",
+    file: "index.html",
+    name: "Daily protein calculator",
+    short: "Daily protein",
+    desc: "Estimate a daily protein target from weight, activity and goal.",
+    icon: "01"
+  },
+  {
+    slug: "goal-protein-calculator",
+    file: "goal-protein-calculator.html",
+    name: "Goal protein calculator",
+    short: "Goal protein",
+    desc: "Plan protein for muscle gain, fat loss or body recomposition.",
+    icon: "02"
+  },
+  {
+    slug: "food-protein-calculator",
+    file: "food-protein-calculator.html",
+    name: "Food protein counter",
+    short: "Food protein",
+    desc: "Add common UK foods and see protein by meal.",
+    icon: "03"
+  },
+  {
+    slug: "calorie-protein-calculator",
+    file: "calorie-protein-calculator.html",
+    name: "Macro split calculator",
+    short: "Macro split",
+    desc: "Turn calories and protein into grams of carbs and fat.",
+    icon: "04"
+  },
+  {
+    slug: "tdee-calculator",
+    file: "tdee-calculator.html",
+    name: "TDEE and deficit calculator",
+    short: "TDEE",
+    desc: "Estimate maintenance, deficit and surplus calories.",
+    icon: "05"
+  },
+  {
+    slug: "bmi-calculator",
+    file: "bmi-calculator.html",
+    name: "BMI calculator",
+    short: "BMI",
+    desc: "NHS categories plus lower ethnic-specific thresholds.",
+    icon: "06"
+  },
+  {
+    slug: "protein-scoop-calculator",
+    file: "protein-scoop-calculator.html",
+    name: "Scoop and supplement cost calculator",
+    short: "Scoop cost",
+    desc: "Convert a protein gap into scoops and cost per serving.",
+    icon: "07"
+  }
+];
+
+const calculatorBySlug = new Map(calculators.map((item) => [item.slug, item]));
+
+const howToNames = {
+  "index.html": "How to use the daily protein calculator",
+  "goal-protein-calculator.html": "How to use the goal protein calculator",
+  "food-protein-calculator.html": "How to use the food protein counter",
+  "calorie-protein-calculator.html": "How to use the macro split calculator",
+  "tdee-calculator.html": "How to use the TDEE calculator",
+  "bmi-calculator.html": "How to use the BMI calculator",
+  "protein-scoop-calculator.html": "How to use the scoop cost calculator"
+};
+
+const knowledge = [
+  "Daily protein intake",
+  "Reference Nutrient Intake",
+  "Muscle protein synthesis",
+  "Body mass index",
+  "Basal metabolic rate",
+  "Total Daily Energy Expenditure",
+  "Macronutrients",
+  "Whey protein",
+  "Plant protein",
+  "UK dietary guidance",
+  "Healthy eating",
+  "Weight management"
+];
+
+const pages = [
+  {
+    file: "index.html",
+    slug: "",
+    title: "How Much Protein Do You Need? UK Daily Protein Calculator",
+    description:
+      "Work out a daily protein target in kilograms or stones and pounds. Compare your goal with the UK RNI of 0.75 g/kg and see what the range means in real meals.",
+    ogTitle: "UK Daily Protein Calculator",
+    ogDescription:
+      "Estimate daily protein from your weight, activity and goal, then compare it with the UK Reference Nutrient Intake.",
+    nav: "calculators",
+    kind: "calculator",
+    appKey: "index",
+    breadcrumb: [{ name: "Home" }],
+    about: ["Daily protein intake", "Reference Nutrient Intake", "Protein requirements"],
+    mentions: ["Muscle protein synthesis", "Body weight", "Physical activity"],
+    keywords:
+      "daily protein calculator, UK protein intake, protein RNI, how much protein, protein calculator UK",
+    quickAnswer:
+      "The UK Reference Nutrient Intake for protein is 0.75 g per kg of body weight per day. That is about 56 g for a 75 kg adult. Active adults who want to build or keep muscle often use 1.2 to 2.2 g/kg, while a fat-loss phase may sit around 1.6 to 2.4 g/kg. This calculator turns your weight, activity level and goal into a practical daily target.",
+    howTo: [
+      "Enter your weight in kilograms or stones and pounds.",
+      "Choose the activity level that best matches a normal week.",
+      "Pick a goal, such as maintenance, muscle gain or fat loss.",
+      "Read your daily target, the UK RNI comparison and the meal examples."
+    ]
+  },
+  {
+    file: "goal-protein-calculator.html",
+    slug: "goal-protein-calculator",
+    title: "Protein Calculator for Muscle Gain, Fat Loss and Recomp | UK",
+    description:
+      "Set a protein target for muscle gain, fat loss or body recomposition, then split it across three to six meals with practical UK portion ideas.",
+    ogTitle: "Goal and Body Recomposition Protein Calculator",
+    ogDescription:
+      "Protein targets for muscle gain, fat loss and body recomposition, with UK units and meal ideas.",
+    nav: "calculators",
+    kind: "calculator",
+    appKey: "goal-protein-calculator",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calculators", file: "calculators.html" },
+      { name: "Goal protein calculator" }
+    ],
+    about: ["Protein for muscle gain", "Protein during fat loss", "Body recomposition"],
+    mentions: ["Energy balance", "Resistance training", "Meal planning"],
+    keywords:
+      "goal protein calculator, muscle gain protein, fat loss protein, body recomposition protein UK",
+    quickAnswer:
+      "A common starting range is 1.6 to 2.2 g of protein per kg of body weight per day for muscle gain, 1.6 to 2.4 g/kg during a fat-loss phase, and 1.8 to 2.4 g/kg for body recomposition. The total for the day matters most. Splitting it across three to six meals can make the target easier to hit.",
+    howTo: [
+      "Enter your current body weight.",
+      "Choose muscle gain, fat loss or body recomposition.",
+      "Set how many meals you eat in a day.",
+      "Use the per-meal target and UK food examples to plan the day."
+    ]
+  },
+  {
+    file: "food-protein-calculator.html",
+    slug: "food-protein-calculator",
+    title: "UK Food Protein Counter: Protein and Calories by Meal",
+    description:
+      "Add common UK foods and portions to total your protein and calories, with breakfast, lunch, dinner and snack subtotals.",
+    ogTitle: "UK Food and Meal Protein Counter",
+    ogDescription:
+      "Tick common UK foods, adjust portions and see protein and calorie totals by meal.",
+    nav: "calculators",
+    kind: "calculator",
+    appKey: "food-protein-calculator",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calculators", file: "calculators.html" },
+      { name: "Food protein counter" }
+    ],
+    about: ["Protein in food", "Food composition", "Meal planning"],
+    mentions: ["Chicken breast", "Eggs", "Lentils", "Greek yoghurt", "Tofu"],
+    keywords:
+      "food protein calculator, UK protein counter, protein per meal, protein foods UK, calorie counter",
+    quickAnswer:
+      "Most people reach a daily protein target by putting a protein source at each main meal. As a rough guide, a palm-sized portion of chicken, fish or tofu gives 25 to 35 g, two eggs give about 12 g, a 150 g pot of Greek yoghurt gives around 15 g, and a 400 g tin of lentils gives about 36 g. Use the counter to add your own portions and see the meal totals.",
+    howTo: [
+      "Tick the foods you have eaten.",
+      "Adjust each portion in grams.",
+      "Assign each food to breakfast, lunch, dinner or a snack.",
+      "Read the protein, calorie and meal subtotal panels."
+    ]
+  },
+  {
+    file: "calorie-protein-calculator.html",
+    slug: "calorie-protein-calculator",
+    title: "Protein and Calorie Macro Split Calculator | UK",
+    description:
+      "Turn a daily calorie target and protein goal into grams of protein, carbohydrate and fat, with UK-friendly food context and live percentages.",
+    ogTitle: "Protein and Calorie Macro Split Calculator",
+    ogDescription:
+      "Split a calorie target into protein, carbohydrate and fat, with live grams and percentages.",
+    nav: "calculators",
+    kind: "calculator",
+    appKey: "calorie-protein-calculator",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calculators", file: "calculators.html" },
+      { name: "Macro split calculator" }
+    ],
+    about: ["Macronutrient splits", "Calorie targets", "Protein intake"],
+    mentions: ["Carbohydrate", "Dietary fat", "Energy density"],
+    keywords:
+      "macro calculator UK, protein calorie calculator, macro split, protein carbs fat calculator",
+    quickAnswer:
+      "Protein and carbohydrate provide about 4 kcal per gram, and fat provides about 9 kcal per gram. Set protein first, then decide how the remaining calories are split between carbohydrate and fat. A higher protein share can help with fullness and muscle retention, but the best split is one you can follow consistently.",
+    howTo: [
+      "Enter your daily calorie target.",
+      "Set a protein goal in grams or grams per kilogram.",
+      "Choose a carbohydrate and fat balance.",
+      "Check the live grams, calorie shares and protein per kilogram."
+    ]
+  },
+  {
+    file: "tdee-calculator.html",
+    slug: "tdee-calculator",
+    title: "TDEE Calculator UK: Maintenance, Deficit and Surplus",
+    description:
+      "Estimate BMR with Mifflin-St Jeor, calculate TDEE across activity levels, and pair maintenance, deficit or surplus calories with a daily protein target.",
+    ogTitle: "UK TDEE and Calorie Deficit Calculator",
+    ogDescription:
+      "Estimate BMR and TDEE, then compare maintenance, deficit and surplus calorie targets.",
+    nav: "calculators",
+    kind: "calculator",
+    appKey: "tdee-calculator",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calculators", file: "calculators.html" },
+      { name: "TDEE calculator" }
+    ],
+    about: ["Total Daily Energy Expenditure", "Basal metabolic rate", "Energy balance"],
+    mentions: ["Mifflin-St Jeor equation", "Physical activity level", "Calorie deficit"],
+    keywords:
+      "TDEE calculator UK, calorie deficit calculator, BMR calculator, maintenance calories",
+    quickAnswer:
+      "TDEE is an estimate of the calories you burn in a day. It combines your resting energy needs with the energy used by movement, exercise and digestion. A common starting point is a 300 to 500 kcal daily deficit for fat loss, or a 200 to 300 kcal surplus for gradual weight gain. Treat the number as a starting estimate and adjust it using your own weight trend over two to four weeks.",
+    howTo: [
+      "Enter your age, sex, height and weight.",
+      "Choose the activity level that matches your normal week.",
+      "Pick a maintenance, deficit or surplus calorie target.",
+      "Use the paired protein range and weekly weight trend to adjust."
+    ]
+  },
+  {
+    file: "bmi-calculator.html",
+    slug: "bmi-calculator",
+    title: "UK BMI Calculator: NHS Categories and Ethnic Thresholds",
+    description:
+      "Calculate BMI in kilograms or stones and pounds, with standard NHS adult categories and lower thresholds for South Asian, Chinese, Middle Eastern, Black African and African-Caribbean adults.",
+    ogTitle: "UK BMI Calculator with Ethnic-Specific Thresholds",
+    ogDescription:
+      "BMI in UK units with standard NHS categories and lower thresholds for several ethnic groups.",
+    nav: "calculators",
+    kind: "calculator",
+    appKey: "bmi-calculator",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calculators", file: "calculators.html" },
+      { name: "BMI calculator" }
+    ],
+    about: ["Body mass index", "Weight categories", "Ethnic-specific BMI thresholds"],
+    mentions: ["NHS guidance", "NICE guidance", "Waist circumference"],
+    keywords:
+      "BMI calculator UK, NHS BMI, stones and pounds BMI, South Asian BMI thresholds",
+    quickAnswer:
+      "BMI is weight in kilograms divided by height in metres squared. For most UK adults, NHS categories are 18.5 to 24.9 for a healthy weight, 25 to 29.9 for overweight and 30 or above for obesity. For adults of South Asian, Chinese, Middle Eastern, Black African or African-Caribbean heritage, UK guidance uses lower thresholds: 23 for overweight and 27.5 for obesity.",
+    howTo: [
+      "Choose kilograms or stones and pounds.",
+      "Enter your weight and height.",
+      "Select the threshold set that applies to you.",
+      "Read the BMI value, category and healthy weight range."
+    ]
+  },
+  {
+    file: "protein-scoop-calculator.html",
+    slug: "protein-scoop-calculator",
+    title: "Whey Scoop and Protein Cost Calculator | UK",
+    description:
+      "Convert a remaining protein gap into scoops of whey concentrate, whey isolate, clear whey or plant protein, with UK cost per serving and per 25 g of protein.",
+    ogTitle: "Whey Scoop and Supplement Cost Calculator",
+    ogDescription:
+      "Turn a protein gap into scoops and compare cost per serving and per 25 g of protein.",
+    nav: "calculators",
+    kind: "calculator",
+    appKey: "protein-scoop-calculator",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calculators", file: "calculators.html" },
+      { name: "Scoop calculator" }
+    ],
+    about: ["Whey protein", "Plant protein", "Supplement cost"],
+    mentions: ["Protein powder", "Cost per serving", "Protein per pound"],
+    keywords:
+      "whey scoop calculator, protein cost per serving, protein powder UK, plant protein cost",
+    quickAnswer:
+      "A typical whey scoop provides 20 to 25 g of protein and costs roughly 50p to £1.20 in the UK, depending on the product and pack size. Powder is a convenience food, not a requirement. Use it when you are short of your daily target, and compare the cost per 25 g of protein rather than the price of the tub alone.",
+    howTo: [
+      "Enter the protein still missing from your day.",
+      "Choose whey concentrate, whey isolate, clear whey or plant protein.",
+      "Adjust the product figures and pack price if you have a label.",
+      "Read the number of scoops and the cost per serving."
+    ]
+  },
+  {
+    file: "disclaimer.html",
+    slug: "disclaimer",
+    title: "Disclaimer | proteincalculator.uk",
+    description:
+      "The medical and educational disclaimer for proteincalculator.uk. Our calculators provide general estimates for healthy UK adults, not medical advice.",
+    ogTitle: "Disclaimer",
+    ogDescription:
+      "The medical and educational disclaimer for proteincalculator.uk.",
+    nav: null,
+    kind: "info",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Disclaimer" }
+    ],
+    about: ["Medical disclaimer", "Educational estimates"],
+    mentions: ["General practice", "Registered dietitian", "Healthcare"],
+    keywords: "proteincalculator.uk disclaimer, medical disclaimer, educational estimates"
+  },
+  {
+    file: "privacy.html",
+    slug: "privacy",
+    title: "Privacy Notice | proteincalculator.uk",
+    description:
+      "How proteincalculator.uk handles your data. The calculators run in your browser, with no accounts, analytics, advertising or tracking cookies.",
+    ogTitle: "Privacy Notice",
+    ogDescription:
+      "The calculators run in your browser, with no accounts, analytics or tracking cookies.",
+    nav: null,
+    kind: "info",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Privacy" }
+    ],
+    about: ["Privacy", "Browser-based calculations"],
+    mentions: ["Cookies", "Analytics", "Local storage"],
+    keywords: "proteincalculator.uk privacy, no cookies, browser calculator privacy"
+  },
+  {
+    file: "calculators.html",
+    slug: "calculators",
+    title: "Nutrition Calculators for the UK | proteincalculator.uk",
+    description:
+      "All seven UK nutrition calculators in one place: daily protein, goal protein, food protein, macro split, TDEE, BMI and supplement cost.",
+    ogTitle: "UK Nutrition Calculators",
+    ogDescription:
+      "Choose the protein, energy, BMI or supplement calculator that fits the question you are asking.",
+    nav: "calculators",
+    kind: "hub",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calculators" }
+    ],
+    about: ["Nutrition calculators", "Protein intake", "Energy needs", "Body mass index"],
+    mentions: ["UK units", "Daily protein", "Calorie targets"],
+    keywords:
+      "UK nutrition calculators, protein calculator, BMI calculator, TDEE calculator, macro calculator",
+    quickAnswer:
+      "Start with the daily protein calculator if you want a target to work towards. Use the goal, food, macro, TDEE and scoop tools to plan meals, split energy and check supplement costs. The BMI calculator is a separate screening tool, not a measure of body composition.",
+    faqs: [
+      {
+        q: "Which calculator should I use first?",
+        a: "Use the daily protein calculator first. It gives a daily target based on your weight, activity and goal. The other tools help you turn that target into meals, energy and shopping decisions."
+      },
+      {
+        q: "Do the calculators work in stones and pounds?",
+        a: "The protein and BMI calculators accept kilograms or stones and pounds. The TDEE, macro and scoop calculators also show UK-friendly units and costs."
+      },
+      {
+        q: "Do I need an account?",
+        a: "No. There are no accounts, no cookies and no analytics. Every calculation runs in your browser, and nothing you type is sent to us."
+      }
+    ]
+  },
+  {
+    file: "blog.html",
+    slug: "blog",
+    title: "Nutrition Notes and UK Protein Guides | proteincalculator.uk",
+    description:
+      "Plain-English guides to protein, energy and healthy eating in the UK, with visible sources, review dates and no hype.",
+    ogTitle: "Nutrition Notes and UK Protein Guides",
+    ogDescription:
+      "Plain-English guides to protein, energy and healthy eating, with visible sources and review dates.",
+    nav: "blog",
+    kind: "blog",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Blog" }
+    ],
+    about: ["Protein", "Nutrition", "Healthy eating"],
+    mentions: ["UK dietary guidance", "Energy balance", "Body mass index"],
+    keywords:
+      "UK nutrition blog, protein guide, healthy eating UK, protein per meal, BMI limitations",
+    quickAnswer:
+      "These notes explain the ideas behind the calculators in ordinary language. Each guide shows its sources and review date, and each one points back to the calculator that can put the idea into practice."
+  },
+  {
+    file: "blog-protein-uk-guide.html",
+    slug: "blog-protein-uk-guide",
+    title: "Protein in the UK Diet: How Much You Need and Where to Get It",
+    description:
+      "A practical UK guide to protein: what the 0.75 g/kg RNI means, who may need more, realistic portions and how to spread protein across the day.",
+    ogTitle: "Protein in the UK Diet",
+    ogDescription:
+      "What the UK RNI means, who may need more protein, and where to find it in everyday UK foods.",
+    nav: "blog",
+    kind: "article",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Blog", file: "blog.html" },
+      { name: "Protein in the UK diet" }
+    ],
+    about: ["Protein", "UK dietary guidance", "Healthy eating"],
+    mentions: ["Reference Nutrient Intake", "SACN", "Plant protein", "Whey protein"],
+    keywords:
+      "protein UK diet, how much protein, protein RNI, protein foods UK, plant protein",
+    published: "2026-11-18",
+    section: "Protein",
+    tags: ["Protein", "UK diet", "Healthy eating"],
+    quickAnswer:
+      "The UK RNI for protein is 0.75 g per kg per day, or about 56 g for a 75 kg adult. Many active adults choose 1.2 to 2.2 g/kg. You can meet either target with ordinary UK foods: eggs, milk, yoghurt, chicken, fish, beans, lentils, tofu and Quorn all contribute. Powder is optional.",
+    faqs: [
+      {
+        q: "How much protein does the UK RNI recommend?",
+        a: "The Reference Nutrient Intake for adults is 0.75 g of protein per kg of body weight per day. For a 75 kg adult that is about 56 g a day."
+      },
+      {
+        q: "Is the RNI the same as an optimal intake?",
+        a: "No. The RNI is set to meet the needs of nearly everyone in a healthy population and prevent deficiency. It is not a personal target for muscle gain, recovery or weight loss."
+      },
+      {
+        q: "Can I get enough protein from plant foods?",
+        a: "Yes, if you eat a varied diet with enough total energy. Beans, lentils, chickpeas, tofu, soya, nuts, seeds and wholegrains all provide protein. Combining different sources across the day is enough for most people."
+      }
+    ]
+  },
+  {
+    file: "blog-bmi-limitations.html",
+    slug: "blog-bmi-limitations",
+    title: "What BMI Can and Cannot Tell You | UK Guide",
+    description:
+      "BMI is a quick screening tool, not a diagnosis. Here is what it measures, where the NHS and NICE thresholds come from, and what it misses.",
+    ogTitle: "What BMI Can and Cannot Tell You",
+    ogDescription:
+      "A plain-English look at BMI, NHS categories and the things a single number cannot show.",
+    nav: "blog",
+    kind: "article",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Blog", file: "blog.html" },
+      { name: "What BMI can and cannot tell you" }
+    ],
+    about: ["Body mass index", "Weight categories", "Health screening"],
+    mentions: ["NHS", "NICE", "Waist circumference", "Body composition"],
+    keywords:
+      "BMI limitations, what BMI measures, NHS BMI categories, BMI ethnic thresholds",
+    published: "2026-11-22",
+    section: "Body metrics",
+    tags: ["BMI", "Weight", "Health screening"],
+    quickAnswer:
+      "BMI compares your weight with your height. It is useful as a quick check across large groups, and it can prompt a helpful conversation with a clinician. It cannot tell you how much muscle or fat you carry, where fat is stored, or how fit you are. For that reason it should be read alongside other information, not on its own.",
+    faqs: [
+      {
+        q: "Is BMI accurate for everyone?",
+        a: "No. BMI can overstate risk in muscular adults and understate it in people with low muscle mass. UK guidance also uses lower thresholds for several ethnic groups because health risk can rise at a lower BMI."
+      },
+      {
+        q: "What is a healthy BMI?",
+        a: "For most UK adults, the NHS describes 18.5 to 24.9 as a healthy weight range. For adults of South Asian, Chinese, Middle Eastern, Black African or African-Caribbean heritage, UK guidance uses 23 as the overweight threshold and 27.5 as the obesity threshold."
+      },
+      {
+        q: "Should I use BMI to decide my protein target?",
+        a: "No. Protein needs are based on body weight, activity and goals. BMI is a separate screening measure. If your BMI is outside the healthy range, or you have a health condition, speak to a GP or registered dietitian before making big changes."
+      }
+    ]
+  },
+  {
+    file: "blog-protein-per-meal.html",
+    slug: "blog-protein-per-meal",
+    title: "How to Spread Protein Across the Day | UK Meal Ideas",
+    description:
+      "How much protein to aim for at each meal, why the daily total matters most, and simple UK breakfast, lunch, dinner and snack ideas.",
+    ogTitle: "How to Spread Protein Across the Day",
+    ogDescription:
+      "Per-meal protein targets and practical UK meal ideas for hitting your daily total.",
+    nav: "blog",
+    kind: "article",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Blog", file: "blog.html" },
+      { name: "How to spread protein across the day" }
+    ],
+    about: ["Protein timing", "Meal planning", "Muscle protein synthesis"],
+    mentions: ["Breakfast", "Lunch", "Dinner", "Greek yoghurt", "Eggs"],
+    keywords:
+      "protein per meal, protein timing, high protein breakfast UK, protein meal ideas",
+    published: "2026-11-27",
+    section: "Meal planning",
+    tags: ["Protein", "Meals", "Muscle"],
+    quickAnswer:
+      "Aim for 20 to 40 g of protein at each main meal, and repeat that across three or four meals. The total for the day still matters most. A simple UK pattern is eggs or yoghurt at breakfast, chicken, fish, beans or tofu at lunch, and a palm-sized protein portion at dinner.",
+    faqs: [
+      {
+        q: "How much protein should I eat per meal?",
+        a: "A practical range is 20 to 40 g per main meal for most adults. Larger or very active people may need more, and smaller people may need less. The daily total is the first thing to get right."
+      },
+      {
+        q: "Does protein timing matter?",
+        a: "It matters less than the daily total. Spreading protein across the day can make the target easier to reach and may support muscle maintenance, but you do not need to eat at a precise minute."
+      },
+      {
+        q: "What is a high-protein breakfast in the UK?",
+        a: "Two or three eggs on toast, Greek yoghurt with oats and seeds, or a bowl of porridge made with milk and topped with nuts are simple options. Each can provide roughly 20 g of protein."
+      }
+    ]
+  },
+  {
+    file: "about.html",
+    slug: "about",
+    title: "About proteincalculator.uk | Our Approach",
+    description:
+      "Who runs proteincalculator.uk, how the calculators are built, and the editorial rules we use for sources, dates and health claims.",
+    ogTitle: "About proteincalculator.uk",
+    ogDescription:
+      "How we build plain UK nutrition calculators, choose sources and keep the site free of tracking.",
+    nav: "about",
+    kind: "about",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "About" }
+    ],
+    about: ["Nutrition education", "Editorial standards", "Health information"],
+    mentions: ["SACN", "NHS", "NICE", "British Nutrition Foundation"],
+    keywords:
+      "about proteincalculator.uk, nutrition calculator editorial policy, UK health information"
+  },
+  {
+    file: "contact.html",
+    slug: "contact",
+    title: "Contact proteincalculator.uk",
+    description:
+      "Contact the proteincalculator.uk editorial team about corrections, sources, accessibility or general questions. Email hello@proteincalculator.uk.",
+    ogTitle: "Contact proteincalculator.uk",
+    ogDescription:
+      "Send a correction, source suggestion or accessibility note to hello@proteincalculator.uk.",
+    nav: "contact",
+    kind: "contact",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Contact" }
+    ],
+    about: ["Contact information", "Corrections", "Accessibility"],
+    mentions: ["Email", "Editorial team"],
+    keywords: "contact proteincalculator.uk, nutrition calculator corrections, accessibility"
+  },
+  {
+    file: "glossary.html",
+    slug: "glossary",
+    title: "Nutrition Glossary: Plain-English Definitions | UK",
+    description:
+      "Plain-English definitions of protein, energy and UK nutrition terms, from RNI and TDEE to muscle protein synthesis and whey isolate.",
+    ogTitle: "Nutrition Glossary",
+    ogDescription:
+      "Plain-English definitions of the protein, energy and UK nutrition terms used on this site.",
+    nav: "glossary",
+    kind: "glossary",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Glossary" }
+    ],
+    about: ["Nutrition terms", "Protein", "Energy metabolism"],
+    mentions: ["Reference Nutrient Intake", "Total Daily Energy Expenditure", "Body mass index"],
+    keywords:
+      "nutrition glossary UK, protein terms, TDEE meaning, RNI meaning, macro definition",
+    quickAnswer:
+      "This glossary explains the words used across the site in everyday language. Each entry is short, linked to the page where the idea appears, and checked against UK guidance where a definition has a formal meaning."
+  }
+];
+
+const pageSchema = JSON.parse(
+  readFileSync(resolve("src/pages/page-schema.json"), "utf8")
+);
+
+function normaliseSchema(value) {
+  let text = JSON.stringify(value);
+  text = text.replaceAll(
+    "https://proteincalculator.uk/index.html#",
+    "https://proteincalculator.uk/#"
+  );
+  text = text.replaceAll(
+    "https://proteincalculator.uk/index.html",
+    "https://proteincalculator.uk/"
+  );
+  text = text.replace(
+    /https:\/\/proteincalculator\.uk\/([a-z0-9-]+)\.html#/g,
+    "https://proteincalculator.uk/$1#"
+  );
+  text = text.replace(
+    /https:\/\/proteincalculator\.uk\/([a-z0-9-]+)\.html/g,
+    "https://proteincalculator.uk/$1"
+  );
+  return JSON.parse(text);
+}
+
+function pageUrl(page) {
+  return page.slug ? `${SITE}/${page.slug}` : `${SITE}/`;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function cleanCopy(text) {
+  let out = text;
+  out = out.replace(
+    /<option([^>]*)>([^<]*)—([^<]*)<\/option>/g,
+    (_, attrs, before, after) =>
+      `<option${attrs}>${before.trim()} (${after.trim()})</option>`
+  );
+  out = out.replace(
+    /What the UK RNI means — and what it does not/g,
+    "What the UK RNI means, and what it does not"
+  );
+  out = out.replace(
+    /Educational estimates only — not medical advice\./g,
+    "Educational estimates only, not medical advice."
+  );
+  out = out.replace(
+    /Protein sources only — this is not a complete diet\./g,
+    "Protein sources only, so this is not a complete diet."
+  );
+  out = out.replace(/>—</g, ">-<");
+  out = out.replace(/>([^<>]+) — ([^<>]+)</g, ">$1: $2<");
+  out = out.replace(/\s*—\s*/g, ", ");
+  out = out.replace(/evidence-informed/g, "research-based");
+  out = out.replace(/Evidence-informed/g, "Research-based");
+  out = out.replace(/comprehensive/gi, "complete");
+  out = out.replace(/\bleverage\b/gi, "use");
+  out = out.replace(/\bseamless\b/gi, "simple");
+  out = out.replace(/\brobust\b/gi, "reliable");
+  out = out.replace(/\bholistic\b/gi, "whole-person");
+  out = out.replace(/\bempower\b/gi, "help");
+  out = out.replace(/\bunlock\b/gi, "open up");
+  out = out.replace(/\bdelve\b/gi, "look");
+  out = out.replace(/\bfurthermore\b/gi, "also");
+  out = out.replace(/\bmyriad\b/gi, "many");
+  out = out.replace(/\bin today's\b/gi, "in the current");
+  out = out.replace(/\blook no further\b/gi, "this is a good place to start");
+  return out;
+}
+
+const navigationItems = [
+  { href: "blog.html", label: "Blog", key: "blog" },
+  { href: "about.html", label: "About", key: "about" },
+  { href: "contact.html", label: "Contact", key: "contact" }
+];
+
+function logoMarkup(extraClass = "") {
+  return `<a class="inline-flex min-h-11 items-center gap-2.5 ${extraClass}" href="index.html" aria-label="${BRAND} home">
+              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
+                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
+              </svg>
+              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+            </a>`;
+}
+
+function renderHeader(page) {
+  const calculatorLinks = calculators
+    .map(
+      (item) => `<a class="nav-dropdown-link" href="${item.file}">
+                <span class="nav-dropdown-title">${item.short}</span>
+                <span class="nav-dropdown-description">${item.desc}</span>
+              </a>`
+    )
+    .join("\n              ");
+
+  const desktopNav = `<nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
+          <div class="nav-dropdown" data-nav-dropdown>
+            <button class="nav-dropdown-trigger" type="button" data-dropdown-trigger aria-expanded="false" aria-controls="calculators-menu">
+              Calculators
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4Z" clip-rule="evenodd"/></svg>
+            </button>
+            <div id="calculators-menu" class="nav-dropdown-panel">
+              <div class="grid gap-1 sm:grid-cols-2">
+                ${calculatorLinks}
+              </div>
+              <a class="nav-dropdown-footer" href="calculators.html">
+                <span>See all calculators</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+          ${navigationItems
+            .map(
+              (item) =>
+                `<a class="nav-link" href="${item.href}"${
+                  page.nav === item.key ? ' aria-current="page"' : ""
+                }>${item.label}</a>`
+            )
+            .join("\n          ")}
+        </nav>`;
+
+  const mobileGroups = `<div class="px-1 py-1">
+            <p class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-muted">Calculators</p>
+            <ul class="grid gap-0.5">
+              ${calculators
+                .map(
+                  (item) =>
+                    `<li><a class="nav-link w-full" href="${item.file}">${item.name}</a></li>`
+                )
+                .join("\n              ")}
+              <li><a class="nav-link w-full" href="calculators.html">All calculators</a></li>
+            </ul>
+            <p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-muted">Learn</p>
+            <ul class="grid gap-0.5">
+              <li><a class="nav-link w-full" href="blog.html"${page.nav === "blog" ? ' aria-current="page"' : ""}>Blog</a></li>
+              <li><a class="nav-link w-full" href="glossary.html"${page.nav === "glossary" ? ' aria-current="page"' : ""}>Glossary</a></li>
+              <li><a class="nav-link w-full" href="about.html"${page.nav === "about" ? ' aria-current="page"' : ""}>About</a></li>
+              <li><a class="nav-link w-full" href="contact.html"${page.nav === "contact" ? ' aria-current="page"' : ""}>Contact</a></li>
+            </ul>
+          </div>`;
+
+  return `<header class="site-header">
+    <div class="container-page flex min-h-16 items-center justify-between gap-3">
+      ${logoMarkup()}
+
+      ${desktopNav}
+
+      <details class="relative lg:hidden" data-mobile-menu>
+        <summary class="btn btn-secondary no-marker">Menu</summary>
+        <nav aria-label="Mobile" class="absolute right-0 top-12 z-50 max-h-[calc(100vh-5rem)] w-72 overflow-y-auto rounded-xl border border-line bg-white p-2 shadow-xl">
+          ${mobileGroups}
+          <div class="mt-1 border-t border-line px-1 pb-1 pt-2">
+            <a class="nav-link w-full" href="disclaimer.html">Disclaimer</a>
+            <a class="nav-link w-full" href="privacy.html">Privacy</a>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </header>`;
+}
+
+function renderFooter() {
+  return `<footer class="mt-16 border-t border-line bg-white">
+    <div class="container-page py-10">
+      <div class="grid gap-8 md:grid-cols-12">
+        <div class="md:col-span-4">
+          ${logoMarkup()}
+          <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">Free UK nutrition calculators for protein, energy, body metrics and supplements. Written for healthy adults, with sources shown and no medical claims.</p>
+          <p class="mt-3 text-xs leading-relaxed text-muted">No accounts. No cookies. No analytics. Calculations run in your browser.</p>
+        </div>
+        <nav class="md:col-span-3" aria-label="Calculators">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Calculators</h2>
+          <ul class="mt-3 grid gap-2 text-sm">
+            ${calculators
+              .map(
+                (item) =>
+                  `<li><a class="hover:text-primary" href="${item.file}">${item.short}</a></li>`
+              )
+              .join("\n            ")}
+            <li><a class="font-semibold text-primary hover:text-primary-strong" href="calculators.html">All calculators</a></li>
+          </ul>
+        </nav>
+        <nav class="md:col-span-2" aria-label="Learn">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Learn</h2>
+          <ul class="mt-3 grid gap-2 text-sm">
+            <li><a class="hover:text-primary" href="blog.html">Blog</a></li>
+            <li><a class="hover:text-primary" href="glossary.html">Glossary</a></li>
+            <li><a class="hover:text-primary" href="index.html#methodology">Methodology</a></li>
+            <li><a class="hover:text-primary" href="index.html#sources">Sources</a></li>
+          </ul>
+        </nav>
+        <nav class="md:col-span-3" aria-label="Site information">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Site</h2>
+          <ul class="mt-3 grid gap-2 text-sm">
+            <li><a class="hover:text-primary" href="about.html">About</a></li>
+            <li><a class="hover:text-primary" href="contact.html">Contact</a></li>
+            <li><a class="hover:text-primary" href="disclaimer.html">Disclaimer</a></li>
+            <li><a class="hover:text-primary" href="privacy.html">Privacy</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="mt-8 flex flex-col gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; 2026 ${BRAND}</p>
+        <p>Educational estimates only, not medical advice.</p>
+      </div>
+    </div>
+  </footer>`;
+}
+
+function breadcrumbMarkup(items) {
+  if (items.length < 2) return "";
+  const parts = items
+    .map((item, index) => {
+      const last = index === items.length - 1;
+      const content =
+        item.file && !last
+          ? `<a class="prose-link" href="${item.file}">${escapeHtml(item.name)}</a>`
+          : `<span${last ? ' aria-current="page"' : ""}>${escapeHtml(item.name)}</span>`;
+      return `<li>${content}</li>`;
+    })
+    .join('\n          <li aria-hidden="true">/</li>\n          ');
+  return `<nav aria-label="Breadcrumb" class="pt-6">
+        <ol class="flex flex-wrap items-center gap-2 text-xs text-muted">
+          ${parts}
+        </ol>
+      </nav>`;
+}
+
+function quickAnswerMarkup(page) {
+  if (!page.quickAnswer) return "";
+  return `<section class="pb-8" aria-labelledby="quick-answer-heading">
+        <div class="quick-answer">
+          <p class="quick-answer-label" id="quick-answer-heading">Quick answer</p>
+          <p class="quick-answer-text">${escapeHtml(page.quickAnswer)}</p>
+          <p class="mt-3 text-xs text-muted">Reviewed <time datetime="${MODIFIED}">${REVIEWED_LABEL}</time>. Educational estimate, not medical advice.</p>
+        </div>
+      </section>`;
+}
+
+function faqMarkup(faqs) {
+  const items = faqs
+    .map(
+      (item) => `<details class="faq">
+            <summary>${escapeHtml(item.q)}<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">${escapeHtml(item.a)}</p>
+          </details>`
+    )
+    .join("\n          ");
+  return `<section aria-labelledby="faq-heading" class="border-t border-line py-12">
+        <h2 id="faq-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+        <div class="mt-6 divide-y divide-line border-y border-line">
+          ${items}
+        </div>
+      </section>`;
+}
+
+function breadcrumbSchema(page) {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${pageUrl(page)}#breadcrumb`,
+    itemListElement: page.breadcrumb.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.file
+        ? item.file === "index.html"
+          ? `${SITE}/`
+          : `${SITE}/${item.file.replace(/\.html$/, "")}`
+        : pageUrl(page)
+    }))
+  };
+}
+
+function buildGraph(page) {
+  const url = pageUrl(page);
+  const organization = {
+    "@type": "Organization",
+    "@id": `${SITE}/#organization`,
+    name: BRAND,
+    alternateName: "Protein Calculator UK",
+    url: `${SITE}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE}/icon-512.png`,
+      width: 512,
+      height: 512
+    },
+    image: OG_IMAGE,
+    email: EMAIL,
+    description:
+      "A small UK nutrition publisher building plain-English calculators and guides for protein, energy and healthy eating.",
+    foundingDate: "2026",
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+    knowsAbout: knowledge
+  };
+
+  const website = {
+    "@type": "WebSite",
+    "@id": `${SITE}/#website`,
+    url: `${SITE}/`,
+    name: BRAND,
+    description:
+      "Free UK nutrition calculators for protein, BMI, calories and supplements, with sources and review dates.",
+    publisher: { "@id": `${SITE}/#organization` },
+    inLanguage: "en-GB"
+  };
+
+  const isArticle = page.kind === "article";
+  const webpage = {
+    "@type": isArticle
+      ? ["WebPage", "ItemPage"]
+      : page.kind === "about"
+        ? "AboutPage"
+        : page.kind === "contact"
+          ? "ContactPage"
+          : "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    isPartOf: { "@id": `${SITE}/#website` },
+    inLanguage: "en-GB",
+    datePublished: page.published || PUBLISHED,
+    dateModified: MODIFIED,
+    author: { "@id": `${SITE}/#organization` },
+    publisher: { "@id": `${SITE}/#organization` },
+    primaryImageOfPage: { "@id": `${url}#primaryimage` },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
+    about: page.about.map((name) => ({ "@type": "Thing", name })),
+    mentions: page.mentions.map((name) => ({ "@type": "Thing", name })),
+    keywords: page.keywords,
+    audience: {
+      "@type": "PeopleAudience",
+      geographicArea: { "@type": "Country", name: "United Kingdom" },
+      suggestedMinAge: 18
+    }
+  };
+
+  if (page.kind === "calculator" || page.kind === "article" || page.kind === "hub") {
+    webpage.speakable = {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".quick-answer", "h1"]
+    };
+  }
+
+  if (page.kind === "about") {
+    webpage.mainEntity = { "@id": `${SITE}/#organization` };
+  }
+
+  const image = {
+    "@type": "ImageObject",
+    "@id": `${url}#primaryimage`,
+    url: OG_IMAGE,
+    width: 1200,
+    height: 630,
+    caption: `${page.ogTitle} | ${BRAND}`
+  };
+
+  const graph = [organization, website, webpage, image, breadcrumbSchema(page)];
+
+  if (page.appKey && pageSchema[page.appKey]) {
+    graph.push(...normaliseSchema(pageSchema[page.appKey]));
+  }
+
+  if (page.faqs) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: page.faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a }
+      }))
+    });
+  }
+
+  if (page.howTo) {
+    graph.push({
+      "@type": "HowTo",
+      "@id": `${url}#howto`,
+      name: howToNames[page.file] || `How to use the ${page.title.split("|")[0].trim()}`,
+      description: page.description,
+      totalTime: "PT2M",
+      step: page.howTo.map((text, index) => ({
+        "@type": "HowToStep",
+        position: index + 1,
+        text
+      }))
+    });
+  }
+
+  if (page.kind === "hub") {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${url}#calculator-list`,
+      name: "UK nutrition calculators",
+      numberOfItems: calculators.length,
+      itemListElement: calculators.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        url: item.slug ? `${SITE}/${item.slug}` : `${SITE}/`
+      }))
+    });
+  }
+
+  if (page.kind === "blog") {
+    const posts = pages.filter((item) => item.kind === "article");
+    graph.push({
+      "@type": "Blog",
+      "@id": `${url}#blog`,
+      name: "Nutrition notes and UK protein guides",
+      description: page.description,
+      inLanguage: "en-GB",
+      publisher: { "@id": `${SITE}/#organization` },
+      blogPost: posts.map((item) => ({ "@id": `${pageUrl(item)}#article` }))
+    });
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${url}#article-list`,
+      name: "Latest nutrition guides",
+      numberOfItems: posts.length,
+      itemListElement: posts.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.title,
+        url: pageUrl(item)
+      }))
+    });
+  }
+
+  if (page.kind === "article") {
+    const words = page.wordCount || 0;
+    graph.push({
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: page.title,
+      description: page.description,
+      url,
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      image: { "@id": `${url}#primaryimage` },
+      datePublished: page.published,
+      dateModified: MODIFIED,
+      author: { "@id": `${SITE}/#organization` },
+      publisher: { "@id": `${SITE}/#organization` },
+      inLanguage: "en-GB",
+      articleSection: page.section,
+      keywords: page.tags.join(", "),
+      wordCount: words,
+      isPartOf: { "@id": `${SITE}/#website` },
+      about: page.about.map((name) => ({ "@type": "Thing", name })),
+      mentions: page.mentions.map((name) => ({ "@type": "Thing", name }))
+    });
+  }
+
+  if (page.kind === "contact") {
+    graph.push({
+      "@type": "ContactPoint",
+      "@id": `${url}#contactpoint`,
+      contactType: "Editorial enquiries",
+      email: EMAIL,
+      availableLanguage: "English",
+      areaServed: { "@type": "Country", name: "United Kingdom" },
+      url
+    });
+  }
+
+  if (page.kind === "glossary") {
+    graph.push({
+      "@type": "DefinedTermSet",
+      "@id": `${url}#glossary`,
+      name: "UK nutrition glossary",
+      description: page.description,
+      inLanguage: "en-GB",
+      hasDefinedTerm: glossaryTerms.map((term) => ({
+        "@type": "DefinedTerm",
+        "@id": `${url}#${term.id}`,
+        name: term.term,
+        description: term.definition,
+        inDefinedTermSet: { "@id": `${url}#glossary` }
+      }))
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph
+  };
+}
+
+const glossaryTerms = [
+  {
+    id: "rni",
+    term: "Reference Nutrient Intake (RNI)",
+    definition:
+      "The amount of a nutrient that meets the needs of about 97.5% of a healthy population group. The UK protein RNI for adults is 0.75 g per kg per day."
+  },
+  {
+    id: "ear",
+    term: "Estimated Average Requirement (EAR)",
+    definition:
+      "The amount of a nutrient that meets the needs of about half of a healthy population group. It is used to estimate population needs, not as a personal target."
+  },
+  {
+    id: "lrn",
+    term: "Lower Reference Nutrient Intake (LRNI)",
+    definition:
+      "The amount of a nutrient that meets the needs of only a small proportion of a population group. Habitual intake below the LRNI is likely to be inadequate."
+  },
+  {
+    id: "protein",
+    term: "Protein",
+    definition:
+      "A nutrient made of amino acids. The body uses it for muscle, organs, skin, enzymes and many other jobs. Good UK sources include meat, fish, eggs, dairy, beans, lentils, tofu and soya."
+  },
+  {
+    id: "essential-amino-acids",
+    term: "Essential amino acids",
+    definition:
+      "The nine amino acids the body cannot make in sufficient amounts. They must come from food. Animal proteins and soya provide all nine; most plant foods are lower in one or two, which is why variety matters."
+  },
+  {
+    id: "leucine",
+    term: "Leucine",
+    definition:
+      "An essential amino acid that helps trigger muscle protein synthesis. Dairy, meat, fish, eggs, soya and whey are rich sources."
+  },
+  {
+    id: "muscle-protein-synthesis",
+    term: "Muscle protein synthesis (MPS)",
+    definition:
+      "The process the body uses to build new muscle protein. It rises after eating protein and after resistance exercise, and it is balanced over the day by muscle protein breakdown."
+  },
+  {
+    id: "g-per-kg",
+    term: "Grams per kilogram (g/kg)",
+    definition:
+      "A way to express nutrient needs relative to body weight. A 70 kg adult eating 1.6 g/kg takes in 112 g of protein a day (70 x 1.6)."
+  },
+  {
+    id: "bmr",
+    term: "Basal metabolic rate (BMR)",
+    definition:
+      "The energy your body uses at rest for breathing, circulation, temperature control and cell repair. It is the largest part of most people's daily energy use."
+  },
+  {
+    id: "tdee",
+    term: "Total Daily Energy Expenditure (TDEE)",
+    definition:
+      "An estimate of all the calories you burn in a day. It combines BMR, everyday movement, exercise and the energy used to digest food."
+  },
+  {
+    id: "neat",
+    term: "Non-exercise activity thermogenesis (NEAT)",
+    definition:
+      "The energy used for movement that is not planned exercise, such as walking, standing, fidgeting and household tasks."
+  },
+  {
+    id: "tef",
+    term: "Thermic effect of food (TEF)",
+    definition:
+      "The energy used to digest, absorb and process food. It is a small part of daily energy use and varies with the mix of nutrients eaten."
+  },
+  {
+    id: "calorie-deficit",
+    term: "Calorie deficit",
+    definition:
+      "Eating fewer calories than you burn over time. A deficit is the underlying reason for weight loss, but the size of the deficit affects hunger, energy and muscle retention."
+  },
+  {
+    id: "maintenance-calories",
+    term: "Maintenance calories",
+    definition:
+      "The calorie intake that keeps body weight broadly stable over time. It is an estimate, and it changes with activity, body size and life circumstances."
+  },
+  {
+    id: "macro-split",
+    term: "Macro split",
+    definition:
+      "The share of daily calories coming from protein, carbohydrate and fat. Protein and carbohydrate provide about 4 kcal per gram, and fat provides about 9 kcal per gram."
+  },
+  {
+    id: "bmi",
+    term: "Body mass index (BMI)",
+    definition:
+      "Weight in kilograms divided by height in metres squared. It is a quick screening measure for weight categories, not a direct measure of body fat or health."
+  },
+  {
+    id: "body-recomposition",
+    term: "Body recomposition",
+    definition:
+      "Losing fat while gaining or keeping muscle at the same time. It usually needs resistance training, enough protein and a moderate calorie intake."
+  },
+  {
+    id: "whey-concentrate",
+    term: "Whey concentrate",
+    definition:
+      "A dairy protein powder with roughly 70 to 80 g of protein per 100 g. It usually costs less than isolate and contains a little lactose and fat."
+  },
+  {
+    id: "whey-isolate",
+    term: "Whey isolate",
+    definition:
+      "A filtered whey powder with roughly 85 to 90 g of protein per 100 g. It is lower in lactose and often more expensive than concentrate."
+  },
+  {
+    id: "clear-whey",
+    term: "Clear whey",
+    definition:
+      "A whey protein drink that is filtered to remove most fat and lactose, giving a light, juice-like texture. Protein per scoop varies by brand."
+  },
+  {
+    id: "plant-protein",
+    term: "Plant protein",
+    definition:
+      "Protein powder made from pea, soya, rice, hemp or blends. A blend can provide a broader amino acid profile than a single plant source."
+  },
+  {
+    id: "cofid",
+    term: "CoFID",
+    definition:
+      "The UK Composition of Foods Integrated Dataset, published by Public Health England and now maintained on GOV.UK. It is a reference source for the nutrient content of foods."
+  },
+  {
+    id: "sacn",
+    term: "SACN",
+    definition:
+      "The Scientific Advisory Committee on Nutrition, which advises UK health departments on nutrition and related health matters."
+  },
+  {
+    id: "nice",
+    term: "NICE",
+    definition:
+      "The National Institute for Health and Care Excellence, which produces UK guidance on health conditions, including weight management."
+  },
+  {
+    id: "stone",
+    term: "Stone",
+    definition:
+      "A UK unit of weight equal to 14 pounds, or about 6.35 kg. A person who weighs 12 stone weighs about 76.2 kg."
+  }
+];
+
+function renderPage(page) {
+  const fragmentPath = resolve(`src/pages/${page.file.replace(/\.html$/, "")}.main.html`);
+  if (!existsSync(fragmentPath)) {
+    throw new Error(`Missing fragment: ${fragmentPath}`);
+  }
+
+  let main = readFileSync(fragmentPath, "utf8").trim();
+  main = main.replace(/\s*<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/, "");
+  main = cleanCopy(main);
+
+  if (page.faqs && main.includes("<!-- FAQ -->")) {
+    main = main.replace("<!-- FAQ -->", faqMarkup(page.faqs));
+  }
+  main = main.replace("<!-- FAQ -->", "");
+
+  if (page.quickAnswer && !main.includes('class="quick-answer')) {
+    const marker = '<section data-calculator=';
+    if (main.includes(marker)) {
+      main = main.replace(marker, `${quickAnswerMarkup(page)}\n\n      ${marker}`);
+    } else {
+      const firstSectionEnd = main.indexOf("</section>");
+      if (firstSectionEnd !== -1) {
+        const insertAt = firstSectionEnd + "</section>".length;
+        main = `${main.slice(0, insertAt)}\n\n      ${quickAnswerMarkup(page)}${main.slice(insertAt)}`;
+      }
+    }
+  }
+
+  const breadcrumb = breadcrumbMarkup(page.breadcrumb);
+  if (breadcrumb) {
+    main = main.replace(
+      '<div class="container-page">',
+      `<div class="container-page">\n      ${breadcrumb}`
+    );
+  }
+
+  const canonical = pageUrl(page);
+  const isArticle = page.kind === "article";
+  const ogType = isArticle ? "article" : "website";
+  const robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
+  const graph = buildGraph(page);
+
+  const articleMeta = isArticle
+    ? `  <meta property="article:published_time" content="${page.published}">
+  <meta property="article:modified_time" content="${MODIFIED}">
+  <meta property="article:author" content="${BRAND}">
+  <meta property="article:section" content="${page.section}">
+${page.tags
+  .map((tag) => `  <meta property="article:tag" content="${tag}">`)
+  .join("\n")}
+`
+    : "";
+
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(page.title)}</title>
+  <meta name="description" content="${escapeHtml(page.description)}">
+  <link rel="canonical" href="${canonical}">
+  <meta name="robots" content="${robots}">
+  <meta name="author" content="${BRAND} editorial team">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="geo.region" content="GB">
+  <meta name="geo.placename" content="United Kingdom">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" hreflang="en-GB" href="${canonical}">
+  <link rel="alternate" hreflang="x-default" href="${canonical}">
+  <meta property="og:type" content="${ogType}">
+  <meta property="og:site_name" content="${BRAND}">
+  <meta property="og:title" content="${escapeHtml(page.ogTitle)}">
+  <meta property="og:description" content="${escapeHtml(page.ogDescription)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${OG_IMAGE}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeHtml(page.ogTitle)}">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(page.ogTitle)}">
+  <meta name="twitter:description" content="${escapeHtml(page.ogDescription)}">
+  <meta name="twitter:image" content="${OG_IMAGE}">
+${articleMeta}  <link rel="stylesheet" href="output.css">
+  <script type="application/ld+json">
+${JSON.stringify(graph, null, 2)}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  ${renderHeader(page)}
+
+  <main id="main-content" tabindex="-1">
+${main}
+  </main>
+
+  ${renderFooter()}
+
+  <script src="js/site.js" defer></script>
+  ${page.kind === "calculator" ? '<script src="js/calculators.js" defer></script>' : ""}
+</body>
+</html>
+`;
+}
+
+let written = 0;
+for (const page of pages) {
+  if (page.kind === "article") {
+    const fragment = readFileSync(
+      resolve(`src/pages/${page.file.replace(/\.html$/, "")}.main.html`),
+      "utf8"
+    );
+    const text = fragment.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    page.wordCount = text.split(" ").filter(Boolean).length;
+  }
+  const html = cleanCopy(renderPage(page));
+  writeFileSync(resolve(`dist/${page.file}`), html);
+  written += 1;
+}
+
+for (const file of ["llms.txt", "sitemap.xml", "robots.txt"]) {
+  copyFileSync(resolve("src", file), resolve("dist", file));
+}
+console.log(`Generated ${written} pages in dist/ and copied llms.txt, sitemap.xml and robots.txt`);

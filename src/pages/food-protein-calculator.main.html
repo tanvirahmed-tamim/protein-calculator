@@ -1,0 +1,446 @@
+<div class="container-page">
+      <nav aria-label="Breadcrumb" class="pt-6">
+        <ol class="flex flex-wrap items-center gap-2 text-xs text-muted">
+          <li><a class="prose-link" href="index.html">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">Food protein calculator</li>
+        </ol>
+      </nav>
+
+      <section class="pb-10 pt-8 sm:pt-10" aria-labelledby="page-title">
+        <p class="eyebrow">UK food counter</p>
+        <h1 id="page-title" class="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">UK food &amp; meal protein counter</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">Tick common UK foods, adjust the portion and assign each one to a meal. The totals update with protein, calories and a meal-by-meal breakdown.</p>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Key features">
+          <li class="chip">Common UK foods</li>
+          <li class="chip">Realistic portions</li>
+          <li class="chip">Meal subtotals</li>
+        </ul>
+      </section>
+
+      <section data-calculator="food" aria-labelledby="calc-heading" class="pb-12">
+        <h2 id="calc-heading" class="sr-only">Food protein counter</h2>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="card min-w-0 p-5 sm:p-7 lg:col-span-8">
+            <form novalidate>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-semibold">Build your day</h3>
+                  <p class="text-xs text-muted">Untick a food to remove it. Change the portion in grams.</p>
+                </div>
+                <button type="reset" class="btn btn-secondary">Reset example</button>
+              </div>
+
+              <div class="table-wrap mt-4" role="region" aria-label="Protein and energy from selected foods, with meal assignment. Scroll sideways to see all columns." tabindex="0">
+                <table class="table-base min-w-[46rem]">
+                  <caption>Protein and energy from selected foods, with meal assignment.</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Food</th>
+                      <th scope="col">Portion</th>
+                      <th scope="col">Meal</th>
+                      <th scope="col" class="text-right">Protein</th>
+                      <th scope="col" class="text-right">Energy</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-food-row data-protein-100g="12.6" data-kcal-100g="143">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" checked data-food-check>
+                          <span><span class="font-medium">Eggs, whole</span><span class="block text-xs font-normal text-muted">about 2 medium eggs</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="5" value="100" data-food-portion aria-label="Portion in grams for eggs">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for eggs">
+                          <option value="breakfast" selected>Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack">Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>12.6</output> g</td>
+                      <td class="table-num"><output data-row-kcal>143</output> kcal</td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="13" data-kcal-100g="380">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" checked data-food-check>
+                          <span><span class="font-medium">Rolled oats</span><span class="block text-xs font-normal text-muted">dry weight</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="5" value="40" data-food-portion aria-label="Portion in grams for rolled oats">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for rolled oats">
+                          <option value="breakfast" selected>Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack">Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>5.2</output> g</td>
+                      <td class="table-num"><output data-row-kcal>152</output> kcal</td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="10" data-kcal-100g="57">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" checked data-food-check>
+                          <span><span class="font-medium">Greek yogurt, 0%</span><span class="block text-xs font-normal text-muted">plain</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="10" value="170" data-food-portion aria-label="Portion in grams for Greek yogurt">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for Greek yogurt">
+                          <option value="breakfast" selected>Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack">Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>17.0</output> g</td>
+                      <td class="table-num"><output data-row-kcal>97</output> kcal</td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="11" data-kcal-100g="63">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" data-food-check>
+                          <span><span class="font-medium">Skyr, plain</span><span class="block text-xs font-normal text-muted">high-protein yogurt</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="10" value="150" data-food-portion aria-label="Portion in grams for skyr">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for skyr">
+                          <option value="breakfast">Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack" selected>Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>—</output></td>
+                      <td class="table-num"><output data-row-kcal>—</output></td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="31" data-kcal-100g="165">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" checked data-food-check>
+                          <span><span class="font-medium">Chicken breast</span><span class="block text-xs font-normal text-muted">cooked, skinless</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="10" value="150" data-food-portion aria-label="Portion in grams for chicken breast">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for chicken breast">
+                          <option value="breakfast">Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner" selected>Dinner</option>
+                          <option value="snack">Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>46.5</output> g</td>
+                      <td class="table-num"><output data-row-kcal>248</output> kcal</td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="9" data-kcal-100g="116">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" checked data-food-check>
+                          <span><span class="font-medium">Red lentils</span><span class="block text-xs font-normal text-muted">cooked</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="10" value="150" data-food-portion aria-label="Portion in grams for red lentils">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for red lentils">
+                          <option value="breakfast">Breakfast</option>
+                          <option value="lunch" selected>Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack">Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>13.5</output> g</td>
+                      <td class="table-num"><output data-row-kcal>174</output> kcal</td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="4.7" data-kcal-100g="81">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" checked data-food-check>
+                          <span><span class="font-medium">Baked beans</span><span class="block text-xs font-normal text-muted">in tomato sauce</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="10" value="200" data-food-portion aria-label="Portion in grams for baked beans">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for baked beans">
+                          <option value="breakfast">Breakfast</option>
+                          <option value="lunch" selected>Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack">Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>9.4</output> g</td>
+                      <td class="table-num"><output data-row-kcal>162</output> kcal</td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="3.4" data-kcal-100g="50">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" checked data-food-check>
+                          <span><span class="font-medium">Semi-skimmed milk</span><span class="block text-xs font-normal text-muted">200 ml ≈ 200 g</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="10" value="200" data-food-portion aria-label="Portion in grams for semi-skimmed milk">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for semi-skimmed milk">
+                          <option value="breakfast">Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack" selected>Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>6.8</output> g</td>
+                      <td class="table-num"><output data-row-kcal>100</output> kcal</td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="3.4" data-kcal-100g="35">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" data-food-check>
+                          <span><span class="font-medium">Skimmed milk</span><span class="block text-xs font-normal text-muted">200 ml ≈ 200 g</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="10" value="200" data-food-portion aria-label="Portion in grams for skimmed milk">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for skimmed milk">
+                          <option value="breakfast">Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack" selected>Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>—</output></td>
+                      <td class="table-num"><output data-row-kcal>—</output></td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="11" data-kcal-100g="98">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" data-food-check>
+                          <span><span class="font-medium">Cottage cheese</span><span class="block text-xs font-normal text-muted">natural</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="10" value="100" data-food-portion aria-label="Portion in grams for cottage cheese">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for cottage cheese">
+                          <option value="breakfast">Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack" selected>Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>—</output></td>
+                      <td class="table-num"><output data-row-kcal>—</output></td>
+                    </tr>
+                    <tr data-food-row data-protein-100g="80" data-kcal-100g="400">
+                      <th scope="row">
+                        <label class="flex min-h-11 items-center gap-3">
+                          <input class="h-5 w-5 shrink-0 accent-primary" type="checkbox" checked data-food-check>
+                          <span><span class="font-medium">Whey powder</span><span class="block text-xs font-normal text-muted">typical 30 g scoop</span></span>
+                        </label>
+                      </th>
+                      <td>
+                        <div class="flex items-center gap-1.5">
+                          <input class="input h-11 min-h-11 w-20" type="number" inputmode="numeric" min="0" max="1000" step="5" value="30" data-food-portion aria-label="Portion in grams for whey powder">
+                          <span class="text-xs text-muted">g</span>
+                        </div>
+                      </td>
+                      <td>
+                        <select class="input h-11 min-h-11 text-sm" data-food-meal aria-label="Meal for whey powder">
+                          <option value="breakfast">Breakfast</option>
+                          <option value="lunch">Lunch</option>
+                          <option value="dinner">Dinner</option>
+                          <option value="snack" selected>Snack</option>
+                        </select>
+                      </td>
+                      <td class="table-num"><output data-row-protein>24.0</output> g</td>
+                      <td class="table-num"><output data-row-kcal>120</output> kcal</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row" colspan="3">Selected total</th>
+                      <td class="table-num"><output data-out="food-total-protein">135.0</output> g</td>
+                      <td class="table-num"><output data-out="food-total-kcal">1,195</output> kcal</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-muted">Values are typical reference figures. Brands and cooking methods vary. Protein sources only — this is not a complete diet.</p>
+            </form>
+          </div>
+
+          <div class="min-w-0 space-y-4 lg:col-span-4 lg:sticky lg:top-24">
+            <div class="result-panel" aria-labelledby="results-heading">
+              <h3 id="results-heading" class="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Selected total</h3>
+              <p class="mt-3 flex items-baseline gap-2">
+                <output class="tnum text-5xl font-semibold tracking-tight" data-out="food-total-protein">135.0</output>
+                <span class="text-lg text-muted">g protein</span>
+              </p>
+              <p class="mt-1 text-sm text-muted" data-out="food-status">8 foods selected · 135.0 g protein · 1,195 kcal</p>
+              <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-primary/15 pt-5 text-sm">
+                <div><dt class="text-muted">Energy</dt><dd class="mt-1 font-semibold tnum"><span data-out="food-total-kcal">1,195</span> kcal</dd></div>
+                <div><dt class="text-muted">Protein density</dt><dd class="mt-1 font-semibold tnum"><span data-out="food-density">11.3</span> g / 100 kcal</dd></div>
+              </dl>
+              <p class="sr-only" data-out="live-summary" aria-live="polite" aria-atomic="true"></p>
+              <noscript><p class="callout mt-5">Live totals need JavaScript. The example total above remains visible until scripts are enabled.</p></noscript>
+            </div>
+
+            <div class="card p-5">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">By meal</h3>
+              <dl class="mt-3 grid grid-cols-2 gap-3 text-sm">
+                <div><dt class="text-muted">Breakfast</dt><dd class="mt-0.5 font-semibold tnum"><span data-out="food-breakfast">34.8</span> g</dd></div>
+                <div><dt class="text-muted">Lunch</dt><dd class="mt-0.5 font-semibold tnum"><span data-out="food-lunch">22.9</span> g</dd></div>
+                <div><dt class="text-muted">Dinner</dt><dd class="mt-0.5 font-semibold tnum"><span data-out="food-dinner">46.5</span> g</dd></div>
+                <div><dt class="text-muted">Snack</dt><dd class="mt-0.5 font-semibold tnum"><span data-out="food-snack">30.8</span> g</dd></div>
+              </dl>
+            </div>
+
+            <div class="rounded-lg border border-line bg-white px-4 py-3 text-xs leading-relaxed text-muted">
+              <strong class="font-semibold text-ink">Not medical advice.</strong> Food values are estimates. <a class="prose-link" href="#disclaimer">Read the disclaimer</a>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="reference-heading" class="border-t border-line py-12">
+        <h2 id="reference-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Protein per 100 g reference</h2>
+        <p class="mt-3 max-w-2xl text-pretty text-muted">These are the typical values used in the table. Use them as a planning guide, not a substitute for the label on your food.</p>
+        <div class="table-wrap mt-6" role="region" aria-label="Typical protein and energy values per 100 g for common UK protein foods." tabindex="0">
+          <table class="table-base">
+            <caption>Typical protein and energy values per 100 g for common UK protein foods.</caption>
+            <thead>
+              <tr><th scope="col">Food</th><th scope="col" class="text-right">Protein / 100 g</th><th scope="col" class="text-right">Energy / 100 g</th><th scope="col">Typical portion</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Chicken breast, cooked</th><td class="table-num">31 g</td><td class="table-num">165 kcal</td><td>150 g</td></tr>
+              <tr><th scope="row">Eggs, whole</th><td class="table-num">12.6 g</td><td class="table-num">143 kcal</td><td>2 medium (100 g)</td></tr>
+              <tr><th scope="row">Greek yogurt, 0%</th><td class="table-num">10 g</td><td class="table-num">57 kcal</td><td>170 g</td></tr>
+              <tr><th scope="row">Skyr, plain</th><td class="table-num">11 g</td><td class="table-num">63 kcal</td><td>150 g</td></tr>
+              <tr><th scope="row">Rolled oats, dry</th><td class="table-num">13 g</td><td class="table-num">380 kcal</td><td>40 g</td></tr>
+              <tr><th scope="row">Semi-skimmed milk</th><td class="table-num">3.4 g</td><td class="table-num">50 kcal</td><td>200 ml</td></tr>
+              <tr><th scope="row">Skimmed milk</th><td class="table-num">3.4 g</td><td class="table-num">35 kcal</td><td>200 ml</td></tr>
+              <tr><th scope="row">Cottage cheese</th><td class="table-num">11 g</td><td class="table-num">98 kcal</td><td>100 g</td></tr>
+              <tr><th scope="row">Red lentils, cooked</th><td class="table-num">9 g</td><td class="table-num">116 kcal</td><td>150 g</td></tr>
+              <tr><th scope="row">Baked beans</th><td class="table-num">4.7 g</td><td class="table-num">81 kcal</td><td>200 g</td></tr>
+              <tr><th scope="row">Whey powder</th><td class="table-num">80 g</td><td class="table-num">400 kcal</td><td>30 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="related-heading" class="border-t border-line py-12">
+        <h2 id="related-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Related calculators</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="goal-protein-calculator.html">
+            <h3 class="font-semibold">Goal protein calculator</h3>
+            <p class="mt-1 text-sm text-muted">Set a daily target and divide it across meals.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Plan goals <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="calorie-protein-calculator.html">
+            <h3 class="font-semibold">Macro split</h3>
+            <p class="mt-1 text-sm text-muted">Fit protein into a calorie target with carbs and fat.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Split macros <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="protein-scoop-calculator.html">
+            <h3 class="font-semibold">Scoop estimator</h3>
+            <p class="mt-1 text-sm text-muted">Cover the remaining gap with whey or plant protein.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Estimate scoops <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" class="border-t border-line py-12">
+        <h2 id="faq-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+        <div class="mt-6 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>Are the food weights cooked or raw?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">The values use the portion described in each row. Chicken and lentils are treated as cooked, oats as dry, and milk as millilitres approximated to grams. Cooking changes weight, so weigh foods in the state shown.</p>
+          </details>
+          <details class="faq">
+            <summary>Why do protein and calorie totals not match a simple 4 kcal per gram rule?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Protein supplies about 4 kcal per gram, but foods also contain fat, carbohydrate, water and fibre. The calorie column is the whole-food energy, not just the energy from protein.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I use millilitres for milk?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Yes, for milk and similar liquids you can treat 1 ml as approximately 1 g. The totals are estimates either way.</p>
+          </details>
+          <details class="faq">
+            <summary>Why are the values different from my food label?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Brands, breeds, cooking methods and portion sizes vary. The values here are typical reference figures intended for planning, not laboratory analysis of your exact meal.</p>
+          </details>
+          <details class="faq">
+            <summary>Is this a complete diet planner?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">No. It counts protein and calories from selected protein foods only. A balanced diet also needs vegetables, fruit, fibre, fats and enough total energy.</p>
+          </details>
+        </div>
+      </section>
+
+      <aside id="disclaimer" aria-labelledby="disclaimer-heading" class="my-10 rounded-xl border border-accent/20 bg-accent-soft p-5 sm:p-6">
+        <h2 id="disclaimer-heading" class="text-sm font-semibold text-accent">Important: food values are estimates</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">Typical food values vary by brand, cut, cooking method and portion. This counter is an educational planning tool, not a clinical diet record. If you need to manage a medical condition or an eating disorder, use individual advice from a registered dietitian.</p>
+        <p class="mt-2 text-sm"><a class="prose-link" href="disclaimer.html">Read the full disclaimer</a></p>
+      </aside>
+
+      <section id="sources" aria-labelledby="sources-heading" class="border-t border-line py-10">
+        <h2 id="sources-heading" class="text-sm font-semibold">Sources and further reading</h2>
+        <ul class="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
+          <li><a class="prose-link" href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid" rel="noopener">GOV.UK — McCance and Widdowson CoFID</a></li>
+          <li><a class="prose-link" href="https://www.nhs.uk/live-well/eat-well/" rel="noopener">NHS — eating a balanced diet</a></li>
+          <li><a class="prose-link" href="https://www.nutrition.org.uk/healthy-sustainable-diets/protein/" rel="noopener">British Nutrition Foundation — protein</a></li>
+        </ul>
+        <p class="mt-4 text-xs text-muted">Last reviewed <time datetime="2026-12-03">3 December 2026</time>.</p>
+      </section>
+    </div>

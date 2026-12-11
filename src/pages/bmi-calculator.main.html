@@ -1,0 +1,271 @@
+<div class="container-page">
+      <nav aria-label="Breadcrumb" class="pt-6">
+        <ol class="flex flex-wrap items-center gap-2 text-xs text-muted">
+          <li><a class="prose-link" href="index.html">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">BMI calculator</li>
+        </ol>
+      </nav>
+
+      <section class="pb-10 pt-8 sm:pt-10" aria-labelledby="page-title">
+        <p class="eyebrow">UK body metrics</p>
+        <h1 id="page-title" class="mt-4 max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">UK BMI calculator</h1>
+        <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-muted">Calculate body mass index in kilograms or stones and pounds, then read it against standard adult categories or the lower thresholds advised for several ethnic groups.</p>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Key features">
+          <li class="chip">Stones &amp; pounds</li>
+          <li class="chip">NHS-aligned categories</li>
+          <li class="chip">Lower ethnic thresholds</li>
+        </ul>
+      </section>
+
+      <section data-calculator="bmi" aria-labelledby="calc-heading" class="pb-12">
+        <h2 id="calc-heading" class="sr-only">BMI calculator</h2>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="card p-5 sm:p-7 lg:col-span-7">
+            <form novalidate>
+              <fieldset>
+                <legend class="field-label">Height</legend>
+                <div class="segmented mt-2">
+                  <input type="radio" name="height-unit" id="height-unit-cm" value="cm" checked>
+                  <label for="height-unit-cm">Centimetres</label>
+                  <input type="radio" name="height-unit" id="height-unit-ft" value="ft">
+                  <label for="height-unit-ft">Feet &amp; inches</label>
+                </div>
+                <div data-unit-panel="height-cm" class="mt-4">
+                  <label for="height-cm" class="sr-only">Height in centimetres</label>
+                  <div class="input-suffix">
+                    <input class="input" id="height-cm" name="height-cm" type="number" inputmode="decimal" min="120" max="230" step="0.1" value="175" aria-describedby="height-help">
+                    <span>cm</span>
+                  </div>
+                </div>
+                <div data-unit-panel="height-ft" class="mt-4 grid grid-cols-2 gap-3" hidden>
+                  <div>
+                    <label for="height-ft" class="text-xs font-medium text-muted">Feet</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="height-ft" name="height-ft" type="number" inputmode="numeric" min="3" max="7" step="1" value="5" aria-describedby="height-help">
+                      <span>ft</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="height-in" class="text-xs font-medium text-muted">Inches</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="height-in" name="height-in" type="number" inputmode="decimal" min="0" max="11.9" step="0.1" value="8.9" aria-describedby="height-help">
+                      <span>in</span>
+                    </div>
+                  </div>
+                </div>
+                <p id="height-help" class="field-help">Between 120 and 230 cm (3 ft 11 in to 7 ft 7 in).</p>
+              </fieldset>
+
+              <fieldset class="mt-6">
+                <legend class="field-label">Weight</legend>
+                <div class="segmented mt-2">
+                  <input type="radio" name="weight-unit" id="weight-unit-kg" value="kg" checked>
+                  <label for="weight-unit-kg">Kilograms</label>
+                  <input type="radio" name="weight-unit" id="weight-unit-st" value="st">
+                  <label for="weight-unit-st">Stones &amp; pounds</label>
+                </div>
+                <div data-unit-panel="weight-kg" class="mt-4">
+                  <label for="weight-kg" class="sr-only">Weight in kilograms</label>
+                  <div class="input-suffix">
+                    <input class="input" id="weight-kg" name="weight-kg" type="number" inputmode="decimal" min="30" max="300" step="0.1" value="75" aria-describedby="weight-help">
+                    <span>kg</span>
+                  </div>
+                </div>
+                <div data-unit-panel="weight-st" class="mt-4 grid grid-cols-2 gap-3" hidden>
+                  <div>
+                    <label for="weight-st" class="text-xs font-medium text-muted">Stones</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="weight-st" name="weight-st" type="number" inputmode="numeric" min="4" max="47" step="1" value="11" aria-describedby="weight-help">
+                      <span>st</span>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="weight-lb" class="text-xs font-medium text-muted">Pounds</label>
+                    <div class="input-suffix mt-1.5">
+                      <input class="input" id="weight-lb" name="weight-lb" type="number" inputmode="decimal" min="0" max="13.9" step="0.1" value="11.4" aria-describedby="weight-help">
+                      <span>lb</span>
+                    </div>
+                  </div>
+                </div>
+                <p id="weight-help" class="field-help">Between 30 and 300 kg (4 st 10 lb to 47 st 4 lb).</p>
+              </fieldset>
+
+              <div class="mt-6">
+                <label for="ethnicity" class="field-label">Adult BMI thresholds</label>
+                <select class="input mt-2" id="ethnicity" name="ethnicity" aria-describedby="ethnicity-help">
+                  <option value="standard" selected>Standard adult thresholds</option>
+                  <option value="south-asian">South Asian — lower thresholds</option>
+                  <option value="chinese">Chinese — lower thresholds</option>
+                  <option value="middle-eastern">Middle Eastern — lower thresholds</option>
+                  <option value="black-african">Black African — lower thresholds</option>
+                  <option value="african-caribbean">African-Caribbean — lower thresholds</option>
+                </select>
+                <p id="ethnicity-help" class="field-help">NHS guidance advises lower thresholds for these groups. Choose standard thresholds if you prefer not to say.</p>
+                <p data-lower-note class="callout mt-3" hidden>Lower thresholds are in use: healthy 18.5–22.9, overweight 23–27.4, obese 27.5 and above.</p>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="reset" class="btn btn-secondary">Reset example</button>
+                <p class="text-xs text-muted">Results update as you type.</p>
+              </div>
+            </form>
+          </div>
+
+          <div class="space-y-4 lg:col-span-5 lg:sticky lg:top-24">
+            <div class="result-panel" aria-labelledby="results-heading">
+              <h3 id="results-heading" class="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Your BMI</h3>
+              <p class="mt-3 flex items-baseline gap-2">
+                <output class="tnum text-5xl font-semibold tracking-tight sm:text-6xl" data-out="bmi-value">24.5</output>
+                <span class="text-lg text-muted">kg/m²</span>
+              </p>
+              <p class="mt-2 text-lg font-semibold" data-out="bmi-category">Healthy weight</p>
+              <p class="mt-1 text-sm leading-relaxed text-muted" data-out="bmi-description">Within the standard healthy weight range for UK adults.</p>
+
+              <dl class="mt-6 grid gap-4 border-t border-primary/15 pt-5 text-sm">
+                <div>
+                  <dt class="text-muted">Healthy weight range for your height</dt>
+                  <dd class="mt-1 font-semibold tnum" data-out="bmi-range">56.7–76.3 kg</dd>
+                  <dd class="text-xs text-muted tnum" data-out="bmi-range-st">8 st 12.9 lb – 12 st 0.1 lb</dd>
+                </div>
+                <div>
+                  <dt class="text-muted">Compared with the range</dt>
+                  <dd class="mt-1 font-semibold" data-out="bmi-difference">Within the healthy range</dd>
+                </div>
+              </dl>
+
+              <figure data-bmi-figure role="img" aria-label="BMI 24.5, healthy weight. The healthy range for your height is 56.7 to 76.3 kilograms." class="mt-6">
+                <div class="relative pt-4">
+                  <div class="flex h-2.5 overflow-hidden rounded-full" aria-hidden="true">
+                    <span data-bmi-band="under" class="bg-amber-200" style="width:14%"></span>
+                    <span data-bmi-band="healthy" class="bg-primary" style="width:26%"></span>
+                    <span data-bmi-band="over" class="bg-amber-400" style="width:20%"></span>
+                    <span data-bmi-band="obese" class="bg-red-400" style="width:40%"></span>
+                  </div>
+                  <span data-bmi-marker class="absolute top-2 h-5 w-1 -translate-x-1/2 rounded-full bg-ink" style="left:38%"></span>
+                </div>
+                <div class="relative mt-2 h-4 text-[11px] text-muted" aria-hidden="true">
+                  <span class="absolute left-0">15</span>
+                  <span class="absolute -translate-x-1/2" style="left:14%">18.5</span>
+                  <span data-bmi-tick="healthy" class="absolute -translate-x-1/2" style="left:40%">25</span>
+                  <span data-bmi-tick="over" class="absolute -translate-x-1/2" style="left:60%">30</span>
+                  <span class="absolute right-0">40</span>
+                </div>
+                <figcaption data-bmi-caption class="mt-3 text-xs leading-relaxed text-muted">The marker shows where your BMI sits on a 15–40 scale. Standard adult boundaries are shown; lower thresholds move the healthy and overweight boundaries.</figcaption>
+              </figure>
+
+              <p class="sr-only" data-out="live-summary" aria-live="polite" aria-atomic="true"></p>
+              <noscript><p class="callout mt-5">Live updates need JavaScript. The example result above remains visible until scripts are enabled.</p></noscript>
+            </div>
+            <div class="rounded-lg border border-line bg-white px-4 py-3 text-xs leading-relaxed text-muted">
+              <strong class="font-semibold text-ink">BMI is a screening tool.</strong> It does not measure body fat or muscle. <a class="prose-link" href="#limitations">Read the limitations</a>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="thresholds-heading" class="border-t border-line py-12">
+        <h2 id="thresholds-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">UK adult BMI categories</h2>
+        <p class="mt-3 max-w-2xl text-pretty text-muted">The standard categories apply to most UK adults. NHS guidance advises lower thresholds for adults from South Asian, Chinese, Middle Eastern, Black African and African-Caribbean backgrounds because of a higher risk of central obesity and related conditions at a lower BMI.</p>
+        <div class="table-wrap mt-6" role="region" aria-label="Standard adult BMI categories compared with the lower thresholds used for several ethnic groups." tabindex="0">
+          <table class="table-base">
+            <caption>Standard adult BMI categories compared with the lower thresholds used for several ethnic groups.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Standard adult BMI</th>
+                <th scope="col">Lower-threshold BMI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Underweight</th><td class="tnum">Below 18.5</td><td class="tnum">Below 18.5</td></tr>
+              <tr><th scope="row">Healthy weight</th><td class="tnum">18.5–24.9</td><td class="tnum">18.5–22.9</td></tr>
+              <tr><th scope="row">Overweight</th><td class="tnum">25–29.9</td><td class="tnum">23–27.4</td></tr>
+              <tr><th scope="row">Obese</th><td class="tnum">30 and above</td><td class="tnum">27.5 and above</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-muted">Thresholds are for non-pregnant adults aged 18 and over. They are a prompt for a conversation about risk, not a diagnosis.</p>
+      </section>
+
+      <section id="limitations" aria-labelledby="limitations-heading" class="border-t border-line py-12">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="eyebrow">Limitations</p>
+            <h2 id="limitations-heading" class="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">What BMI cannot tell you</h2>
+            <p class="mt-4 text-sm leading-relaxed text-muted">BMI is a quick population-level screen. It is useful because it is simple and consistent; it is limited for the same reason.</p>
+          </div>
+          <div class="lg:col-span-7">
+            <dl class="grid gap-4 sm:grid-cols-2">
+              <div class="card p-5"><dt class="font-semibold">Muscle versus fat</dt><dd class="mt-2 text-sm leading-relaxed text-muted">A muscular adult can have a BMI in the overweight range while carrying little body fat.</dd></div>
+              <div class="card p-5"><dt class="font-semibold">Where fat is stored</dt><dd class="mt-2 text-sm leading-relaxed text-muted">Central fat carries different risks from fat stored around the hips and thighs. BMI does not show the difference.</dd></div>
+              <div class="card p-5"><dt class="font-semibold">Ethnicity and risk</dt><dd class="mt-2 text-sm leading-relaxed text-muted">Risk can rise at a lower BMI for some groups, which is why lower thresholds exist.</dd></div>
+              <div class="card p-5"><dt class="font-semibold">Pregnancy, age and illness</dt><dd class="mt-2 text-sm leading-relaxed text-muted">BMI is not designed for pregnancy, children, frailty or people with significant fluid shifts or medical conditions.</dd></div>
+            </dl>
+            <div class="mt-4 rounded-xl border border-line bg-white p-5">
+              <h3 class="text-sm font-semibold">The formula</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">BMI = weight in kilograms ÷ (height in metres)². Stones and pounds are converted to kilograms first; feet and inches are converted to centimetres. The calculator rounds the result to one decimal place.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="related-heading" class="border-t border-line py-12">
+        <h2 id="related-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Related calculators</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="tdee-calculator.html">
+            <h3 class="font-semibold">TDEE &amp; calorie deficit</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Estimate maintenance calories and pair a deficit with a protein target.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Open TDEE <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="index.html">
+            <h3 class="font-semibold">Daily protein calculator</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">Turn your weight and goal into a daily protein range with a UK RNI comparison.</p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Open protein <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" class="border-t border-line py-12">
+        <h2 id="faq-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Frequently asked questions</h2>
+        <div class="mt-6 divide-y divide-line border-y border-line">
+          <details class="faq">
+            <summary>What is a healthy BMI for UK adults?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">For standard adult thresholds, a BMI of 18.5 to 24.9 is classed as a healthy weight. NHS guidance advises lower thresholds for adults from South Asian, Chinese, Middle Eastern, Black African and African-Caribbean backgrounds: 18.5 to 22.9 is the healthy range, 23 to 27.4 is overweight and 27.5 or above is obese.</p>
+          </details>
+          <details class="faq">
+            <summary>Why are lower BMI thresholds used for some ethnic groups?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">NHS guidance notes that adults from these backgrounds may carry more central body fat and have a higher risk of conditions such as type 2 diabetes at a lower BMI. Lower thresholds are used as a screening prompt, not a diagnosis.</p>
+          </details>
+          <details class="faq">
+            <summary>Does BMI measure body fat?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">No. BMI compares weight with height. It does not distinguish muscle from fat, or show where fat is stored. A muscular adult can have a high BMI while carrying little body fat.</p>
+          </details>
+          <details class="faq">
+            <summary>Can I use this BMI calculator in stones and pounds?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">Yes. Enter your weight in kilograms or stones and pounds, and your height in centimetres or feet and inches. The result is the same calculation.</p>
+          </details>
+          <details class="faq">
+            <summary>Is BMI suitable during pregnancy or for children?<span class="faq-icon" aria-hidden="true">+</span></summary>
+            <p class="pb-4 pr-8 text-sm leading-relaxed text-muted">No. This calculator is for non-pregnant adults aged 18 and over. Children and teenagers need age- and sex-specific growth charts, and pregnancy changes body composition. Speak to a clinician for individual advice.</p>
+          </details>
+        </div>
+      </section>
+
+      <aside id="disclaimer" aria-labelledby="disclaimer-heading" class="my-10 rounded-xl border border-accent/20 bg-accent-soft p-5 sm:p-6">
+        <h2 id="disclaimer-heading" class="text-sm font-semibold text-accent">Important: BMI is a screening estimate</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-700">BMI does not measure body fat, muscle or fat distribution. It is not a diagnosis and is not suitable for pregnancy, children, or people with significant medical conditions. If your BMI is outside the healthy range, or you are concerned about your weight, speak to your GP or a registered dietitian.</p>
+        <p class="mt-2 text-sm"><a class="prose-link" href="disclaimer.html">Read the full disclaimer</a></p>
+      </aside>
+
+      <section id="sources" aria-labelledby="sources-heading" class="border-t border-line py-10">
+        <h2 id="sources-heading" class="text-sm font-semibold">Sources and further reading</h2>
+        <ul class="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
+          <li><a class="prose-link" href="https://www.nhs.uk/health-assessment-tools/calculate-your-bmi/" rel="noopener">NHS — BMI calculator</a></li>
+          <li><a class="prose-link" href="https://www.nhs.uk/conditions/obesity/" rel="noopener">NHS — obesity and BMI thresholds</a></li>
+          <li><a class="prose-link" href="https://www.nice.org.uk/guidance/cg189" rel="noopener">NICE — weight management guidance</a></li>
+          <li><a class="prose-link" href="https://www.nhs.uk/better-health/lose-weight/" rel="noopener">NHS Better Health — weight advice</a></li>
+        </ul>
+        <p class="mt-4 text-xs text-muted">Last reviewed <time datetime="2026-12-03">3 December 2026</time>.</p>
+      </section>
+    </div>

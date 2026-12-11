@@ -1,0 +1,55 @@
+# proteincalculator.uk
+
+> Free UK nutrition calculators and plain-English guides for protein, energy, body metrics and supplements. Written for healthy adults in the United Kingdom, with visible sources, review dates and no accounts, cookies or tracking.
+
+This site is an educational reference, not a medical service. The calculators use published equations and typical food values. Every page states that estimates are not medical advice and points readers to the NHS, NICE or a registered dietitian where individual care is needed.
+
+## Calculators
+
+- [Daily protein calculator](https://proteincalculator.uk/): Estimate daily protein from body weight, activity and goal, with a comparison to the UK Reference Nutrient Intake of 0.75 g/kg/day.
+- [Goal protein calculator](https://proteincalculator.uk/goal-protein-calculator): Protein ranges for muscle gain, fat loss and body recomposition, split across three to six meals.
+- [Food protein counter](https://proteincalculator.uk/food-protein-calculator): Add common UK foods and portions to total protein and calories by meal.
+- [Macro split calculator](https://proteincalculator.uk/calorie-protein-calculator): Turn a calorie target and protein goal into grams of protein, carbohydrate and fat.
+- [TDEE calculator](https://proteincalculator.uk/tdee-calculator): Mifflin-St Jeor BMR, activity multipliers and maintenance, deficit or surplus calorie targets.
+- [BMI calculator](https://proteincalculator.uk/bmi-calculator): BMI in kilograms or stones and pounds, with NHS adult categories and lower ethnic-specific thresholds.
+- [Scoop and supplement cost calculator](https://proteincalculator.uk/protein-scoop-calculator): Convert a protein gap into scoops, with cost per serving and per 25 g of protein.
+
+## Guides
+
+- [Protein in the UK diet](https://proteincalculator.uk/blog-protein-uk-guide): What the 0.75 g/kg RNI means, who may need more, realistic UK portions, plant-based planning and a sample day.
+- [How to spread protein across the day](https://proteincalculator.uk/blog-protein-per-meal): Per-meal protein targets and UK breakfast, lunch, dinner and snack ideas.
+- [What BMI can and cannot tell you](https://proteincalculator.uk/blog-bmi-limitations): How BMI is calculated, the UK categories, lower ethnic thresholds and the limits of a single number.
+
+## Reference
+
+- [All calculators](https://proteincalculator.uk/calculators): A hub explaining which tool to use and how the tools fit together.
+- [Nutrition glossary](https://proteincalculator.uk/glossary): Definitions of RNI, EAR, TDEE, BMR, BMI, muscle protein synthesis, whey isolate and other terms.
+- [About the site](https://proteincalculator.uk/about): Editorial approach, sources, funding and corrections policy.
+- [Contact](https://proteincalculator.uk/contact): Email hello@proteincalculator.uk for corrections, sources, accessibility or general questions.
+
+## Key facts
+
+- UK adult protein Reference Nutrient Intake: 0.75 g per kg of body weight per day.
+- A 75 kg adult reaches the RNI at about 56 g of protein per day.
+- Common active-adult protein ranges: about 1.2 to 2.2 g/kg for maintenance and muscle gain, and up to about 2.4 g/kg during a fat-loss phase.
+- Protein and carbohydrate provide about 4 kcal per gram. Fat provides about 9 kcal per gram.
+- NHS adult BMI categories: under 18.5, healthy 18.5 to 24.9, overweight 25 to 29.9, obesity 30 or above.
+- Lower UK BMI thresholds for South Asian, Chinese, Middle Eastern, Black African and African-Caribbean adults: overweight 23 to 27.4, obesity 27.5 or above.
+- All calculations run in the browser. No health inputs are sent to a server or stored.
+
+## Sources
+
+- GOV.UK: SACN dietary reference values for energy and nutrients.
+- NHS: eating a balanced diet, BMI and weight advice.
+- NICE: weight management guidance (CG189).
+- British Nutrition Foundation: protein.
+- ISSN position stand: protein and exercise.
+- Morton et al: protein supplementation meta-analysis.
+- GOV.UK: McCance and Widdowson CoFID.
+
+## Content notes
+
+- Language: British English, en-GB.
+- Audience: healthy adults aged 18 and over in the United Kingdom.
+- Last site review: 3 December 2026.
+- Sitemap: https://proteincalculator.uk/sitemap.xml

@@ -1,0 +1,478 @@
+{
+  "bmi-calculator": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://proteincalculator.uk/bmi-calculator.html#app",
+      "name": "UK BMI Calculator",
+      "url": "https://proteincalculator.uk/bmi-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript for live results",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proteincalculator.uk/bmi-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a healthy BMI for UK adults?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For standard adult thresholds, a BMI of 18.5 to 24.9 is classed as a healthy weight. NHS guidance advises lower thresholds for adults from South Asian, Chinese, Middle Eastern, Black African and African-Caribbean backgrounds: 18.5 to 22.9 is the healthy range, 23 to 27.4 is overweight and 27.5 or above is obese."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are lower BMI thresholds used for some ethnic groups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NHS guidance notes that adults from these backgrounds may carry more central body fat and have a higher risk of conditions such as type 2 diabetes at a lower BMI. Lower thresholds are used as a screening prompt, not a diagnosis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does BMI measure body fat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. BMI compares weight with height. It does not distinguish muscle from fat, or show where fat is stored. A muscular adult can have a high BMI while carrying little body fat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this BMI calculator in stones and pounds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enter your weight in kilograms or stones and pounds, and your height in centimetres or feet and inches. The result is the same calculation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is BMI suitable during pregnancy or for children?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This calculator is for non-pregnant adults aged 18 and over. Children and teenagers need age- and sex-specific growth charts, and pregnancy changes body composition. Speak to a clinician for individual advice."
+          }
+        }
+      ]
+    }
+  ],
+  "calorie-protein-calculator": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://proteincalculator.uk/calorie-protein-calculator.html#app",
+      "name": "Protein and Calorie Macro Split Calculator",
+      "url": "https://proteincalculator.uk/calorie-protein-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript for live results",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proteincalculator.uk/calorie-protein-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What macro split should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single best split. Set protein first according to your body weight and goal, then divide the remaining calories between carbohydrate and fat in a way you can sustain. A moderate starting point is 55% of the remaining calories from carbohydrate and 45% from fat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are protein and carbohydrate 4 kcal per gram and fat 9 kcal per gram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "These are standard Atwater energy factors used on UK nutrition labels: protein and carbohydrate provide about 4 kcal per gram, fat about 9 kcal per gram, and alcohol about 7 kcal per gram. Fibre is usually counted at about 2 kcal per gram."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I eat too much protein?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "High protein intakes are generally handled well by healthy kidneys, but very high intakes can crowd out other foods and are not automatically beneficial. People with kidney disease should seek individual medical advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to hit my macros exactly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Daily and weekly averages matter more than perfect numbers. Treat the grams as a practical target and adjust based on hunger, training, energy and progress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this macro calculator medical advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an educational estimate for healthy adults aged 18 and over, not a prescription for a medical condition."
+          }
+        }
+      ]
+    }
+  ],
+  "disclaimer": [],
+  "food-protein-calculator": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://proteincalculator.uk/food-protein-calculator.html#app",
+      "name": "UK Food and Meal Protein Counter",
+      "url": "https://proteincalculator.uk/food-protein-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript for live results",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proteincalculator.uk/food-protein-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the food weights cooked or raw?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The values use the portion described in each row. Chicken and lentils are treated as cooked, oats as dry, and milk as millilitres approximated to grams. Cooking changes weight, so weigh foods in the state shown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do protein and calorie totals not match a simple 4 kcal per gram rule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Protein supplies about 4 kcal per gram, but foods also contain fat, carbohydrate, water and fibre. The calorie column is the whole-food energy, not just the energy from protein."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use millilitres for milk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for milk and similar liquids you can treat 1 ml as approximately 1 g. The totals are estimates either way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are the values different from my food label?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Brands, breeds, cooking methods and portion sizes vary. The values here are typical reference figures intended for planning, not laboratory analysis of your exact meal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this a complete diet planner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It counts protein and calories from selected protein foods only. A balanced diet also needs vegetables, fruit, fibre, fats and enough total energy."
+          }
+        }
+      ]
+    }
+  ],
+  "goal-protein-calculator": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://proteincalculator.uk/goal-protein-calculator.html#app",
+      "name": "Goal Protein Calculator",
+      "url": "https://proteincalculator.uk/goal-protein-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript for live results",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proteincalculator.uk/goal-protein-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many meals should I spread protein across?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three to six meals is a practical range for most adults. Spreading protein across the day is generally easier than trying to eat a very large amount in one meal. The calculator divides your target evenly, but a range of roughly 20–40 g per meal suits many people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 2.4 g/kg of protein too much?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2.4 g/kg is the upper end of the range used here for a cut or recomposition. More protein is not automatically better, and very high intakes can make meals bulky or displace other nutrients. People with kidney disease should seek individual advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reach my protein target without supplements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Eggs, dairy, chicken, fish, lentils, beans, tofu and other whole foods can supply a high-protein diet. Whey or plant powders are convenient, not essential."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does training frequency change how much protein I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Training frequency has a modest effect on how the target is positioned within the range. Total daily protein and consistent resistance training matter more than fine-tuning the exact number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who should not use this calculator?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This is an educational tool for healthy adults aged 18 and over. It is not suitable for managing kidney disease, diabetes, an eating disorder, pregnancy or another clinical condition. Seek advice from a GP or registered dietitian."
+          }
+        }
+      ]
+    }
+  ],
+  "index": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://proteincalculator.uk/index.html#app",
+      "name": "UK Daily Protein Calculator",
+      "url": "https://proteincalculator.uk/index.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript for live results",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      },
+      "mentions": [
+        {
+          "@type": "Thing",
+          "name": "Daily Protein Intake"
+        },
+        {
+          "@type": "Thing",
+          "name": "UK Reference Nutrient Intake"
+        },
+        {
+          "@type": "Thing",
+          "name": "Body Mass Index"
+        },
+        {
+          "@type": "Thing",
+          "name": "Basal Metabolic Rate"
+        },
+        {
+          "@type": "Thing",
+          "name": "Total Daily Energy Expenditure"
+        },
+        {
+          "@type": "Thing",
+          "name": "Muscle Protein Synthesis"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proteincalculator.uk/index.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much protein does the UK RNI recommend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The UK Reference Nutrient Intake for protein is 0.75 g per kg of body weight per day for adults. It is a reference intake to prevent deficiency, not a personal optimum for muscle gain or fat loss."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 0.75 g/kg enough for muscle gain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is usually below the range used for muscle gain. Evidence-informed ranges for active adults are often 1.6–2.2 g/kg for muscle gain and 1.6–2.4 g/kg during a cut, depending on context."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use total body weight or lean body mass?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This calculator uses total body weight because it is the simplest practical measure. At very high body weights, a clinician or registered dietitian may prefer an adjusted body weight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator work in stones and pounds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can enter weight in kilograms or stones and pounds, and height in centimetres or feet and inches."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this protein calculator medical advice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is an educational estimate for healthy adults aged 18 and over. It does not diagnose or treat any condition, and it is not a substitute for advice from a GP or registered dietitian."
+          }
+        }
+      ]
+    }
+  ],
+  "privacy": [],
+  "protein-scoop-calculator": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://proteincalculator.uk/protein-scoop-calculator.html#app",
+      "name": "Whey Scoop and Supplement Cost Calculator",
+      "url": "https://proteincalculator.uk/protein-scoop-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript for live results",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proteincalculator.uk/protein-scoop-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many scoops do I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the remaining protein gap by the protein in one scoop. The calculator shows the exact decimal and the next whole scoop. Rounding up means you cover the gap, with a small amount of extra protein."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is whey protein necessary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Whey, clear whey and plant powders are convenient foods, not essential supplements. Eggs, dairy, fish, chicken, lentils, beans and tofu can all supply protein. Use a powder only if it helps you meet your target consistently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between concentrate, isolate and clear whey?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whey concentrate usually contains more lactose and fat, isolate is filtered to a higher protein percentage, and clear whey is a lighter, juice-like whey product. Protein per scoop and price vary by brand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is cost per 25 g of protein calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cost per serving is the tub price divided by the number of servings. Cost per 25 g is the cost per serving multiplied by 25 and divided by the protein in one serving. It lets you compare products with different scoop sizes fairly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is whey suitable if I am lactose intolerant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whey isolate generally contains less lactose than concentrate, and plant protein is dairy-free. If you have a diagnosed allergy or intolerance, check labels and seek advice from a clinician or registered dietitian."
+          }
+        }
+      ]
+    }
+  ],
+  "tdee-calculator": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://proteincalculator.uk/tdee-calculator.html#app",
+      "name": "UK TDEE and Calorie Deficit Calculator",
+      "url": "https://proteincalculator.uk/tdee-calculator.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript for live results",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://proteincalculator.uk/tdee-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How accurate is a TDEE estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TDEE equations are estimates. Individual energy needs can differ by around 10–15% or more because of body composition, movement, genetics, medication and measurement error. Use the result as a starting point and adjust after two to three weeks of real-world data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which activity multiplier should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose the description that matches a typical week, not your best week. Sedentary is little or no exercise, light is 1–3 days per week, moderate is 3–5, very active is 6–7, and extra active covers a physical job or two sessions per day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What calorie deficit should I start with?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A deficit of 250–500 kcal per day is a common starting point, corresponding to roughly 0.25–0.5 kg per week. Larger deficits can be harder to sustain and may increase the risk of losing lean mass. Individual needs vary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator pair calories with protein?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A higher protein intake during a calorie deficit helps support lean mass retention, especially alongside resistance training. The paired range is a practical starting point, not a prescription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use stones, pounds, feet and inches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Weight can be entered in kilograms or stones and pounds, and height in centimetres or feet and inches."
+          }
+        }
+      ]
+    }
+  ]
+}

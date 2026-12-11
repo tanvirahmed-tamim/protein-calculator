@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="mark-title">
+  <title id="mark-title">proteincalculator.uk mark</title>
+  <rect width="48" height="48" rx="12" fill="#0f766e"/>
+  <path d="M16 36.5V11.5" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"/>
+</svg>
