@@ -69,3 +69,10 @@ the published output.
   tool cannot read. Their figures are corroborated by the British Nutrition
   Foundation page and the SACN landing page, but the rows stay unverified until
   the PDFs are read.
+- The Node checker was retired in Part 4 once the Python validator had more
+  coverage. `npm run check` now runs `scripts/validate.py`.
+- The sitemap is empty while every page is `noindex,follow`. It will be filled
+  from approved launch batches, not from the full page inventory.
+- `/guides` is both a hub URL and a directory prefix. The preview server and the
+  documented nginx rule prefer `guides.html` over `guides/`. The production host
+  must do the same.

@@ -2,9 +2,11 @@
 
 Static UK nutrition calculators and plain-English guides, built with plain HTML, Tailwind CSS v4 and a small amount of vanilla JavaScript. There is no framework, no backend, no analytics and no runtime dependency beyond the browser.
 
+The site is generated. `src/pages/*.main.html` holds the page fragments and `scripts/build-pages.mjs` writes the full HTML into `dist/`. Edit the source fragments and the generator, not the generated files.
+
 ## Pages
 
-| Page | File | Purpose |
+| Page | Output | Purpose |
 | --- | --- | --- |
 | Home / daily protein | `dist/index.html` | Daily protein target with UK RNI comparison and energy context |
 | BMI | `dist/bmi-calculator.html` | BMI in kg or st/lb with standard and lower ethnic-specific thresholds |
@@ -14,25 +16,29 @@ Static UK nutrition calculators and plain-English guides, built with plain HTML,
 | TDEE | `dist/tdee-calculator.html` | Mifflin-St Jeor BMR, activity multipliers and calorie targets |
 | Scoop / cost | `dist/protein-scoop-calculator.html` | Protein gap converted into scoops, with cost per serving and per 25 g |
 | Calculators hub | `dist/calculators.html` | Explains which calculator to use and how the tools fit together |
-| Blog index | `dist/blog.html` | Index of the guides, with dates and reading times |
-| Protein guide | `dist/blog-protein-uk-guide.html` | UK RNI, active-adult ranges, portions and a sample day |
-| Protein per meal | `dist/blog-protein-per-meal.html` | Per-meal targets with UK breakfast, lunch and dinner ideas |
-| BMI limits | `dist/blog-bmi-limitations.html` | What BMI measures, UK thresholds and what it cannot show |
+| Guides hub | `dist/guides.html` | Index of the guides, with dates and reading times |
+| Protein guide | `dist/guides/uk-protein-recommendations.html` | UK RNI, active-adult ranges, portions and a sample day |
+| Protein per meal | `dist/guides/protein-per-meal.html` | Per-meal targets with UK breakfast, lunch and dinner ideas |
+| BMI limits | `dist/guides/bmi-limitations.html` | What BMI measures, UK thresholds and what it cannot show |
 | About | `dist/about.html` | Editorial approach, sources, funding and corrections |
 | Contact | `dist/contact.html` | Email contact for corrections, sources and accessibility |
 | Glossary | `dist/glossary.html` | Plain-English definitions of the nutrition terms used on the site |
 | Disclaimer | `dist/disclaimer.html` | Medical and educational disclaimer |
 | Privacy | `dist/privacy.html` | Privacy notice |
 
+Every page is `noindex,follow` while the site awaits owner approval. The sitemap stays empty until a page is approved for launch.
+
 ## Requirements
 
 - Node.js 20 or newer
 - npm
+- Python 3.11 or newer with `beautifulsoup4` and `lxml` for the validator
 
 ## Install
 
 ```sh
 npm install
+python -m pip install beautifulsoup4 lxml
 ```
 
 PowerShell on Windows may block `npm.ps1`. If so, use `npm.cmd install` instead.
@@ -45,13 +51,13 @@ Run the Tailwind watcher in one terminal:
 npm run dev
 ```
 
-Then either open `dist/index.html` directly in your browser, or serve `dist/` with a local server:
+Serve the built site in another:
 
 ```sh
 npm run preview
 ```
 
-Every built page uses relative asset and page links, so double-clicking any HTML file in `dist/` will render and calculate correctly. The header menu, calculator dropdown and mobile navigation also work from `file://`. The preview server maps clean URLs such as `/bmi-calculator` to the matching `.html` file.
+The preview is at `http://localhost:4173`. Open it over HTTP, not `file://`: internal links and assets are root-relative, which needs a server. The preview server resolves clean URLs such as `/bmi-calculator` and `/guides` to the matching `.html` file and prefers `guides.html` over the `guides/` directory.
 
 ## Build
 
@@ -62,8 +68,8 @@ npm run build
 This runs four steps in order:
 
 1. `build:icons` renders favicons, PNG icons, the Apple touch icon and `og-image.png` from `src/mark.svg` using the dev-only `sharp` dependency.
-2. `build:pages` assembles all 17 pages from `src/pages/*.main.html` using the shared shell in `scripts/build-pages.mjs`. It adds metadata, JSON-LD, the header, the hoverable calculators menu, the footer, breadcrumbs and quick-answer blocks, then copies `src/llms.txt` to `dist/llms.txt`.
-3. `build:js` syntax-checks `src/js/calculators.js` and `src/js/site.js`, then copies both to `dist/js/`.
+2. `build:pages` assembles all pages from `src/pages/**/*.main.html` using the shared shell in `scripts/build-pages.mjs`. It adds metadata, JSON-LD, the header, the native calculators disclosure, the footer, breadcrumbs and quick-answer blocks, then copies `llms.txt`, `sitemap.xml` and `robots.txt` to `dist/`.
+3. `build:js` syntax-checks `src/js/calculators.js` and copies it to `dist/js/`. Only calculator pages load it.
 4. `build:css` compiles and minifies `src/input.css` to `dist/output.css`. It runs last so Tailwind sees every class in the generated HTML.
 
 ## Check
@@ -72,18 +78,28 @@ This runs four steps in order:
 npm run check
 ```
 
-`scripts/check-site.mjs` validates the built output:
+`scripts/validate.py` scans `dist/` and is the authoritative check. It covers:
 
-- required files and assets exist, including `llms.txt` and `js/site.js`;
-- all 17 pages have UK language, metadata, clean canonical URLs, hreflang, OG image dimensions, landmarks, a skip link, one H1, the primary navigation and the calculators dropdown;
-- calculator output hooks in HTML are all wired in the JavaScript;
-- internal links and anchors resolve, with no root-absolute local paths;
-- there are no duplicate IDs and no broken `aria-labelledby`/`aria-describedby` references;
-- JSON-LD parses and each page carries the expected schema types;
-- no page contains a U+2014 em dash or a banned robotic phrase;
-- the sitemap lists 17 extensionless URLs that map to real pages;
-- `llms.txt` includes the main calculator and guide URLs;
-- the compiled CSS contains no unprocessed Tailwind directives.
+- one H1 and no skipped heading levels;
+- title, meta description and canonical length and accuracy;
+- `noindex,follow` on every page while launch is gated;
+- extensionless, root-relative internal links that resolve to a real file;
+- no footer headings, no `HowTo` schema and no unresolved JSON-LD `@id`;
+- FAQ schema parity with the visible `details.faq` blocks;
+- image alt text and dimensions;
+- the JavaScript and CSS gzip budgets;
+- no external scripts and no storage, cookie, fetch, XHR or beacon APIs;
+- no JavaScript on informational pages;
+- duplicate keywords, excluded keywords and placeholder text;
+- sitemap URLs that are absolute, local and indexable.
+
+Run the validator fixtures with:
+
+```sh
+python scripts/tests/test_validate.py
+```
+
+Warnings cover sentence length, passive voice, British spelling, robotic phrases, keyword placement and range-table sourcing.
 
 ## Typography and tone
 
@@ -93,52 +109,60 @@ The site uses system font stacks only, with no external font requests. Headings 
 
 Every page carries a single JSON-LD `@graph` with `Organization`, `WebSite`, `WebPage`, `ImageObject` and `BreadcrumbList` nodes. Page-specific nodes are added where they fit:
 
-- `WebApplication`, `FAQPage` and `HowTo` on the seven calculators;
-- `ItemList` and `FAQPage` on the calculators hub;
-- `Blog` and `ItemList` on the blog index;
-- `BlogPosting` and `FAQPage` on each article;
+- `WebApplication` on the seven calculators, with the calculator `WebPage` pointing to it through `mainEntity`;
+- `FAQPage` on calculators, guides and the calculators hub;
+- `ItemList` on the calculators hub;
+- `CollectionPage` and `ItemList` on the guides hub;
+- `Article` and `FAQPage` on each guide;
 - `AboutPage`, `ContactPage` with `ContactPoint`, and `DefinedTermSet` on the matching pages.
 
-Pages include answer-first summaries, visible review dates, author and publisher entities, `about` and `mentions` links, `speakable` selectors, UK geo metadata, large image preview directives and visible sources. `dist/llms.txt` gives language models a short, linked summary of the site and its key facts.
+Pages include answer-first summaries, update dates, publisher entities, `about` and `mentions` links and `speakable` selectors. UK location is expressed through `areaServed` and `inLanguage`, not `geo.*` meta tags or `hreflang`. `dist/llms.txt` gives language models a short, linked summary of the site and its key facts.
 
 ## Project structure
 
 ```text
+data/
+  pages.json             Page inventory, keyword ownership and launch batches
+  sources.json           Verified source rows and corrected URLs
+  entities.json          Wikidata and Wikipedia entity map
 src/
   input.css              Tailwind entry point, theme tokens and components
   js/calculators.js      All calculator logic (IIFE, no modules)
-  js/site.js             Header dropdown and mobile menu behaviour
-  pages/*.main.html      Main content fragments for every page
-  pages/page-schema.json Carried-over WebApplication and FAQ schema for the original pages
+  pages/*.main.html      Main content fragments, including pages/guides/
+  pages/page-schema.json Carried-over WebApplication and FAQ schema
   llms.txt               LLM discovery summary copied to dist/
+  sitemap.xml            Launch-gated sitemap copied to dist/
+  robots.txt             Crawler rules copied to dist/
 scripts/
   build-pages.mjs        Assemble pages, metadata, schema and shared shell
-  copy-js.mjs            Syntax-check and copy the JavaScript
+  copy-js.mjs            Syntax-check and copy the calculator JavaScript
   generate-icons.mjs     Render icons and the Open Graph image with sharp
-  check-site.mjs         Static output validation
   serve.mjs              Local preview server with clean-URL fallback
+  validate.py            Authoritative validator for dist/
+  tests/test_validate.py Validator fixture harness
 dist/                    Deployable output (HTML, CSS, JS, icons, sitemap, llms.txt)
 ```
 
 ## Deployment
 
-Deploy the contents of `dist/` to any static host. Assets and page links are relative, so the site works at the domain root, in a subdirectory, or when opened directly from disk.
+Deploy the contents of `dist/` to any static host. Assets and page links are root-relative, so deploy at the domain root.
 
-Canonicals, Open Graph URLs, hreflang links and the sitemap use clean, extensionless URLs, for example:
+Canonicals, Open Graph URLs and internal links use clean, extensionless URLs, for example:
 
 ```text
 https://proteincalculator.uk/bmi-calculator
+https://proteincalculator.uk/guides/uk-protein-recommendations
 ```
 
-Internal navigation uses `.html` files so the site previews correctly from `file://`. On a host that supports clean URLs (Netlify, Vercel, Cloudflare Pages, most nginx setups), add a rewrite that maps each clean URL to its `.html` file. Do not point the sitemap at URLs the host cannot serve.
-
-Example nginx rewrite:
+The host must serve `/guides` from `guides.html`, not from the `guides/` directory. Example nginx rule that prefers the `.html` file:
 
 ```nginx
 location / {
-  try_files $uri $uri.html $uri/ =404;
+  try_files $uri.html $uri $uri/ =404;
 }
 ```
+
+Do not point the sitemap at URLs the host cannot serve. Add pages to `src/sitemap.xml` only after the owner approves launch and the page loses `noindex`.
 
 ## Notes
 

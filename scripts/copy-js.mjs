@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 
-const files = ["calculators.js", "site.js"];
+const files = ["calculators.js"];
 mkdirSync(resolve("dist/js"), { recursive: true });
 
 for (const file of files) {

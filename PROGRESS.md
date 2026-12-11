@@ -6,7 +6,7 @@ Baseline commit: `Baseline before Pass 1 and 2`
 
 ## Status
 
-Part 1 in progress. Data files created. Validator baseline pending.
+Part 2 complete. Global fixes and the JavaScript audit are done. Part 3 is next.
 
 ## Source verification log
 
@@ -35,6 +35,39 @@ Part 1 in progress. Data files created. Validator baseline pending.
   supplements).
 - Installed `beautifulsoup4` and `lxml` for the Python validator.
 
+### Part 2
+
+Global fixes:
+
+- Every page now sends `noindex,follow`. The launch switch stays owner-gated.
+- Internal links are root-relative and extensionless. Legacy `.html` links are
+  rewritten at build time, so fragments can keep readable source paths.
+- The blog moved to `/guides`: the hub is `/guides`, the three articles are
+  `/guides/uk-protein-recommendations`, `/guides/protein-per-meal` and
+  `/guides/bmi-limitations`. Source fragments moved to `src/pages/guides/`.
+- Assets are root-relative (`/output.css`, `/js/calculators.js`, icons).
+- Removed `geo.region`, `geo.placename` and both `hreflang` alternate links.
+- Footer headings are `<p>` elements, not `<h2>`.
+- Corrected the SACN link to the energy report and replaced CG189 with NG246.
+- Replaced `yogurt` with `yoghurt` in visible copy and labels.
+- Replaced review claims with update dates. No reviewer is named while Q-01 is
+  open.
+- Removed `HowTo` JSON-LD. Calculator `WebPage` nodes now point `mainEntity` at
+  their `WebApplication` node. The guides hub uses `CollectionPage`, and guides
+  use `Article`.
+- The calculators menu is native `<details>` plus `<summary>`. Desktop hover is
+  a CSS rule; click and keyboard use native disclosure. `site.js` was deleted.
+- Only calculator pages load JavaScript. Informational pages load no scripts.
+- Retired the Node checker. `npm run check` now runs the Python validator.
+
+Infrastructure:
+
+- `scripts/serve.mjs` prefers `guides.html` over the `guides/` directory, so
+  clean URLs preview correctly.
+- The build removes stale blog output and the old `dist/js/site.js`.
+- `src/sitemap.xml` is empty until owner approval, because every page is noindex.
+- `src/llms.txt` uses the new guides URLs, NG246 and update dates.
+
 ## Validator baseline
 
 <!-- validator:start -->
@@ -60,6 +93,57 @@ The count is dominated by the known pre-fix state, not by new work:
 The validator itself is tested: `python scripts/tests/test_validate.py` reports
 4 of 4 fixtures behaving as expected.
 <!-- validator:end -->
+
+## Validator after Part 2
+
+Command: `python scripts/validate.py --root dist --save reports/validator-checkpoint-2.txt`
+Full report: `reports/validator-checkpoint-2.txt`
+
+**Checkpoint 2: 17 pages, 21 fails, 81 warnings.** Down from 916 fails.
+
+No remaining FAIL is structural. Every remaining FAIL belongs to a later phase:
+
+| Count | FAIL | Phase |
+| --- | --- | --- |
+| 7 | Calculators show 5 FAQs, need 7 | Part 6 |
+| 3 | Guides show 3 FAQs, need 7 | Part 5 |
+| 7 | Calculator JavaScript is 8,613 bytes gzip, budget 8 KB | Part 5 |
+| 4 | Meta descriptions outside 120 to 155 characters | Part 6 |
+
+Checks now clean: noindex on all 17 pages, no `.html` internal links, canonical
+URLs, root-relative assets, footer headings, `HowTo` removal, `mainEntity`
+resolution, JSON-LD parse, FAQ schema parity, external scripts, forbidden APIs,
+duplicate keywords, sitemap URL validity, and JavaScript on informational pages.
+
+## JS-01 audit
+
+| Asset | Raw | Gzip | Budget | Result |
+| --- | --- | --- | --- | --- |
+| `src/js/site.js` (removed) | 2,071 B | 578 B | n/a | Deleted |
+| `dist/js/calculators.js` | 38,819 B | 8,613 B | 8 KB gzip | FAIL, 565 B over |
+| `dist/output.css` | 60,241 B | 8,495 B | 20 KB gzip | PASS |
+
+- `data-*` hooks: 31 in built HTML, 31 referenced in `calculators.js`, no
+  orphan or missing hook.
+- Hooks: `data-bar`, `data-bmi-band`, `data-bmi-caption`, `data-bmi-figure`,
+  `data-bmi-marker`, `data-bmi-tick`, `data-calculator`, `data-context`,
+  `data-cost-note`, `data-food-check`, `data-food-meal`, `data-food-portion`,
+  `data-food-row`, `data-hide`, `data-kcal-100g`, `data-lower-note`,
+  `data-macro-error`, `data-macro-warning`, `data-meal-grams`, `data-meal-row`,
+  `data-name`, `data-out`, `data-preset`, `data-price`, `data-protein`,
+  `data-protein-100g`, `data-row-kcal`, `data-row-protein`, `data-scoop-g`,
+  `data-servings`, `data-unit-panel`.
+- External runtime requests: none. No `fetch`, XHR, WebSocket, beacon or
+  third-party URL in `calculators.js`. The only URL in `output.css` is a
+  Tailwind comment.
+- Storage and cookies: none. No `localStorage`, `sessionStorage`, `cookie`,
+  `indexedDB` or cache API.
+- Inline JavaScript: none. The only inline scripts are JSON-LD blocks.
+- Informational pages: zero script elements. Calculator pages load one local,
+  deferred script.
+- Browser verification: all calculators still calculate after the link and
+  script changes. Native details opens on click and on hover. Mobile menu opens
+  with no horizontal overflow at 390 px.
 
 ## Open decisions and blockers
 

@@ -20,14 +20,24 @@ const types = {
 
 async function findFile(urlPath) {
   const decoded = decodeURIComponent(urlPath.split("?")[0].split("#")[0]);
-  const safe = normalize(decoded).replace(/^([/\\])+/, "");
+  const safe = normalize(decoded).replace(/^([/\\])+/, "").replace(/[/\\]+$/, "");
   let target = resolve(join(root, safe));
   if (target !== root && !target.startsWith(root + sep)) return null;
 
   try {
     const info = await stat(target);
-    if (info.isDirectory()) target = join(target, "index.html");
-    else return target;
+    if (info.isFile()) return target;
+    if (info.isDirectory()) {
+      // Prefer a clean-URL file such as guides.html over a directory index.
+      const cleanUrl = `${target}.html`;
+      try {
+        const cleanInfo = await stat(cleanUrl);
+        if (cleanInfo.isFile()) return cleanUrl;
+      } catch {
+        // Fall through to the directory index.
+      }
+      target = join(target, "index.html");
+    }
   } catch {
     if (!extname(target)) {
       target = `${target}.html`;

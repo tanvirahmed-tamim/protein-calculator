@@ -294,10 +294,14 @@
   }
 
   .nav-dropdown-trigger {
-    @apply inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted transition-colors duration-200 ease-out hover:bg-paper hover:text-primary;
+    @apply inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-muted transition-colors duration-200 ease-out hover:bg-paper hover:text-primary;
   }
 
-  .nav-dropdown-trigger[aria-expanded="true"] {
+  .nav-dropdown-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .nav-dropdown[open] .nav-dropdown-trigger {
     @apply bg-primary-soft text-primary;
   }
 
@@ -306,7 +310,7 @@
   }
 
   .nav-dropdown:hover .nav-dropdown-panel,
-  .nav-dropdown.is-open .nav-dropdown-panel {
+  .nav-dropdown[open] .nav-dropdown-panel {
     @apply visible translate-y-0 opacity-100;
   }
 

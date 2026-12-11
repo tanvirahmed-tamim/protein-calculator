@@ -6,17 +6,13 @@
   <title>TDEE Calculator UK: Maintenance, Deficit and Surplus</title>
   <meta name="description" content="Estimate BMR with Mifflin-St Jeor, calculate TDEE across activity levels, and pair maintenance, deficit or surplus calories with a daily protein target.">
   <link rel="canonical" href="https://proteincalculator.uk/tdee-calculator">
-  <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+  <meta name="robots" content="noindex,follow">
   <meta name="author" content="proteincalculator.uk editorial team">
   <meta name="theme-color" content="#0f766e">
-  <meta name="geo.region" content="GB">
-  <meta name="geo.placename" content="United Kingdom">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <link rel="alternate" hreflang="en-GB" href="https://proteincalculator.uk/tdee-calculator">
-  <link rel="alternate" hreflang="x-default" href="https://proteincalculator.uk/tdee-calculator">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="proteincalculator.uk">
   <meta property="og:title" content="UK TDEE and Calorie Deficit Calculator">
@@ -32,7 +28,7 @@
   <meta name="twitter:title" content="UK TDEE and Calorie Deficit Calculator">
   <meta name="twitter:description" content="Estimate BMR and TDEE, then compare maintenance, deficit and surplus calorie targets.">
   <meta name="twitter:image" content="https://proteincalculator.uk/og-image.png">
-  <link rel="stylesheet" href="output.css">
+  <link rel="stylesheet" href="/output.css">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,7 +73,7 @@
       "@id": "https://proteincalculator.uk/#website",
       "url": "https://proteincalculator.uk/",
       "name": "proteincalculator.uk",
-      "description": "Free UK nutrition calculators for protein, BMI, calories and supplements, with sources and review dates.",
+      "description": "Free UK nutrition calculators for protein, BMI, calories and supplements, with sources and update dates.",
       "publisher": {
         "@id": "https://proteincalculator.uk/#organization"
       },
@@ -94,7 +90,7 @@
       },
       "inLanguage": "en-GB",
       "datePublished": "2026-11-01",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-11",
       "author": {
         "@id": "https://proteincalculator.uk/#organization"
       },
@@ -150,6 +146,9 @@
           ".quick-answer",
           "h1"
         ]
+      },
+      "mainEntity": {
+        "@id": "https://proteincalculator.uk/tdee-calculator#app"
       }
     },
     {
@@ -245,35 +244,6 @@
           }
         }
       ]
-    },
-    {
-      "@type": "HowTo",
-      "@id": "https://proteincalculator.uk/tdee-calculator#howto",
-      "name": "How to use the TDEE calculator",
-      "description": "Estimate BMR with Mifflin-St Jeor, calculate TDEE across activity levels, and pair maintenance, deficit or surplus calories with a daily protein target.",
-      "totalTime": "PT2M",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "text": "Enter your age, sex, height and weight."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "text": "Choose the activity level that matches your normal week."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "text": "Pick a maintenance, deficit or surplus calorie target."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "text": "Use the paired protein range and weekly weight trend to adjust."
-        }
-      ]
     }
   ]
 }
@@ -284,7 +254,7 @@
 
   <header class="site-header">
     <div class="container-page flex min-h-16 items-center justify-between gap-3">
-      <a class="inline-flex min-h-11 items-center gap-2.5 " href="index.html" aria-label="proteincalculator.uk home">
+      <a class="inline-flex min-h-11 items-center gap-2.5 " href="/" aria-label="proteincalculator.uk home">
               <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
                 <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
                 <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
@@ -295,79 +265,79 @@
             </a>
 
       <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
-          <div class="nav-dropdown" data-nav-dropdown>
-            <button class="nav-dropdown-trigger" type="button" data-dropdown-trigger aria-expanded="false" aria-controls="calculators-menu">
+          <details class="nav-dropdown">
+            <summary class="nav-dropdown-trigger no-marker">
               Calculators
               <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4Z" clip-rule="evenodd"/></svg>
-            </button>
+            </summary>
             <div id="calculators-menu" class="nav-dropdown-panel">
               <div class="grid gap-1 sm:grid-cols-2">
-                <a class="nav-dropdown-link" href="index.html">
+                <a class="nav-dropdown-link" href="/">
                 <span class="nav-dropdown-title">Daily protein</span>
                 <span class="nav-dropdown-description">Estimate a daily protein target from weight, activity and goal.</span>
               </a>
-              <a class="nav-dropdown-link" href="goal-protein-calculator.html">
+              <a class="nav-dropdown-link" href="/goal-protein-calculator">
                 <span class="nav-dropdown-title">Goal protein</span>
                 <span class="nav-dropdown-description">Plan protein for muscle gain, fat loss or body recomposition.</span>
               </a>
-              <a class="nav-dropdown-link" href="food-protein-calculator.html">
+              <a class="nav-dropdown-link" href="/food-protein-calculator">
                 <span class="nav-dropdown-title">Food protein</span>
                 <span class="nav-dropdown-description">Add common UK foods and see protein by meal.</span>
               </a>
-              <a class="nav-dropdown-link" href="calorie-protein-calculator.html">
+              <a class="nav-dropdown-link" href="/calorie-protein-calculator">
                 <span class="nav-dropdown-title">Macro split</span>
                 <span class="nav-dropdown-description">Turn calories and protein into grams of carbs and fat.</span>
               </a>
-              <a class="nav-dropdown-link" href="tdee-calculator.html">
+              <a class="nav-dropdown-link" href="/tdee-calculator">
                 <span class="nav-dropdown-title">TDEE</span>
                 <span class="nav-dropdown-description">Estimate maintenance, deficit and surplus calories.</span>
               </a>
-              <a class="nav-dropdown-link" href="bmi-calculator.html">
+              <a class="nav-dropdown-link" href="/bmi-calculator">
                 <span class="nav-dropdown-title">BMI</span>
                 <span class="nav-dropdown-description">NHS categories plus lower ethnic-specific thresholds.</span>
               </a>
-              <a class="nav-dropdown-link" href="protein-scoop-calculator.html">
+              <a class="nav-dropdown-link" href="/protein-scoop-calculator">
                 <span class="nav-dropdown-title">Scoop cost</span>
                 <span class="nav-dropdown-description">Convert a protein gap into scoops and cost per serving.</span>
               </a>
               </div>
-              <a class="nav-dropdown-footer" href="calculators.html">
+              <a class="nav-dropdown-footer" href="/calculators">
                 <span>See all calculators</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
-          </div>
-          <a class="nav-link" href="blog.html">Blog</a>
-          <a class="nav-link" href="about.html">About</a>
-          <a class="nav-link" href="contact.html">Contact</a>
+          </details>
+          <a class="nav-link" href="/guides">Guides</a>
+          <a class="nav-link" href="/about">About</a>
+          <a class="nav-link" href="/contact">Contact</a>
         </nav>
 
-      <details class="relative lg:hidden" data-mobile-menu>
+      <details class="relative lg:hidden">
         <summary class="btn btn-secondary no-marker">Menu</summary>
         <nav aria-label="Mobile" class="absolute right-0 top-12 z-50 max-h-[calc(100vh-5rem)] w-72 overflow-y-auto rounded-xl border border-line bg-white p-2 shadow-xl">
           <div class="px-1 py-1">
             <p class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-muted">Calculators</p>
             <ul class="grid gap-0.5">
-              <li><a class="nav-link w-full" href="index.html">Daily protein calculator</a></li>
-              <li><a class="nav-link w-full" href="goal-protein-calculator.html">Goal protein calculator</a></li>
-              <li><a class="nav-link w-full" href="food-protein-calculator.html">Food protein counter</a></li>
-              <li><a class="nav-link w-full" href="calorie-protein-calculator.html">Macro split calculator</a></li>
-              <li><a class="nav-link w-full" href="tdee-calculator.html">TDEE and deficit calculator</a></li>
-              <li><a class="nav-link w-full" href="bmi-calculator.html">BMI calculator</a></li>
-              <li><a class="nav-link w-full" href="protein-scoop-calculator.html">Scoop and supplement cost calculator</a></li>
-              <li><a class="nav-link w-full" href="calculators.html">All calculators</a></li>
+              <li><a class="nav-link w-full" href="/">Daily protein calculator</a></li>
+              <li><a class="nav-link w-full" href="/goal-protein-calculator">Goal protein calculator</a></li>
+              <li><a class="nav-link w-full" href="/food-protein-calculator">Food protein counter</a></li>
+              <li><a class="nav-link w-full" href="/calorie-protein-calculator">Macro split calculator</a></li>
+              <li><a class="nav-link w-full" href="/tdee-calculator">TDEE and deficit calculator</a></li>
+              <li><a class="nav-link w-full" href="/bmi-calculator">BMI calculator</a></li>
+              <li><a class="nav-link w-full" href="/protein-scoop-calculator">Scoop and supplement cost calculator</a></li>
+              <li><a class="nav-link w-full" href="/calculators">All calculators</a></li>
             </ul>
             <p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-muted">Learn</p>
             <ul class="grid gap-0.5">
-              <li><a class="nav-link w-full" href="blog.html">Blog</a></li>
-              <li><a class="nav-link w-full" href="glossary.html">Glossary</a></li>
-              <li><a class="nav-link w-full" href="about.html">About</a></li>
-              <li><a class="nav-link w-full" href="contact.html">Contact</a></li>
+              <li><a class="nav-link w-full" href="/guides">Guides</a></li>
+              <li><a class="nav-link w-full" href="/glossary">Glossary</a></li>
+              <li><a class="nav-link w-full" href="/about">About</a></li>
+              <li><a class="nav-link w-full" href="/contact">Contact</a></li>
             </ul>
           </div>
           <div class="mt-1 border-t border-line px-1 pb-1 pt-2">
-            <a class="nav-link w-full" href="disclaimer.html">Disclaimer</a>
-            <a class="nav-link w-full" href="privacy.html">Privacy</a>
+            <a class="nav-link w-full" href="/disclaimer">Disclaimer</a>
+            <a class="nav-link w-full" href="/privacy">Privacy</a>
           </div>
         </nav>
       </details>
@@ -378,9 +348,9 @@
 <div class="container-page">
       <nav aria-label="Breadcrumb" class="pt-6">
         <ol class="flex flex-wrap items-center gap-2 text-xs text-muted">
-          <li><a class="prose-link" href="index.html">Home</a></li>
+          <li><a class="prose-link" href="/">Home</a></li>
           <li aria-hidden="true">/</li>
-          <li><a class="prose-link" href="calculators.html">Calculators</a></li>
+          <li><a class="prose-link" href="/calculators">Calculators</a></li>
           <li aria-hidden="true">/</li>
           <li><span aria-current="page">TDEE calculator</span></li>
         </ol>
@@ -401,7 +371,7 @@
         <div class="quick-answer">
           <p class="quick-answer-label" id="quick-answer-heading">Quick answer</p>
           <p class="quick-answer-text">TDEE is an estimate of the calories you burn in a day. It combines your resting energy needs with the energy used by movement, exercise and digestion. A common starting point is a 300 to 500 kcal daily deficit for fat loss, or a 200 to 300 kcal surplus for gradual weight gain. Treat the number as a starting estimate and adjust it using your own weight trend over two to four weeks.</p>
-          <p class="mt-3 text-xs text-muted">Reviewed <time datetime="2026-12-03">3 December 2026</time>. Educational estimate, not medical advice.</p>
+          <p class="mt-3 text-xs text-muted">Last updated <time datetime="2026-12-11">11 December 2026</time>. Educational estimate, not medical advice.</p>
         </div>
       </section>
 
@@ -601,17 +571,17 @@
       <section aria-labelledby="related-heading" class="border-t border-line py-12">
         <h2 id="related-heading" class="text-2xl font-semibold tracking-tight sm:text-3xl">Related calculators</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-3">
-          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="calorie-protein-calculator.html">
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="/calorie-protein-calculator">
             <h3 class="font-semibold">Macro split</h3>
             <p class="mt-1 text-sm text-muted">Turn this calorie target into protein, carbs and fat.</p>
             <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Split macros <span aria-hidden="true">→</span></span>
           </a>
-          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="index.html">
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="/">
             <h3 class="font-semibold">Daily protein</h3>
             <p class="mt-1 text-sm text-muted">Set a protein target by weight and goal.</p>
             <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Open protein <span aria-hidden="true">→</span></span>
           </a>
-          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="bmi-calculator.html">
+          <a class="card group p-5 transition-colors duration-200 hover:border-primary/40" href="/bmi-calculator">
             <h3 class="font-semibold">BMI calculator</h3>
             <p class="mt-1 text-sm text-muted">Check where your weight sits for your height.</p>
             <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Open BMI <span aria-hidden="true">→</span></span>
@@ -648,17 +618,17 @@
       <aside id="disclaimer" aria-labelledby="disclaimer-heading" class="my-10 rounded-xl border border-accent/20 bg-accent-soft p-5 sm:p-6">
         <h2 id="disclaimer-heading" class="text-sm font-semibold text-accent">Important: calorie estimates, not prescription</h2>
         <p class="mt-2 text-sm leading-relaxed text-slate-700">TDEE and BMR are estimates for healthy adults. They do not account for medical conditions, medication, pregnancy, eating disorders or clinical dietary needs. Very low calorie targets should be discussed with a healthcare professional. Do not use this calculator to diagnose or treat any condition.</p>
-        <p class="mt-2 text-sm"><a class="prose-link" href="disclaimer.html">Read the full disclaimer</a></p>
+        <p class="mt-2 text-sm"><a class="prose-link" href="/disclaimer">Read the full disclaimer</a></p>
       </aside>
 
       <section id="sources" aria-labelledby="sources-heading" class="border-t border-line py-10">
         <h2 id="sources-heading" class="text-sm font-semibold">Sources and further reading</h2>
         <ul class="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-2">
           <li><a class="prose-link" href="https://pubmed.ncbi.nlm.nih.gov/2305711/" rel="noopener">Mifflin et al.: resting energy expenditure equation</a></li>
-          <li><a class="prose-link" href="https://www.gov.uk/government/publications/sacn-dietary-reference-values-for-energy-and-nutrients" rel="noopener">GOV.UK: SACN dietary reference values</a></li>
+          <li><a class="prose-link" href="https://www.gov.uk/government/publications/sacn-dietary-reference-values-for-energy" rel="noopener">GOV.UK: SACN dietary reference values</a></li>
           <li><a class="prose-link" href="https://www.nhs.uk/live-well/healthy-weight/" rel="noopener">NHS: healthy weight</a></li>
         </ul>
-        <p class="mt-4 text-xs text-muted">Last reviewed <time datetime="2026-12-03">3 December 2026</time>.</p>
+        <p class="mt-4 text-xs text-muted">Last updated <time datetime="2026-12-11">11 December 2026</time>.</p>
       </section>
     </div>
   </main>
@@ -667,7 +637,7 @@
     <div class="container-page py-10">
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
-          <a class="inline-flex min-h-11 items-center gap-2.5 " href="index.html" aria-label="proteincalculator.uk home">
+          <a class="inline-flex min-h-11 items-center gap-2.5 " href="/" aria-label="proteincalculator.uk home">
               <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
                 <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
                 <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
@@ -680,34 +650,34 @@
           <p class="mt-3 text-xs leading-relaxed text-muted">No accounts. No cookies. No analytics. Calculations run in your browser.</p>
         </div>
         <nav class="md:col-span-3" aria-label="Calculators">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Calculators</h2>
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Calculators</p>
           <ul class="mt-3 grid gap-2 text-sm">
-            <li><a class="hover:text-primary" href="index.html">Daily protein</a></li>
-            <li><a class="hover:text-primary" href="goal-protein-calculator.html">Goal protein</a></li>
-            <li><a class="hover:text-primary" href="food-protein-calculator.html">Food protein</a></li>
-            <li><a class="hover:text-primary" href="calorie-protein-calculator.html">Macro split</a></li>
-            <li><a class="hover:text-primary" href="tdee-calculator.html">TDEE</a></li>
-            <li><a class="hover:text-primary" href="bmi-calculator.html">BMI</a></li>
-            <li><a class="hover:text-primary" href="protein-scoop-calculator.html">Scoop cost</a></li>
-            <li><a class="font-semibold text-primary hover:text-primary-strong" href="calculators.html">All calculators</a></li>
+            <li><a class="hover:text-primary" href="/">Daily protein</a></li>
+            <li><a class="hover:text-primary" href="/goal-protein-calculator">Goal protein</a></li>
+            <li><a class="hover:text-primary" href="/food-protein-calculator">Food protein</a></li>
+            <li><a class="hover:text-primary" href="/calorie-protein-calculator">Macro split</a></li>
+            <li><a class="hover:text-primary" href="/tdee-calculator">TDEE</a></li>
+            <li><a class="hover:text-primary" href="/bmi-calculator">BMI</a></li>
+            <li><a class="hover:text-primary" href="/protein-scoop-calculator">Scoop cost</a></li>
+            <li><a class="font-semibold text-primary hover:text-primary-strong" href="/calculators">All calculators</a></li>
           </ul>
         </nav>
         <nav class="md:col-span-2" aria-label="Learn">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Learn</h2>
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Learn</p>
           <ul class="mt-3 grid gap-2 text-sm">
-            <li><a class="hover:text-primary" href="blog.html">Blog</a></li>
-            <li><a class="hover:text-primary" href="glossary.html">Glossary</a></li>
-            <li><a class="hover:text-primary" href="index.html#methodology">Methodology</a></li>
-            <li><a class="hover:text-primary" href="index.html#sources">Sources</a></li>
+            <li><a class="hover:text-primary" href="/guides">Guides</a></li>
+            <li><a class="hover:text-primary" href="/glossary">Glossary</a></li>
+            <li><a class="hover:text-primary" href="/#methodology">Methodology</a></li>
+            <li><a class="hover:text-primary" href="/#sources">Sources</a></li>
           </ul>
         </nav>
         <nav class="md:col-span-3" aria-label="Site information">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Site</h2>
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Site</p>
           <ul class="mt-3 grid gap-2 text-sm">
-            <li><a class="hover:text-primary" href="about.html">About</a></li>
-            <li><a class="hover:text-primary" href="contact.html">Contact</a></li>
-            <li><a class="hover:text-primary" href="disclaimer.html">Disclaimer</a></li>
-            <li><a class="hover:text-primary" href="privacy.html">Privacy</a></li>
+            <li><a class="hover:text-primary" href="/about">About</a></li>
+            <li><a class="hover:text-primary" href="/contact">Contact</a></li>
+            <li><a class="hover:text-primary" href="/disclaimer">Disclaimer</a></li>
+            <li><a class="hover:text-primary" href="/privacy">Privacy</a></li>
           </ul>
         </nav>
       </div>
@@ -718,7 +688,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js" defer></script>
-  <script src="js/calculators.js" defer></script>
+  <script src="/js/calculators.js" defer></script>
 </body>
 </html>

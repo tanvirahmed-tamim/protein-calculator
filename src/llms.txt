@@ -1,6 +1,6 @@
 # proteincalculator.uk
 
-> Free UK nutrition calculators and plain-English guides for protein, energy, body metrics and supplements. Written for healthy adults in the United Kingdom, with visible sources, review dates and no accounts, cookies or tracking.
+> Free UK nutrition calculators and plain-English guides for protein, energy, body metrics and supplements. Written for healthy adults in the United Kingdom, with visible sources, update dates and no accounts, cookies or tracking.
 
 This site is an educational reference, not a medical service. The calculators use published equations and typical food values. Every page states that estimates are not medical advice and points readers to the NHS, NICE or a registered dietitian where individual care is needed.
 
@@ -16,9 +16,10 @@ This site is an educational reference, not a medical service. The calculators us
 
 ## Guides
 
-- [Protein in the UK diet](https://proteincalculator.uk/blog-protein-uk-guide): What the 0.75 g/kg RNI means, who may need more, realistic UK portions, plant-based planning and a sample day.
-- [How to spread protein across the day](https://proteincalculator.uk/blog-protein-per-meal): Per-meal protein targets and UK breakfast, lunch, dinner and snack ideas.
-- [What BMI can and cannot tell you](https://proteincalculator.uk/blog-bmi-limitations): How BMI is calculated, the UK categories, lower ethnic thresholds and the limits of a single number.
+- [UK protein and nutrition guides](https://proteincalculator.uk/guides): The guide hub, linking every plain-English article to the calculator that puts it to use.
+- [Protein in the UK diet](https://proteincalculator.uk/guides/uk-protein-recommendations): What the 0.75 g/kg RNI means, who may need more, realistic UK portions, plant-based planning and a sample day.
+- [How to spread protein across the day](https://proteincalculator.uk/guides/protein-per-meal): Per-meal protein targets and UK breakfast, lunch, dinner and snack ideas.
+- [What BMI can and cannot tell you](https://proteincalculator.uk/guides/bmi-limitations): How BMI is calculated, the UK categories, lower ethnic thresholds and the limits of a single number.
 
 ## Reference
 
@@ -39,9 +40,9 @@ This site is an educational reference, not a medical service. The calculators us
 
 ## Sources
 
-- GOV.UK: SACN dietary reference values for energy and nutrients.
+- GOV.UK: SACN dietary reference values for energy.
 - NHS: eating a balanced diet, BMI and weight advice.
-- NICE: weight management guidance (CG189).
+- NICE: overweight and obesity management guidance (NG246).
 - British Nutrition Foundation: protein.
 - ISSN position stand: protein and exercise.
 - Morton et al: protein supplementation meta-analysis.
@@ -51,5 +52,5 @@ This site is an educational reference, not a medical service. The calculators us
 
 - Language: British English, en-GB.
 - Audience: healthy adults aged 18 and over in the United Kingdom.
-- Last site review: 3 December 2026.
+- Last site update: 11 December 2026.
 - Sitemap: https://proteincalculator.uk/sitemap.xml

@@ -40,8 +40,6 @@ CALCULATOR_FILES = {
     "bmi-calculator.html",
 }
 
-INFORMATIONAL_TYPES = {"trust", "hub", "guide"}
-
 EXCLUDED_KEYWORDS = [
     "james smith",
     "jsa protein calculator",
@@ -325,9 +323,11 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
                     if answer and answer not in visible_a:
                         fails.append(f"FAQ answer not visible: {entity.get('name', '')[:70]}")
 
-    # 6. Placeholders on indexable pages
+    # 6. Placeholders and launch gating
     robots_tag = soup.find("meta", attrs={"name": "robots"})
     robots = (robots_tag.get("content", "") if robots_tag else "").lower()
+    if "noindex" not in robots or "follow" not in robots:
+        fails.append("page is not noindex,follow while awaiting launch approval")
     if "index" in robots and "noindex" not in robots:
         for marker in ("TODO_OWNER", "NEEDS SOURCE", "NEEDS PHOTO", "[V]"):
             if marker in html:
@@ -367,8 +367,8 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
                 fails.append(f"missing script file: {src}")
         else:
             inline_js.append((script.string or script.get_text() or "").encode("utf-8"))
-    if kind in INFORMATIONAL_TYPES and (inline_js or external_js):
-        fails.append("informational page loads JavaScript")
+    if rel not in CALCULATOR_FILES and (inline_js or external_js):
+        fails.append("non-calculator page loads JavaScript")
     if kind == "calculator":
         total_js = b"\n".join(external_js + inline_js)
         if gzip_len(total_js) > 8 * 1024:

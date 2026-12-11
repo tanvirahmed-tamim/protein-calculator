@@ -1,12 +1,12 @@
-import { readFileSync, writeFileSync, existsSync, copyFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, writeFileSync, existsSync, copyFileSync, mkdirSync, rmSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 
 const SITE = "https://proteincalculator.uk";
 const BRAND = "proteincalculator.uk";
 const EMAIL = "hello@proteincalculator.uk";
 const PUBLISHED = "2026-11-01";
-const MODIFIED = "2026-12-03";
-const REVIEWED_LABEL = "3 December 2026";
+const MODIFIED = "2026-12-11";
+const UPDATED_LABEL = "11 December 2026";
 const OG_IMAGE = `${SITE}/og-image.png`;
 
 const calculators = [
@@ -69,16 +69,6 @@ const calculators = [
 ];
 
 const calculatorBySlug = new Map(calculators.map((item) => [item.slug, item]));
-
-const howToNames = {
-  "index.html": "How to use the daily protein calculator",
-  "goal-protein-calculator.html": "How to use the goal protein calculator",
-  "food-protein-calculator.html": "How to use the food protein counter",
-  "calorie-protein-calculator.html": "How to use the macro split calculator",
-  "tdee-calculator.html": "How to use the TDEE calculator",
-  "bmi-calculator.html": "How to use the BMI calculator",
-  "protein-scoop-calculator.html": "How to use the scoop cost calculator"
-};
 
 const knowledge = [
   "Daily protein intake",
@@ -377,41 +367,41 @@ const pages = [
     ]
   },
   {
-    file: "blog.html",
-    slug: "blog",
-    title: "Nutrition Notes and UK Protein Guides | proteincalculator.uk",
+    file: "guides.html",
+    slug: "guides",
+    title: "UK Protein and Nutrition Guides | proteincalculator.uk",
     description:
-      "Plain-English guides to protein, energy and healthy eating in the UK, with visible sources, review dates and no hype.",
-    ogTitle: "Nutrition Notes and UK Protein Guides",
+      "Plain-English guides to protein, energy and healthy eating in the UK, with visible sources, update dates and no hype or quick fixes.",
+    ogTitle: "UK Protein and Nutrition Guides",
     ogDescription:
-      "Plain-English guides to protein, energy and healthy eating, with visible sources and review dates.",
-    nav: "blog",
-    kind: "blog",
+      "Plain-English guides to protein, energy and healthy eating, with visible sources and update dates.",
+    nav: "guides",
+    kind: "guides",
     breadcrumb: [
       { name: "Home", file: "index.html" },
-      { name: "Blog" }
+      { name: "Guides" }
     ],
     about: ["Protein", "Nutrition", "Healthy eating"],
     mentions: ["UK dietary guidance", "Energy balance", "Body mass index"],
     keywords:
-      "UK nutrition blog, protein guide, healthy eating UK, protein per meal, BMI limitations",
+      "UK nutrition guides, protein guide, healthy eating UK, protein per meal, BMI limitations",
     quickAnswer:
-      "These notes explain the ideas behind the calculators in ordinary language. Each guide shows its sources and review date, and each one points back to the calculator that can put the idea into practice."
+      "These guides explain the ideas behind the calculators in ordinary language. Each guide shows its sources and update date, and each one points back to the calculator that can put the idea into practice."
   },
   {
-    file: "blog-protein-uk-guide.html",
-    slug: "blog-protein-uk-guide",
-    title: "Protein in the UK Diet: How Much You Need and Where to Get It",
+    file: "guides/uk-protein-recommendations.html",
+    slug: "guides/uk-protein-recommendations",
+    title: "UK Protein Guide: How Much You Need and Where to Get It",
     description:
       "A practical UK guide to protein: what the 0.75 g/kg RNI means, who may need more, realistic portions and how to spread protein across the day.",
     ogTitle: "Protein in the UK Diet",
     ogDescription:
       "What the UK RNI means, who may need more protein, and where to find it in everyday UK foods.",
-    nav: "blog",
+    nav: "guides",
     kind: "article",
     breadcrumb: [
       { name: "Home", file: "index.html" },
-      { name: "Blog", file: "blog.html" },
+      { name: "Guides", file: "guides.html" },
       { name: "Protein in the UK diet" }
     ],
     about: ["Protein", "UK dietary guidance", "Healthy eating"],
@@ -439,19 +429,19 @@ const pages = [
     ]
   },
   {
-    file: "blog-bmi-limitations.html",
-    slug: "blog-bmi-limitations",
+    file: "guides/bmi-limitations.html",
+    slug: "guides/bmi-limitations",
     title: "What BMI Can and Cannot Tell You | UK Guide",
     description:
       "BMI is a quick screening tool, not a diagnosis. Here is what it measures, where the NHS and NICE thresholds come from, and what it misses.",
     ogTitle: "What BMI Can and Cannot Tell You",
     ogDescription:
       "A plain-English look at BMI, NHS categories and the things a single number cannot show.",
-    nav: "blog",
+    nav: "guides",
     kind: "article",
     breadcrumb: [
       { name: "Home", file: "index.html" },
-      { name: "Blog", file: "blog.html" },
+      { name: "Guides", file: "guides.html" },
       { name: "What BMI can and cannot tell you" }
     ],
     about: ["Body mass index", "Weight categories", "Health screening"],
@@ -479,19 +469,19 @@ const pages = [
     ]
   },
   {
-    file: "blog-protein-per-meal.html",
-    slug: "blog-protein-per-meal",
+    file: "guides/protein-per-meal.html",
+    slug: "guides/protein-per-meal",
     title: "How to Spread Protein Across the Day | UK Meal Ideas",
     description:
       "How much protein to aim for at each meal, why the daily total matters most, and simple UK breakfast, lunch, dinner and snack ideas.",
     ogTitle: "How to Spread Protein Across the Day",
     ogDescription:
       "Per-meal protein targets and practical UK meal ideas for hitting your daily total.",
-    nav: "blog",
+    nav: "guides",
     kind: "article",
     breadcrumb: [
       { name: "Home", file: "index.html" },
-      { name: "Blog", file: "blog.html" },
+      { name: "Guides", file: "guides.html" },
       { name: "How to spread protein across the day" }
     ],
     about: ["Protein timing", "Meal planning", "Muscle protein synthesis"],
@@ -654,11 +644,60 @@ function cleanCopy(text) {
   out = out.replace(/\bmyriad\b/gi, "many");
   out = out.replace(/\bin today's\b/gi, "in the current");
   out = out.replace(/\blook no further\b/gi, "this is a good place to start");
+  out = out.replace(/\bYogurt\b/g, "Yoghurt");
+  out = out.replace(/\byogurt\b/g, "yoghurt");
+  out = out.replace(/Last reviewed/g, "Last updated");
+  out = out.replace(/Review dates/g, "Update dates");
+  out = out.replace(/review dates/g, "update dates");
+  out = out.replace(/a review date/g, "an update date");
+  out = out.replace(/review date/g, "update date");
+  out = out.replace(/2026-12-03/g, MODIFIED);
+  out = out.replace(/3 December 2026/g, UPDATED_LABEL);
   return out;
 }
 
+const LEGACY_PAGE_MAP = new Map([
+  ["index.html", "/"],
+  ["blog.html", "/guides"],
+  ["blog-protein-uk-guide.html", "/guides/uk-protein-recommendations"],
+  ["blog-protein-per-meal.html", "/guides/protein-per-meal"],
+  ["blog-bmi-limitations.html", "/guides/bmi-limitations"]
+]);
+
+const ROOT_ASSETS = new Set([
+  "output.css",
+  "favicon.ico",
+  "favicon.svg",
+  "apple-touch-icon.png",
+  "site.webmanifest",
+  "og-image.png",
+  "icon-16.png",
+  "icon-32.png",
+  "icon-48.png",
+  "icon-192.png",
+  "icon-512.png",
+  "icon-maskable-512.png"
+]);
+
+function cleanLinks(html) {
+  return html.replace(/\b(href|src|action)="([^"]*)"/g, (match, attr, value) => {
+    if (!value) return match;
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i.test(value)) return match;
+    const splitAt = value.search(/[?#]/);
+    const path = splitAt === -1 ? value : value.slice(0, splitAt);
+    const suffix = splitAt === -1 ? "" : value.slice(splitAt);
+    if (!path) return match;
+    let target;
+    if (LEGACY_PAGE_MAP.has(path)) target = LEGACY_PAGE_MAP.get(path);
+    else if (path.endsWith(".html")) target = `/${path.slice(0, -5)}`;
+    else if (ROOT_ASSETS.has(path) || path.startsWith("js/")) target = `/${path}`;
+    else return match;
+    return `${attr}="${target}${suffix}"`;
+  });
+}
+
 const navigationItems = [
-  { href: "blog.html", label: "Blog", key: "blog" },
+  { href: "guides.html", label: "Guides", key: "guides" },
   { href: "about.html", label: "About", key: "about" },
   { href: "contact.html", label: "Contact", key: "contact" }
 ];
@@ -686,11 +725,11 @@ function renderHeader(page) {
     .join("\n              ");
 
   const desktopNav = `<nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
-          <div class="nav-dropdown" data-nav-dropdown>
-            <button class="nav-dropdown-trigger" type="button" data-dropdown-trigger aria-expanded="false" aria-controls="calculators-menu">
+          <details class="nav-dropdown">
+            <summary class="nav-dropdown-trigger no-marker">
               Calculators
               <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.2 7.2a1 1 0 0 1 1.4 0L10 10.6l3.4-3.4a1 1 0 1 1 1.4 1.4l-4.1 4.1a1 1 0 0 1-1.4 0L5.2 8.6a1 1 0 0 1 0-1.4Z" clip-rule="evenodd"/></svg>
-            </button>
+            </summary>
             <div id="calculators-menu" class="nav-dropdown-panel">
               <div class="grid gap-1 sm:grid-cols-2">
                 ${calculatorLinks}
@@ -700,7 +739,7 @@ function renderHeader(page) {
                 <span aria-hidden="true">→</span>
               </a>
             </div>
-          </div>
+          </details>
           ${navigationItems
             .map(
               (item) =>
@@ -724,7 +763,7 @@ function renderHeader(page) {
             </ul>
             <p class="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-muted">Learn</p>
             <ul class="grid gap-0.5">
-              <li><a class="nav-link w-full" href="blog.html"${page.nav === "blog" ? ' aria-current="page"' : ""}>Blog</a></li>
+              <li><a class="nav-link w-full" href="guides.html"${page.nav === "guides" ? ' aria-current="page"' : ""}>Guides</a></li>
               <li><a class="nav-link w-full" href="glossary.html"${page.nav === "glossary" ? ' aria-current="page"' : ""}>Glossary</a></li>
               <li><a class="nav-link w-full" href="about.html"${page.nav === "about" ? ' aria-current="page"' : ""}>About</a></li>
               <li><a class="nav-link w-full" href="contact.html"${page.nav === "contact" ? ' aria-current="page"' : ""}>Contact</a></li>
@@ -737,7 +776,7 @@ function renderHeader(page) {
 
       ${desktopNav}
 
-      <details class="relative lg:hidden" data-mobile-menu>
+      <details class="relative lg:hidden">
         <summary class="btn btn-secondary no-marker">Menu</summary>
         <nav aria-label="Mobile" class="absolute right-0 top-12 z-50 max-h-[calc(100vh-5rem)] w-72 overflow-y-auto rounded-xl border border-line bg-white p-2 shadow-xl">
           ${mobileGroups}
@@ -761,7 +800,7 @@ function renderFooter() {
           <p class="mt-3 text-xs leading-relaxed text-muted">No accounts. No cookies. No analytics. Calculations run in your browser.</p>
         </div>
         <nav class="md:col-span-3" aria-label="Calculators">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Calculators</h2>
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Calculators</p>
           <ul class="mt-3 grid gap-2 text-sm">
             ${calculators
               .map(
@@ -773,16 +812,16 @@ function renderFooter() {
           </ul>
         </nav>
         <nav class="md:col-span-2" aria-label="Learn">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Learn</h2>
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Learn</p>
           <ul class="mt-3 grid gap-2 text-sm">
-            <li><a class="hover:text-primary" href="blog.html">Blog</a></li>
+            <li><a class="hover:text-primary" href="guides.html">Guides</a></li>
             <li><a class="hover:text-primary" href="glossary.html">Glossary</a></li>
             <li><a class="hover:text-primary" href="index.html#methodology">Methodology</a></li>
             <li><a class="hover:text-primary" href="index.html#sources">Sources</a></li>
           </ul>
         </nav>
         <nav class="md:col-span-3" aria-label="Site information">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-muted">Site</h2>
+          <p class="text-xs font-semibold uppercase tracking-wider text-muted">Site</p>
           <ul class="mt-3 grid gap-2 text-sm">
             <li><a class="hover:text-primary" href="about.html">About</a></li>
             <li><a class="hover:text-primary" href="contact.html">Contact</a></li>
@@ -824,7 +863,7 @@ function quickAnswerMarkup(page) {
         <div class="quick-answer">
           <p class="quick-answer-label" id="quick-answer-heading">Quick answer</p>
           <p class="quick-answer-text">${escapeHtml(page.quickAnswer)}</p>
-          <p class="mt-3 text-xs text-muted">Reviewed <time datetime="${MODIFIED}">${REVIEWED_LABEL}</time>. Educational estimate, not medical advice.</p>
+          <p class="mt-3 text-xs text-muted">Last updated <time datetime="${MODIFIED}">${UPDATED_LABEL}</time>. Educational estimate, not medical advice.</p>
         </div>
       </section>`;
 }
@@ -939,6 +978,10 @@ function buildGraph(page) {
     webpage.mainEntity = { "@id": `${SITE}/#organization` };
   }
 
+  if (page.kind === "calculator") {
+    webpage.mainEntity = { "@id": `${url}#app` };
+  }
+
   const image = {
     "@type": "ImageObject",
     "@id": `${url}#primaryimage`,
@@ -966,21 +1009,6 @@ function buildGraph(page) {
     });
   }
 
-  if (page.howTo) {
-    graph.push({
-      "@type": "HowTo",
-      "@id": `${url}#howto`,
-      name: howToNames[page.file] || `How to use the ${page.title.split("|")[0].trim()}`,
-      description: page.description,
-      totalTime: "PT2M",
-      step: page.howTo.map((text, index) => ({
-        "@type": "HowToStep",
-        position: index + 1,
-        text
-      }))
-    });
-  }
-
   if (page.kind === "hub") {
     graph.push({
       "@type": "ItemList",
@@ -996,21 +1024,21 @@ function buildGraph(page) {
     });
   }
 
-  if (page.kind === "blog") {
+  if (page.kind === "guides") {
     const posts = pages.filter((item) => item.kind === "article");
     graph.push({
-      "@type": "Blog",
-      "@id": `${url}#blog`,
-      name: "Nutrition notes and UK protein guides",
+      "@type": "CollectionPage",
+      "@id": `${url}#collection`,
+      name: "UK protein and nutrition guides",
       description: page.description,
       inLanguage: "en-GB",
-      publisher: { "@id": `${SITE}/#organization` },
-      blogPost: posts.map((item) => ({ "@id": `${pageUrl(item)}#article` }))
+      isPartOf: { "@id": `${SITE}/#website` },
+      hasPart: posts.map((item) => ({ "@id": `${pageUrl(item)}#article` }))
     });
     graph.push({
       "@type": "ItemList",
       "@id": `${url}#article-list`,
-      name: "Latest nutrition guides",
+      name: "UK nutrition guides",
       numberOfItems: posts.length,
       itemListElement: posts.map((item, index) => ({
         "@type": "ListItem",
@@ -1024,7 +1052,7 @@ function buildGraph(page) {
   if (page.kind === "article") {
     const words = page.wordCount || 0;
     graph.push({
-      "@type": "BlogPosting",
+      "@type": "Article",
       "@id": `${url}#article`,
       headline: page.title,
       description: page.description,
@@ -1272,7 +1300,7 @@ function renderPage(page) {
   const canonical = pageUrl(page);
   const isArticle = page.kind === "article";
   const ogType = isArticle ? "article" : "website";
-  const robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
+  const robots = "noindex,follow";
   const graph = buildGraph(page);
 
   const articleMeta = isArticle
@@ -1297,14 +1325,10 @@ ${page.tags
   <meta name="robots" content="${robots}">
   <meta name="author" content="${BRAND} editorial team">
   <meta name="theme-color" content="#0f766e">
-  <meta name="geo.region" content="GB">
-  <meta name="geo.placename" content="United Kingdom">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="alternate" hreflang="en-GB" href="${canonical}">
-  <link rel="alternate" hreflang="x-default" href="${canonical}">
   <meta property="og:type" content="${ogType}">
   <meta property="og:site_name" content="${BRAND}">
   <meta property="og:title" content="${escapeHtml(page.ogTitle)}">
@@ -1336,7 +1360,6 @@ ${main}
 
   ${renderFooter()}
 
-  <script src="js/site.js" defer></script>
   ${page.kind === "calculator" ? '<script src="js/calculators.js" defer></script>' : ""}
 </body>
 </html>
@@ -1344,6 +1367,15 @@ ${main}
 }
 
 let written = 0;
+for (const legacy of [
+  "dist/blog.html",
+  "dist/blog-protein-uk-guide.html",
+  "dist/blog-protein-per-meal.html",
+  "dist/blog-bmi-limitations.html",
+  "dist/js/site.js"
+]) {
+  rmSync(resolve(legacy), { force: true });
+}
 for (const page of pages) {
   if (page.kind === "article") {
     const fragment = readFileSync(
@@ -1353,8 +1385,10 @@ for (const page of pages) {
     const text = fragment.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     page.wordCount = text.split(" ").filter(Boolean).length;
   }
-  const html = cleanCopy(renderPage(page));
-  writeFileSync(resolve(`dist/${page.file}`), html);
+  const html = cleanLinks(cleanCopy(renderPage(page)));
+  const output = resolve(`dist/${page.file}`);
+  mkdirSync(dirname(output), { recursive: true });
+  writeFileSync(output, html);
   written += 1;
 }
 
