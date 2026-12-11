@@ -1,0 +1,335 @@
+{
+  "updated": "2026-12-11",
+  "pages": [
+    {
+      "slug": "/",
+      "file": "index.html",
+      "type": "calculator",
+      "primaryKeyword": "protein calculator uk",
+      "ownedKeywords": [
+        "daily protein intake calculator uk",
+        "how much protein do I need a day",
+        "how much protein should I eat",
+        "protein calculator per kg",
+        "protein intake calculator",
+        "calculate protein intake for my weight",
+        "how much protein per kg body weight",
+        "are protein calculators accurate",
+        "how much protein should a woman or man eat per day uk"
+      ],
+      "owner": "/",
+      "status": "draft",
+      "launchBatch": 1,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/goal-protein-calculator",
+      "file": "goal-protein-calculator.html",
+      "type": "calculator",
+      "primaryKeyword": "protein goal calculator",
+      "ownedKeywords": [
+        "daily protein goal",
+        "protein goal for weight loss",
+        "protein goal for muscle gain",
+        "protein goal for cutting",
+        "protein goal for body recomposition",
+        "protein goal women",
+        "protein goal men",
+        "goal weight protein calculator",
+        "is protein goal based on current or goal weight",
+        "1.2 g protein per kg",
+        "1.5 g protein per kg",
+        "2.2 g protein per kg",
+        "protein goal for 65 kg",
+        "protein goal for 68 kg",
+        "protein goal for 75 kg",
+        "protein goal for 80 kg",
+        "protein goal for 90 kg",
+        "how to reach daily protein goal",
+        "is 2 g per kg too much"
+      ],
+      "owner": "/goal-protein-calculator",
+      "status": "draft",
+      "launchBatch": 1,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/food-protein-calculator",
+      "file": "food-protein-calculator.html",
+      "type": "calculator",
+      "primaryKeyword": "food protein calculator uk",
+      "ownedKeywords": [
+        "protein content in food calculator",
+        "how to calculate protein in food",
+        "how is protein measured in food",
+        "protein per 100g",
+        "how much food is 30 grams of protein",
+        "how much food is 40 grams of protein",
+        "high protein food calculator",
+        "protein counter"
+      ],
+      "owner": "/food-protein-calculator",
+      "status": "draft",
+      "launchBatch": 1,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/protein-scoop-calculator",
+      "file": "protein-scoop-calculator.html",
+      "type": "calculator",
+      "primaryKeyword": "protein scoop calculator",
+      "ownedKeywords": [
+        "protein scoop in grams",
+        "protein scoop in ml",
+        "protein scoop in tablespoons",
+        "weight of a scoop of protein powder",
+        "how much protein in one scoop",
+        "whey protein scoop",
+        "1 scoop calories",
+        "2 scoops calories",
+        "3 scoops calories",
+        "how many scoops in a 2.5 kg tub",
+        "how to measure protein powder without a scoop",
+        "pea protein scoop"
+      ],
+      "owner": "/protein-scoop-calculator",
+      "status": "draft",
+      "launchBatch": 1,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/calorie-protein-calculator",
+      "file": "calorie-protein-calculator.html",
+      "type": "calculator",
+      "primaryKeyword": "calorie and protein calculator",
+      "ownedKeywords": [
+        "macro calculator",
+        "calorie calculator with protein",
+        "protein carbs fat calculator",
+        "calorie deficit calculator with protein",
+        "calories in a gram of protein",
+        "protein to calorie ratio",
+        "what percentage of calories should be protein",
+        "high in protein claim calculator uk",
+        "protein and fibre goal"
+      ],
+      "owner": "/calorie-protein-calculator",
+      "status": "draft",
+      "launchBatch": 1,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/tdee-calculator",
+      "file": "tdee-calculator.html",
+      "type": "calculator",
+      "primaryKeyword": "tdee calculator uk",
+      "ownedKeywords": [
+        "calorie calculator uk",
+        "maintenance calories calculator",
+        "calorie deficit calculator",
+        "how to calculate tdee",
+        "total daily energy expenditure calculator",
+        "activity levels explained",
+        "tdee with steps",
+        "tdee with body fat",
+        "how accurate is a tdee calculator"
+      ],
+      "owner": "/tdee-calculator",
+      "status": "draft",
+      "launchBatch": 1,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/bmi-calculator",
+      "file": "bmi-calculator.html",
+      "type": "calculator",
+      "primaryKeyword": "bmi calculator uk",
+      "ownedKeywords": [
+        "body mass index calculator",
+        "bmi calculator nhs",
+        "bmi in stones and pounds",
+        "bmi in kg and cm",
+        "bmi in feet and inches",
+        "what is a healthy bmi",
+        "what is my bmi",
+        "healthy weight for my height",
+        "how does a bmi calculator work",
+        "is a bmi calculator accurate"
+      ],
+      "owner": "/bmi-calculator",
+      "status": "draft",
+      "launchBatch": 1,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/calculators",
+      "file": "calculators.html",
+      "type": "hub",
+      "primaryKeyword": "uk nutrition calculators",
+      "ownedKeywords": [],
+      "owner": "/calculators",
+      "status": "draft",
+      "launchBatch": 1,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/guides",
+      "file": "guides.html",
+      "type": "hub",
+      "primaryKeyword": "uk protein and nutrition guides",
+      "ownedKeywords": [],
+      "owner": "/guides",
+      "status": "draft",
+      "launchBatch": 2,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/guides/uk-protein-recommendations",
+      "file": "guides/uk-protein-recommendations.html",
+      "type": "guide",
+      "primaryKeyword": "uk protein recommendations",
+      "ownedKeywords": [
+        "nhs protein recommendations",
+        "protein reference nutrient intake",
+        "protein requirements by age and activity",
+        "bnf protein advice",
+        "bda protein advice"
+      ],
+      "owner": "/guides/uk-protein-recommendations",
+      "status": "draft",
+      "launchBatch": 2,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/guides/protein-per-meal",
+      "file": "guides/protein-per-meal.html",
+      "type": "guide",
+      "primaryKeyword": "how much protein per meal",
+      "ownedKeywords": [
+        "is there a protein limit per meal",
+        "spreading protein across the day",
+        "protein per meal for muscle gain"
+      ],
+      "owner": "/guides/protein-per-meal",
+      "status": "draft",
+      "launchBatch": 2,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/guides/bmi-limitations",
+      "file": "guides/bmi-limitations.html",
+      "type": "guide",
+      "primaryKeyword": "why bmi is flawed uk",
+      "ownedKeywords": [
+        "bmi vs waist measurement",
+        "bmi vs body fat",
+        "bmi and muscle",
+        "when is bmi not appropriate",
+        "will bmi be replaced"
+      ],
+      "owner": "/guides/bmi-limitations",
+      "status": "draft",
+      "launchBatch": 2,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/about",
+      "file": "about.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/about",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/authors",
+      "file": "authors.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/authors",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/methodology",
+      "file": "methodology.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/methodology",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/sources",
+      "file": "sources.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/sources",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/editorial-policy",
+      "file": "editorial-policy.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/editorial-policy",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/contact",
+      "file": "contact.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/contact",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/privacy",
+      "file": "privacy.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/privacy",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/disclaimer",
+      "file": "disclaimer.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/disclaimer",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    },
+    {
+      "slug": "/glossary",
+      "file": "glossary.html",
+      "type": "trust",
+      "primaryKeyword": null,
+      "ownedKeywords": [],
+      "owner": "/glossary",
+      "status": "draft",
+      "launchBatch": 3,
+      "lastSubstantiveEdit": null
+    }
+  ]
+}

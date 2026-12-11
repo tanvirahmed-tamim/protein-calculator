@@ -1,0 +1,48 @@
+# Backlog
+
+Status for every row: `idea`. Do not build any of these in this pass.
+
+| Cluster | Idea | Intent | Sensitive | Depends on |
+| --- | --- | --- | --- | --- |
+| BMI | BMI for children and teens (link NHS tool) | informational | S | NHS child tool |
+| BMI | BMI in pregnancy | informational | S | midwife guidance |
+| BMI | BMI for over 65s | informational | S | BAPEN MUST |
+| BMI | BMI vs waist-to-height ratio vs body fat | comparison | | bmi-limitations guide |
+| BMI | BMI for athletes | informational | | bmi-limitations guide |
+| BMI | WHO vs NHS BMI categories | comparison | | NHS and WHO |
+| BMI | Will BMI be replaced? | news | | fresh search |
+| Calories | What is a calorie deficit? | definition | | tdee-calculator |
+| Calories | How many calories to lose weight in the UK | how-to | | tdee-calculator |
+| Calories | Maintenance calories explained | definition | | tdee-calculator |
+| Calories | How accurate are calorie calculators? | informational | | methodology |
+| Calories | Calories in a gram of protein | definition | | calorie-protein-calculator |
+| Calories | kcal vs kJ on UK labels | definition | | calorie-protein-calculator |
+| Calories | High-calorie foods UK | list | | food data |
+| TDEE | TDEE formulas compared | comparison | | tdee-calculator |
+| TDEE | Steps and TDEE | how-to | | tdee-calculator |
+| TDEE | TDEE with body fat | how-to | | tdee-calculator |
+| TDEE | Can AI calculate your TDEE? | how-to | | tdee-calculator |
+| TDEE | TDEE in pregnancy, breastfeeding, postpartum | informational | S | clinician review |
+| TDEE | TDEE with PCOS or hypothyroidism | informational | S | clinician review |
+| Protein goal | Protein on GLP-1 and weight-loss jabs | informational | S | reviewer and sourced consensus |
+| Protein goal | Protein for women, men, over 50, seniors | audience | S (older) | sourced ranges |
+| Protein goal | Protein goal for 65, 68, 75, 80, 90 kg | weight pages | | unique value per page |
+| Protein goal | Is 2 g per kg too much? | informational | S | reviewer |
+| Protein goal | Does protein help weight loss? | informational | | evidence review |
+| Protein goal | What happens if you eat too little protein? | informational | S | clinician review |
+| Protein goal | Protein and fibre goal | how-to | | SACN fibre |
+| Protein goal | Protein needs compared (sedentary to vegan) | comparison | | sourced table |
+| Food | Protein in eggs | food page | | CoFID |
+| Food | Chicken breast protein and calories | food page | | CoFID |
+| Food | Calories in a banana | food page | | CoFID |
+| Food | High-protein foods UK (by group and shop) | list | | verified labels |
+| Food | Vegetarian and vegan protein UK | list | | CoFID and DIAAS |
+| Food | High-protein breakfast ideas | list | | food data |
+| Food | Recipe protein calculator | tool | | new JS and data |
+| Food | Protein meal plan calculator | tool | | new JS and data |
+| Food | How protein is measured in food | definition | | FSA and CoFID |
+| Scoop | Scoop size by brand | reference | | verified labels with dates |
+| Scoop | Protein per scoop by type | reference | | verified labels |
+| Scoop | Protein shake calories (2 and 3 scoops) | how-to | | scoop calculator |
+| Scoop | Measuring powder without a scoop | how-to | | scoop calculator |
+| Hub | Topical map hub across calculators, guides, foods, audiences | hub | | all clusters |

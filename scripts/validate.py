@@ -1,0 +1,644 @@
+#!/usr/bin/env python
+"""Validate the built proteincalculator.uk site.
+
+The site is generated into ``dist/`` by ``scripts/build-pages.mjs``. ``dist/`` is
+the publish root, so this validator treats it as the site root. Point ``--root``
+elsewhere to validate a fixture.
+
+Usage:
+    python scripts/validate.py
+    python scripts/validate.py --root dist --save reports/validator-baseline.txt
+    python scripts/validate.py --root scripts/tests/fixtures/good --no-pages
+
+Exit code is 1 when any FAIL is found, 0 otherwise.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+from xml.etree import ElementTree
+
+from bs4 import BeautifulSoup
+
+SITE = "https://proteincalculator.uk"
+TODAY = date.today()
+
+CALCULATOR_FILES = {
+    "index.html",
+    "goal-protein-calculator.html",
+    "food-protein-calculator.html",
+    "protein-scoop-calculator.html",
+    "calorie-protein-calculator.html",
+    "tdee-calculator.html",
+    "bmi-calculator.html",
+}
+
+INFORMATIONAL_TYPES = {"trust", "hub", "guide"}
+
+EXCLUDED_KEYWORDS = [
+    "james smith",
+    "jsa protein calculator",
+    "built with science",
+    "nutri score calculator online",
+    "where to buy protein scoops",
+    "optimum nutrition protein intake calculator",
+]
+
+ROBOTIC_PHRASES = [
+    "delve",
+    "unlock",
+    "game-changer",
+    "leverage",
+    "seamless",
+    "robust",
+    "holistic",
+    "empower",
+    "myriad",
+    "in today's",
+    "look no further",
+    "it is important to note",
+]
+
+AMERICAN_SPELLINGS = [
+    ("yogurt", "yoghurt"),
+    ("color", "colour"),
+    ("center", "centre"),
+    ("fiber", "fibre"),
+    ("gray", "grey"),
+    ("liter", "litre"),
+    ("program", "programme"),
+]
+
+FORBIDDEN_APIS = [
+    "localstorage",
+    "sessionstorage",
+    "document.cookie",
+    "xmlhttprequest",
+    "navigator.sendbeacon",
+]
+
+PASSIVE_RE = re.compile(
+    r"\b(am|is|are|was|were|be|been|being)\s+[a-z]+(ed|en)\b", re.IGNORECASE
+)
+WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’.-]*")
+HEADING_RE = re.compile(r"^h[1-6]$")
+
+
+def norm(text: str) -> str:
+    return re.sub(r"\s+", " ", text or "").strip()
+
+
+def norm_key(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
+def visible_text(node) -> str:
+    if node is None:
+        return ""
+    clone = BeautifulSoup(str(node), "lxml")
+    for bad in clone(["script", "style", "template"]):
+        bad.decompose()
+    return norm(clone.get_text(" ", strip=True))
+
+
+def slug_for(path: Path, root: Path) -> str:
+    rel = path.relative_to(root).as_posix()
+    if rel.endswith("/index.html"):
+        rel = rel[: -len("/index.html")]
+    elif rel == "index.html":
+        rel = ""
+    elif rel.endswith(".html"):
+        rel = rel[: -len(".html")]
+    return "/" + rel.strip("/") if rel.strip("/") else "/"
+
+
+def expected_canonical(slug: str) -> str:
+    return SITE + "/" if slug == "/" else SITE + slug
+
+
+def load_pages(path: Path) -> dict[str, dict]:
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {row["file"]: row for row in data.get("pages", [])}
+
+
+def resolve_internal(root: Path, page: Path, href: str) -> Path | None:
+    href = href.split("#", 1)[0].split("?", 1)[0]
+    if not href:
+        return None
+    if href.startswith("//"):
+        return None
+    if href.startswith("/"):
+        target = root / unquote(href.lstrip("/"))
+    else:
+        target = page.parent / unquote(href)
+    try:
+        target = target.resolve()
+        target.relative_to(root.resolve())
+    except ValueError:
+        return None
+    return target
+
+
+def internal_target_exists(root: Path, page: Path, href: str) -> bool:
+    target = resolve_internal(root, page, href)
+    if target is None:
+        return True
+    candidates = [
+        target,
+        Path(str(target) + ".html"),
+        target / "index.html",
+    ]
+    if target.suffix == "":
+        candidates.append(target.with_suffix(".html"))
+    return any(candidate.exists() for candidate in candidates)
+
+
+def gzip_len(data: bytes) -> int:
+    return len(gzip.compress(data, 9))
+
+
+def count_words(text: str) -> int:
+    return len(WORD_RE.findall(text))
+
+
+def split_sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?])\s+", norm(text))
+    return [part for part in parts if part.strip()]
+
+
+def flatten_jsonld(data) -> list[dict]:
+    nodes: list[dict] = []
+
+    def walk(value):
+        if isinstance(value, list):
+            for item in value:
+                walk(item)
+        elif isinstance(value, dict):
+            nodes.append(value)
+            for key, item in value.items():
+                if key in {"@context", "@id"}:
+                    continue
+                if isinstance(item, (dict, list)):
+                    walk(item)
+
+    walk(data)
+    return nodes
+
+
+def types_of(node: dict) -> list[str]:
+    value = node.get("@type")
+    if isinstance(value, list):
+        return [str(item) for item in value]
+    if value:
+        return [str(value)]
+    return []
+
+
+def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[str], list[str]]:
+    fails: list[str] = []
+    warns: list[str] = []
+    rel = path.relative_to(root).as_posix()
+    html = path.read_text(encoding="utf-8", errors="replace")
+    soup = BeautifulSoup(html, "lxml")
+    page = pages.get(rel, {})
+    kind = page.get("type")
+    if kind is None:
+        kind = "calculator" if rel in CALCULATOR_FILES else "unknown"
+
+    # 1. Headings and main landmarks
+    main = soup.find("main")
+    if soup.find_all("main") and len(soup.find_all("main")) > 1:
+        fails.append("more than one <main>")
+    scope = main or soup.body or soup
+    h1s = scope.find_all("h1")
+    if len(h1s) != 1:
+        fails.append(f"expected exactly one h1, found {len(h1s)}")
+    previous = 0
+    for heading in scope.find_all(HEADING_RE):
+        level = int(heading.name[1])
+        if previous and level > previous + 1:
+            fails.append(
+                f"skipped heading level: {heading.name} after h{previous} ({norm(heading.get_text())})"
+            )
+        previous = level
+
+    # 2. Title, description and canonical
+    title = norm(soup.title.get_text()) if soup.title else ""
+    if not title:
+        fails.append("missing <title>")
+    elif len(title) > 60:
+        fails.append(f"title is {len(title)} characters (over 60): {title}")
+    description_tag = soup.find("meta", attrs={"name": "description"})
+    description = norm(description_tag.get("content", "")) if description_tag else ""
+    if not description:
+        fails.append("missing meta description")
+    elif not 120 <= len(description) <= 155:
+        fails.append(f"meta description is {len(description)} characters (needs 120-155)")
+    canonical_tag = soup.find("link", attrs={"rel": "canonical"})
+    canonical = norm(canonical_tag.get("href", "")) if canonical_tag else ""
+    slug = page.get("slug") or slug_for(path, root)
+    expected = expected_canonical(slug)
+    if not canonical:
+        fails.append("missing canonical link")
+    elif canonical.endswith(".html"):
+        fails.append(f"canonical ends in .html: {canonical}")
+    elif canonical != expected:
+        fails.append(f"canonical is {canonical}, expected {expected}")
+
+    # 3. Internal links
+    for anchor in soup.find_all("a", href=True):
+        href = anchor["href"].strip()
+        if not href or href.startswith("#"):
+            continue
+        if re.match(r"^(https?:|mailto:|tel:|javascript:|data:)", href, re.IGNORECASE):
+            continue
+        if href.startswith("//"):
+            continue
+        if href.split("#", 1)[0].split("?", 1)[0].endswith(".html"):
+            fails.append(f"internal link ends in .html: {href}")
+        if not internal_target_exists(root, path, href):
+            fails.append(f"internal link target missing: {href}")
+
+    # 4. Footer headings
+    footer = soup.find("footer")
+    if footer:
+        for heading in footer.find_all(HEADING_RE):
+            fails.append(f"footer uses <{heading.name}>: {norm(heading.get_text())}")
+
+    # 5. JSON-LD
+    jsonld_nodes: list[dict] = []
+    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        raw = script.string or script.get_text()
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as error:
+            fails.append(f"JSON-LD does not parse: {error}")
+            continue
+        jsonld_nodes.extend(flatten_jsonld(data))
+    for node in jsonld_nodes:
+        if "HowTo" in types_of(node):
+            fails.append("JSON-LD contains a HowTo node")
+    defined_ids = {node.get("@id") for node in jsonld_nodes if node.get("@id")}
+    for node in jsonld_nodes:
+        keys = set(node.keys())
+        node_id = node.get("@id")
+        if keys == {"@id"} and node_id and str(node_id).startswith(SITE) and node_id not in defined_ids:
+            fails.append(f"unresolved @id reference: {node_id}")
+
+    faq_nodes = [node for node in jsonld_nodes if "FAQPage" in types_of(node)]
+    visible_faqs = soup.select("details.faq")
+    if faq_nodes:
+        if not visible_faqs:
+            fails.append("FAQPage JSON-LD exists but no visible details.faq blocks")
+        else:
+            visible_q = [norm_key(item.find("summary").get_text()) for item in visible_faqs if item.find("summary")]
+            visible_a = []
+            for item in visible_faqs:
+                summary = item.find("summary")
+                answer = norm_key(item.get_text(" ", strip=True))
+                if summary:
+                    answer = answer.replace(norm_key(summary.get_text()), "", 1).strip()
+                visible_a.append(answer)
+            for faq in faq_nodes:
+                entities = faq.get("mainEntity", [])
+                if isinstance(entities, dict):
+                    entities = [entities]
+                for entity in entities:
+                    if "Question" not in types_of(entity):
+                        continue
+                    name = norm_key(entity.get("name", ""))
+                    answer_node = entity.get("acceptedAnswer", {})
+                    if isinstance(answer_node, list):
+                        answer_node = answer_node[0] if answer_node else {}
+                    answer = norm_key(answer_node.get("text", ""))
+                    if name and name not in visible_q:
+                        fails.append(f"FAQ question not visible: {entity.get('name', '')[:70]}")
+                    if answer and answer not in visible_a:
+                        fails.append(f"FAQ answer not visible: {entity.get('name', '')[:70]}")
+
+    # 6. Placeholders on indexable pages
+    robots_tag = soup.find("meta", attrs={"name": "robots"})
+    robots = (robots_tag.get("content", "") if robots_tag else "").lower()
+    if "index" in robots and "noindex" not in robots:
+        for marker in ("TODO_OWNER", "NEEDS SOURCE", "NEEDS PHOTO", "[V]"):
+            if marker in html:
+                fails.append(f"placeholder {marker} on an indexable page")
+
+    # 7. FAQ count on calculators and guides
+    if kind in {"calculator", "guide"} and len(visible_faqs) < 7:
+        fails.append(f"only {len(visible_faqs)} visible FAQs (needs 7 or more)")
+
+    # 8. Images
+    for image in soup.find_all("img"):
+        if image.get("alt") is None:
+            fails.append(f"image without alt: {image.get('src', '')}")
+        if not image.get("width") or not image.get("height"):
+            fails.append(f"image without width/height: {image.get('src', '')}")
+
+    # 9. JavaScript and CSS budgets
+    scripts = soup.find_all("script")
+    inline_js = []
+    external_js = []
+    for script in scripts:
+        if (script.get("type") or "").lower() == "application/ld+json":
+            continue
+        src = script.get("src")
+        if src:
+            parsed = urlparse(src)
+            if parsed.scheme in {"http", "https"}:
+                fails.append(f"external script: {src}")
+                continue
+            if src.startswith("//"):
+                fails.append(f"external script: {src}")
+                continue
+            target = resolve_internal(root, path, src)
+            if target and target.exists():
+                external_js.append(target.read_bytes())
+            else:
+                fails.append(f"missing script file: {src}")
+        else:
+            inline_js.append((script.string or script.get_text() or "").encode("utf-8"))
+    if kind in INFORMATIONAL_TYPES and (inline_js or external_js):
+        fails.append("informational page loads JavaScript")
+    if kind == "calculator":
+        total_js = b"\n".join(external_js + inline_js)
+        if gzip_len(total_js) > 8 * 1024:
+            fails.append(f"calculator JavaScript is {gzip_len(total_js)} bytes gzip (over 8 KB)")
+
+    css_bytes = b""
+    for link in soup.find_all("link", attrs={"rel": "stylesheet"}):
+        href = link.get("href", "")
+        if href.startswith(("http://", "https://", "//")):
+            fails.append(f"external stylesheet: {href}")
+            continue
+        target = resolve_internal(root, path, href)
+        if target and target.exists():
+            css_bytes += target.read_bytes()
+        else:
+            fails.append(f"missing stylesheet: {href}")
+    if css_bytes and gzip_len(css_bytes) > 20 * 1024:
+        fails.append(f"CSS is {gzip_len(css_bytes)} bytes gzip (over 20 KB)")
+
+    # 10. Forbidden APIs, anywhere in HTML or JS
+    haystacks = [(rel, html.lower())]
+    for js_file in root.rglob("*.js"):
+        haystacks.append((js_file.relative_to(root).as_posix(), js_file.read_text(encoding="utf-8", errors="replace").lower()))
+    for name, haystack in haystacks:
+        for api in FORBIDDEN_APIS:
+            if api in haystack:
+                fails.append(f"forbidden API {api} in {name}")
+        if re.search(r"<script[^>]+src=[\"']https?://", haystack):
+            fails.append(f"external script in {name}")
+
+    # 12. Excluded keywords
+    text = visible_text(scope).lower()
+    for keyword in EXCLUDED_KEYWORDS:
+        if keyword in text:
+            fails.append(f"excluded keyword present: {keyword}")
+
+    # WARN: sentence length, passive voice, first sentence after h2
+    sentences = split_sentences(text)
+    if sentences:
+        long_sentences = [sentence for sentence in sentences if count_words(sentence) > 25]
+        share = len(long_sentences) / len(sentences)
+        if share > 0.10:
+            warns.append(f"{len(long_sentences)} of {len(sentences)} sentences are over 25 words ({share:.0%})")
+        passive = [sentence for sentence in sentences if PASSIVE_RE.search(sentence)]
+        if len(passive) / len(sentences) > 0.10:
+            warns.append(f"passive voice in {len(passive)} of {len(sentences)} sentences")
+    for heading in scope.find_all("h2"):
+        sibling = heading.find_next_sibling()
+        while sibling is not None and getattr(sibling, "name", None) not in {"p", "ul", "ol", "table", "div"}:
+            sibling = sibling.find_next_sibling()
+        if sibling is not None:
+            first = split_sentences(visible_text(sibling))
+            if first and count_words(first[0]) > 30:
+                warns.append(f"first sentence after h2 is {count_words(first[0])} words: {norm(heading.get_text())[:50]}")
+
+    # WARN: American spellings and robotic phrases
+    for american, british in AMERICAN_SPELLINGS:
+        if re.search(rf"\b{re.escape(american)}\b", text, re.IGNORECASE):
+            warns.append(f"American spelling: {american} (use {british})")
+    for phrase in ROBOTIC_PHRASES:
+        if phrase in text:
+            warns.append(f"robotic phrase: {phrase}")
+    if "\u2014" in html:
+        warns.append("em dash found (U+2014)")
+
+    # WARN: primary keyword placement and density
+    primary = (page.get("primaryKeyword") or "").lower()
+    if primary:
+        h1_text = " ".join(norm(item.get_text()) for item in h1s).lower()
+        h2_text = " ".join(norm(item.get_text()) for item in scope.find_all("h2")).lower()
+        first_words = " ".join(text.split()[:100])
+        if primary not in title.lower():
+            warns.append(f"primary keyword missing from title: {primary}")
+        if primary not in h1_text:
+            warns.append(f"primary keyword missing from h1: {primary}")
+        if primary not in description.lower():
+            warns.append(f"primary keyword missing from meta description: {primary}")
+        if primary not in first_words:
+            warns.append(f"primary keyword missing from first 100 words: {primary}")
+        if primary not in h2_text:
+            warns.append(f"primary keyword missing from any h2: {primary}")
+        words = count_words(text)
+        count = text.count(primary)
+        if words and count / words * 100 > 1.5:
+            warns.append(f"primary keyword density {count / words * 100:.2f}% is over 1.5%")
+        for secondary in page.get("ownedKeywords", []):
+            occurrences = text.count(secondary.lower())
+            if occurrences > 2:
+                warns.append(f"secondary keyword used {occurrences} times: {secondary}")
+
+    # WARN: range table without a source
+    for table in scope.find_all("table"):
+        header = norm(table.get_text(" ", strip=True)).lower()
+        if "g/kg" in header:
+            header_cells = [norm(cell.get_text()).lower() for cell in table.find_all("th")]
+            has_source_column = any("source" in cell for cell in header_cells)
+            for row in table.find_all("tr"):
+                cells = row.find_all(["td", "th"])
+                if not cells or row.find("th"):
+                    continue
+                if not has_source_column and not row.get("data-source"):
+                    warns.append("range table row has no data-source or Source column")
+                    break
+
+    return fails, warns
+
+
+def validate_pages(data_path: Path, root: Path) -> tuple[list[str], list[str]]:
+    fails: list[str] = []
+    warns: list[str] = []
+    if not data_path.exists():
+        return fails, warns
+    rows = json.loads(data_path.read_text(encoding="utf-8")).get("pages", [])
+    seen: dict[str, str] = {}
+    for row in rows:
+        keyword = row.get("primaryKeyword")
+        if not keyword:
+            continue
+        key = keyword.lower()
+        if key in seen:
+            fails.append(f"duplicate primary keyword '{keyword}' in {seen[key]} and {row.get('file')}")
+        seen[key] = row.get("file", "")
+    # Cannibalisation and duplicate H2 warnings
+    page_text: dict[str, dict] = {}
+    for row in rows:
+        file_path = root / row.get("file", "")
+        if not file_path.exists():
+            continue
+        soup = BeautifulSoup(file_path.read_text(encoding="utf-8", errors="replace"), "lxml")
+        scope = soup.find("main") or soup.body or soup
+        page_text[row.get("file", "")] = {
+            "title": norm(soup.title.get_text()) if soup.title else "",
+            "h1": " ".join(norm(item.get_text()) for item in scope.find_all("h1")),
+            "h2": [norm(item.get_text()) for item in scope.find_all("h2")],
+        }
+    for row in rows:
+        keyword = (row.get("primaryKeyword") or "").lower()
+        if not keyword:
+            continue
+        for other, values in page_text.items():
+            if other == row.get("file"):
+                continue
+            combined = " ".join([values["title"], values["h1"], " ".join(values["h2"])]).lower()
+            if keyword in combined:
+                warns.append(f"cannibalisation: '{keyword}' also appears in {other}")
+    h2_counts: dict[str, list[str]] = {}
+    for file_name, values in page_text.items():
+        for heading in values["h2"]:
+            h2_counts.setdefault(norm_key(heading), []).append(file_name)
+    for heading, files in h2_counts.items():
+        if heading and len(files) > 1:
+            warns.append(f"same h2 on {len(files)} pages: {heading[:60]}")
+    return fails, warns
+
+
+def validate_sitemap(root: Path) -> tuple[list[str], list[str]]:
+    fails: list[str] = []
+    warns: list[str] = []
+    path = root / "sitemap.xml"
+    if not path.exists():
+        return fails, warns
+    try:
+        tree = ElementTree.parse(path)
+    except ElementTree.ParseError as error:
+        return [f"sitemap.xml does not parse: {error}"], warns
+    namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    urls = [norm(loc.text) for loc in tree.findall(".//sm:loc", namespace)]
+    if len(urls) != len(set(urls)):
+        fails.append("sitemap contains duplicate URLs")
+    for url in urls:
+        parsed = urlparse(url)
+        if parsed.scheme not in {"http", "https"}:
+            fails.append(f"sitemap URL is not absolute: {url}")
+            continue
+        if url.endswith(".html"):
+            fails.append(f"sitemap URL ends in .html: {url}")
+        rel = parsed.path.strip("/")
+        target = root / (rel or "index.html")
+        if target.is_dir():
+            target = target / "index.html"
+        if not target.exists():
+            candidate = root / (rel + ".html")
+            if candidate.exists():
+                target = candidate
+        if not target.exists():
+            fails.append(f"sitemap URL has no local file: {url}")
+            continue
+        soup = BeautifulSoup(target.read_text(encoding="utf-8", errors="replace"), "lxml")
+        robots_tag = soup.find("meta", attrs={"name": "robots"})
+        robots = (robots_tag.get("content", "") if robots_tag else "").lower()
+        if "noindex" in robots:
+            fails.append(f"sitemap includes a noindex page: {url}")
+    for lastmod in tree.findall(".//sm:lastmod", namespace):
+        value = norm(lastmod.text)
+        if value[:10] > TODAY.isoformat():
+            fails.append(f"sitemap lastmod is in the future: {value}")
+    return fails, warns
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate the built site.")
+    parser.add_argument("--root", default="dist", help="Site root to scan (default: dist)")
+    parser.add_argument("--pages", default="data/pages.json", help="Path to pages.json")
+    parser.add_argument("--save", help="Write the text report to this path")
+    parser.add_argument("--no-pages", action="store_true", help="Skip pages.json keyword checks")
+    args = parser.parse_args()
+
+    root = Path(args.root).resolve()
+    if not root.exists():
+        print(f"Root does not exist: {root}")
+        return 1
+    pages = {} if args.no_pages else load_pages(Path(args.pages))
+
+    files = sorted([path for path in root.rglob("*.html") if path.is_file()])
+    rows = []
+    total_fails = 0
+    total_warns = 0
+    lines: list[str] = []
+    for path in files:
+        rel = path.relative_to(root).as_posix()
+        fails, warns = validate_file(path, root, pages)
+        status = "FAIL" if fails else ("WARN" if warns else "PASS")
+        total_fails += len(fails)
+        total_warns += len(warns)
+        rows.append((rel, status, len(fails), len(warns)))
+        if fails or warns:
+            lines.append(f"\n{rel}")
+            for message in fails:
+                lines.append(f"  FAIL  {message}")
+            for message in warns:
+                lines.append(f"  WARN  {message}")
+
+    page_fails, page_warns = ([], []) if args.no_pages else validate_pages(Path(args.pages), root)
+    sitemap_fails, sitemap_warns = validate_sitemap(root)
+    total_fails += len(page_fails) + len(sitemap_fails)
+    total_warns += len(page_warns) + len(sitemap_warns)
+
+    report = []
+    report.append(f"Validator report for {root}")
+    report.append(f"Date: {TODAY.isoformat()}")
+    report.append("")
+    report.append(f"{'FILE':<58} {'STATUS':<7} {'FAIL':>4} {'WARN':>4}")
+    report.append("-" * 78)
+    for rel, status, fail_count, warn_count in rows:
+        report.append(f"{rel:<58} {status:<7} {fail_count:>4} {warn_count:>4}")
+    if page_fails or page_warns:
+        report.append("\ndata/pages.json")
+        for message in page_fails:
+            report.append(f"  FAIL  {message}")
+        for message in page_warns:
+            report.append(f"  WARN  {message}")
+    if sitemap_fails or sitemap_warns:
+        report.append("\nsitemap.xml")
+        for message in sitemap_fails:
+            report.append(f"  FAIL  {message}")
+        for message in sitemap_warns:
+            report.append(f"  WARN  {message}")
+    report.extend(lines)
+    report.append("")
+    report.append(
+        f"Summary: {len(files)} pages, {total_fails} fail(s), {total_warns} warning(s)"
+    )
+    text = "\n".join(report) + "\n"
+    print(text)
+    if args.save:
+        save_path = Path(args.save)
+        save_path.parent.mkdir(parents=True, exist_ok=True)
+        save_path.write_text(text, encoding="utf-8")
+    return 1 if total_fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

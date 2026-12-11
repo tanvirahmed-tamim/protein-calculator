@@ -1,0 +1,1037 @@
+Validator report for D:\Projects\Protein-Calculator\dist
+Date: 2026-12-11
+
+FILE                                                       STATUS  FAIL WARN
+------------------------------------------------------------------------------
+about.html                                                 FAIL      51    0
+blog-bmi-limitations.html                                  FAIL      50    0
+blog-protein-per-meal.html                                 FAIL      52    1
+blog-protein-uk-guide.html                                 FAIL      53    3
+blog.html                                                  FAIL      54    1
+bmi-calculator.html                                        FAIL      55    5
+calculators.html                                           FAIL      59    4
+calorie-protein-calculator.html                            FAIL      55    6
+contact.html                                               FAIL      53    0
+disclaimer.html                                            FAIL      50    3
+food-protein-calculator.html                               FAIL      56    8
+glossary.html                                              FAIL      48    0
+goal-protein-calculator.html                               FAIL      55    7
+index.html                                                 FAIL      63    6
+privacy.html                                               FAIL      50    2
+protein-scoop-calculator.html                              FAIL      57    6
+tdee-calculator.html                                       FAIL      55    4
+
+data/pages.json
+  WARN  cannibalisation: 'uk nutrition calculators' also appears in index.html
+  WARN  same h2 on 8 pages: frequently asked questions
+  WARN  same h2 on 2 pages: important educational estimate not medical advice
+  WARN  same h2 on 9 pages: sources and further reading
+  WARN  same h2 on 6 pages: related calculators
+
+about.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  informational page loads JavaScript
+
+blog-bmi-limitations.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+
+blog-protein-per-meal.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  WARN  10 of 89 sentences are over 25 words (11%)
+
+blog-protein-uk-guide.html
+  FAIL  title is 61 characters (over 60): Protein in the UK Diet: How Much You Need and Where to Get It
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  WARN  11 of 83 sentences are over 25 words (13%)
+  WARN  first sentence after h2 is 35 words: Sources
+  WARN  first sentence after h2 is 32 words: On this page
+
+blog.html
+  FAIL  meta description is 117 characters (needs 120-155)
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: blog-protein-uk-guide.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog-protein-uk-guide.html
+  FAIL  internal link ends in .html: blog-protein-per-meal.html
+  FAIL  internal link ends in .html: blog-bmi-limitations.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  WARN  5 of 27 sentences are over 25 words (19%)
+
+bmi-calculator.html
+  FAIL  meta description is 190 characters (needs 120-155)
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  JSON-LD contains a HowTo node
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 9008 bytes gzip (over 8 KB)
+  WARN  10 of 61 sentences are over 25 words (16%)
+  WARN  passive voice in 8 of 61 sentences
+  WARN  primary keyword missing from title: bmi calculator uk
+  WARN  primary keyword missing from h1: bmi calculator uk
+  WARN  primary keyword missing from meta description: bmi calculator uk
+
+calculators.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: blog-protein-uk-guide.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  informational page loads JavaScript
+  WARN  primary keyword missing from title: uk nutrition calculators
+  WARN  primary keyword missing from h1: uk nutrition calculators
+  WARN  primary keyword missing from first 100 words: uk nutrition calculators
+  WARN  primary keyword missing from any h2: uk nutrition calculators
+
+calorie-protein-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  JSON-LD contains a HowTo node
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 9008 bytes gzip (over 8 KB)
+  WARN  7 of 51 sentences are over 25 words (14%)
+  WARN  primary keyword missing from title: calorie and protein calculator
+  WARN  primary keyword missing from h1: calorie and protein calculator
+  WARN  primary keyword missing from meta description: calorie and protein calculator
+  WARN  primary keyword missing from first 100 words: calorie and protein calculator
+  WARN  primary keyword missing from any h2: calorie and protein calculator
+
+contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  informational page loads JavaScript
+
+disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  informational page loads JavaScript
+  WARN  4 of 29 sentences are over 25 words (14%)
+  WARN  passive voice in 3 of 29 sentences
+  WARN  first sentence after h2 is 31 words: Limitation of liability
+
+food-protein-calculator.html
+  FAIL  meta description is 119 characters (needs 120-155)
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  JSON-LD contains a HowTo node
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 9008 bytes gzip (over 8 KB)
+  WARN  6 of 45 sentences are over 25 words (13%)
+  WARN  American spelling: yogurt (use yoghurt)
+  WARN  primary keyword missing from title: food protein calculator uk
+  WARN  primary keyword missing from h1: food protein calculator uk
+  WARN  primary keyword missing from meta description: food protein calculator uk
+  WARN  primary keyword missing from first 100 words: food protein calculator uk
+  WARN  primary keyword missing from any h2: food protein calculator uk
+  WARN  secondary keyword used 3 times: protein counter
+
+glossary.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  informational page loads JavaScript
+
+goal-protein-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  JSON-LD contains a HowTo node
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 9008 bytes gzip (over 8 KB)
+  WARN  8 of 58 sentences are over 25 words (14%)
+  WARN  American spelling: yogurt (use yoghurt)
+  WARN  primary keyword missing from title: protein goal calculator
+  WARN  primary keyword missing from h1: protein goal calculator
+  WARN  primary keyword missing from meta description: protein goal calculator
+  WARN  primary keyword missing from first 100 words: protein goal calculator
+  WARN  primary keyword missing from any h2: protein goal calculator
+
+index.html
+  FAIL  meta description is 157 characters (needs 120-155)
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: blog-protein-uk-guide.html
+  FAIL  internal link ends in .html: blog-protein-per-meal.html
+  FAIL  internal link ends in .html: blog-bmi-limitations.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  JSON-LD contains a HowTo node
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 9008 bytes gzip (over 8 KB)
+  WARN  10 of 77 sentences are over 25 words (13%)
+  WARN  American spelling: yogurt (use yoghurt)
+  WARN  primary keyword missing from title: protein calculator uk
+  WARN  primary keyword missing from h1: protein calculator uk
+  WARN  primary keyword missing from meta description: protein calculator uk
+  WARN  primary keyword missing from first 100 words: protein calculator uk
+
+privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  informational page loads JavaScript
+  WARN  5 of 32 sentences are over 25 words (16%)
+  WARN  passive voice in 8 of 32 sentences
+
+protein-scoop-calculator.html
+  FAIL  meta description is 157 characters (needs 120-155)
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  JSON-LD contains a HowTo node
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 9008 bytes gzip (over 8 KB)
+  WARN  7 of 58 sentences are over 25 words (12%)
+  WARN  primary keyword missing from title: protein scoop calculator
+  WARN  primary keyword missing from h1: protein scoop calculator
+  WARN  primary keyword missing from meta description: protein scoop calculator
+  WARN  primary keyword missing from first 100 words: protein scoop calculator
+  WARN  primary keyword missing from any h2: protein scoop calculator
+
+tdee-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: index.html
+  FAIL  internal link ends in .html: goal-protein-calculator.html
+  FAIL  internal link ends in .html: food-protein-calculator.html
+  FAIL  internal link ends in .html: calorie-protein-calculator.html
+  FAIL  internal link ends in .html: tdee-calculator.html
+  FAIL  internal link ends in .html: bmi-calculator.html
+  FAIL  internal link ends in .html: protein-scoop-calculator.html
+  FAIL  internal link ends in .html: calculators.html
+  FAIL  internal link ends in .html: blog.html
+  FAIL  internal link ends in .html: glossary.html
+  FAIL  internal link ends in .html: index.html#methodology
+  FAIL  internal link ends in .html: index.html#sources
+  FAIL  internal link ends in .html: about.html
+  FAIL  internal link ends in .html: contact.html
+  FAIL  internal link ends in .html: disclaimer.html
+  FAIL  internal link ends in .html: privacy.html
+  FAIL  footer uses <h2>: Calculators
+  FAIL  footer uses <h2>: Learn
+  FAIL  footer uses <h2>: Site
+  FAIL  JSON-LD contains a HowTo node
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 9008 bytes gzip (over 8 KB)
+  WARN  10 of 62 sentences are over 25 words (16%)
+  WARN  primary keyword missing from h1: tdee calculator uk
+  WARN  primary keyword missing from meta description: tdee calculator uk
+  WARN  primary keyword missing from any h2: tdee calculator uk
+
+Summary: 17 pages, 916 fail(s), 61 warning(s)

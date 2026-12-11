@@ -1,0 +1,89 @@
+{
+  "updated": "2026-12-11",
+  "entities": [
+    {
+      "name": "protein",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Protein",
+      "wikidata_id": "Q8054",
+      "verified": true,
+      "notes": "Wikidata label: protein."
+    },
+    {
+      "name": "muscle",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Muscle",
+      "wikidata_id": "Q7365",
+      "verified": true,
+      "notes": "Wikidata label: muscle."
+    },
+    {
+      "name": "body weight",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Human_body_weight",
+      "wikidata_id": "Q620876",
+      "verified": true,
+      "notes": "Wikidata label: human body weight."
+    },
+    {
+      "name": "body mass index",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Body_mass_index",
+      "wikidata_id": "Q131191",
+      "verified": true,
+      "notes": "Wikidata label: body mass index."
+    },
+    {
+      "name": "basal metabolic rate",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Basal_metabolic_rate",
+      "wikidata_id": "Q623293",
+      "verified": true,
+      "notes": "Wikidata label: basal metabolism."
+    },
+    {
+      "name": "dietary reference value",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Dietary_Reference_Values",
+      "wikidata_id": "Q5275064",
+      "verified": true,
+      "notes": "Wikidata label: Dietary Reference Values, the UK Department of Health recommendations."
+    },
+    {
+      "name": "whey protein",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Whey_protein",
+      "wikidata_id": "Q424430",
+      "verified": true,
+      "notes": "Wikidata label: whey protein."
+    },
+    {
+      "name": "kilogram",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Kilogram",
+      "wikidata_id": "Q11570",
+      "verified": true,
+      "notes": "Wikidata label: kilogram."
+    },
+    {
+      "name": "stone (unit)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Stone_(unit)",
+      "wikidata_id": "Q1131660",
+      "verified": true,
+      "notes": "Wikidata label: stone, informal unit of measure equal to 14 pounds avoirdupois."
+    },
+    {
+      "name": "calorie",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Calorie",
+      "wikidata_id": "Q130964",
+      "verified": true,
+      "notes": "Wikidata label: small calorie. Nutrition labels use the kilocalorie, recorded separately."
+    },
+    {
+      "name": "kilocalorie",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Calorie",
+      "wikidata_id": "Q25668616",
+      "verified": true,
+      "notes": "Wikidata label: kilocalorie, the unit used on UK nutrition labels."
+    },
+    {
+      "name": "kilojoule",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Joule",
+      "wikidata_id": "Q4989854",
+      "verified": true,
+      "notes": "Wikidata label: kilojoule."
+    }
+  ]
+}

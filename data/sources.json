@@ -1,0 +1,161 @@
+{
+  "updated": "2026-12-11",
+  "sources": [
+    {
+      "id": "dh-1991-drv",
+      "title": "Dietary Reference Values for Food Energy and Nutrients for the United Kingdom",
+      "publisher": "Department of Health",
+      "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/743786/Dietary_Reference_Values_for_Food_Energy_and_Nutrients_for_the_United_Kingdom__1991_.pdf",
+      "claim": "Reference Nutrient Intake for protein for adults",
+      "value": "0.75 g/kg/day",
+      "unit": "g/kg/day",
+      "retrieved": "2026-12-11",
+      "verified": false,
+      "notes": "PDF not readable by the fetch tool. The 0.75 g/kg figure is corroborated by the British Nutrition Foundation page bnf-protein, which cites this 1991 report. Keep unverified until the PDF is read."
+    },
+    {
+      "id": "sacn-2011-energy",
+      "title": "SACN Dietary Reference Values for Energy",
+      "publisher": "Scientific Advisory Committee on Nutrition",
+      "url": "https://www.gov.uk/government/publications/sacn-dietary-reference-values-for-energy",
+      "claim": "UK energy reference values for adults",
+      "value": "See report table 16",
+      "unit": "kcal/day",
+      "retrieved": "2026-12-11",
+      "verified": false,
+      "notes": "Landing page read: published 1 November 2011, 228-page PDF, adult values in table 16 on page 85. The PDF itself could not be read by the fetch tool."
+    },
+    {
+      "id": "issn-2017",
+      "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
+      "publisher": "Journal of the International Society of Sports Nutrition",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/",
+      "claim": "Protein intake for exercising adults",
+      "value": "1.4-2.0 g/kg/day; 2.3-3.1 g/kg/day in a calorie deficit; 0.25 g/kg or 20-40 g per serving",
+      "unit": "g/kg/day and g per serving",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "Abstract read via NCBI E-utilities. The brief listed PMID 28698222, which is Morton 2018, not ISSN. Correct ISSN protein stand is PMID 28642676. Also states servings every 3-4 hours and 700-3000 mg leucine per dose."
+    },
+    {
+      "id": "morton-2018",
+      "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
+      "publisher": "British Journal of Sports Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+      "claim": "Protein intake and resistance-training gains",
+      "value": "1.62 g/kg/day plateau for fat-free mass gains",
+      "unit": "g/kg/day",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "Abstract read via NCBI E-utilities. The journal page returned 403, so the PubMed record was used. 49 studies, 1863 participants."
+    },
+    {
+      "id": "mifflin-1990",
+      "title": "A new predictive equation for resting energy expenditure in healthy individuals",
+      "publisher": "American Journal of Clinical Nutrition",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2305711/",
+      "claim": "Mifflin-St Jeor resting energy expenditure equation",
+      "value": "Men: 10W + 6.25H - 5A + 5; women: 10W + 6.25H - 5A - 161",
+      "unit": "kcal/day",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "Abstract read via NCBI E-utilities. W in kg, H in cm, A in years."
+    },
+    {
+      "id": "nhs-healthy-weight",
+      "title": "Healthy weight",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/",
+      "claim": "NHS healthy weight hub",
+      "value": "Hub page for adult and child weight advice",
+      "unit": "",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "Landing page read. Links to managing weight and children's weight."
+    },
+    {
+      "id": "nhs-bmi",
+      "title": "Calculate your body mass index (BMI)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/",
+      "claim": "NHS adult BMI categories and calculator scope",
+      "value": "Adults 18 and over; not for pregnancy, under 18s or eating disorders",
+      "unit": "",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "The brief URL returned 404. This is the current NHS page. Category values are recorded on nhs-obesity and were confirmed on that page."
+    },
+    {
+      "id": "nhs-obesity",
+      "title": "Overweight and obesity in adults",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/overweight-and-obesity/",
+      "claim": "UK adult BMI categories, ethnic-specific thresholds and waist-to-height advice",
+      "value": "25-29.9 overweight; 30+ obese; 23-27.4 and 27.5+ for some ethnic groups; keep waist under half height",
+      "unit": "kg/m2",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "Page read. Also states average energy use of about 2,000 kcal for women and 2,500 kcal for men, and 5-10% weight loss benefits."
+    },
+    {
+      "id": "nice-ng246",
+      "title": "Overweight and obesity management (NG246)",
+      "publisher": "National Institute for Health and Care Excellence",
+      "url": "https://www.nice.org.uk/guidance/ng246",
+      "claim": "NICE guidance on overweight and obesity",
+      "value": "Published 14 January 2025; updated 8 January 2026",
+      "unit": "",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "Page read. NG246 replaces CG189. Covers prevention, identification, assessment and management."
+    },
+    {
+      "id": "nice-cks-obesity",
+      "title": "Obesity: identification and classification",
+      "publisher": "NICE Clinical Knowledge Summaries",
+      "url": "https://cks.nice.org.uk/topics/obesity/diagnosis/identification-classification",
+      "claim": "BMI and waist-to-height ratio classification",
+      "value": "Healthy waist-to-height 0.4-0.49; increased 0.5-0.59; high 0.6 or more",
+      "unit": "ratio",
+      "retrieved": "2026-12-11",
+      "verified": false,
+      "notes": "Values seen in a search excerpt, not the opened page. Confirm before use."
+    },
+    {
+      "id": "cofid",
+      "title": "Composition of foods integrated dataset (CoFID)",
+      "publisher": "Public Health England",
+      "url": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
+      "claim": "UK food composition data",
+      "value": "McCance and Widdowson dataset, 2021 update",
+      "unit": "",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "Page read. Published 25 March 2015, last updated 19 March 2021. Publisher is Public Health England, not the current Office for Health Improvement and Disparities."
+    },
+    {
+      "id": "bnf-protein",
+      "title": "Protein",
+      "publisher": "British Nutrition Foundation",
+      "url": "https://www.nutrition.org.uk/healthy-sustainable-diets/protein/",
+      "claim": "UK protein requirements, food sources, label claims and exercise ranges",
+      "value": "RNI 0.75 g/kg/day; 56 g/day men, 45 g/day women; label reference intake 50 g; source of protein 12% energy; high protein 20% energy",
+      "unit": "g/day and % energy",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "Page read. Also records ACSM 1.2-2.0 g/kg/day, protein 4 kcal (17 kJ) per gram, and 20-25 g high-quality protein after exercise. Page last reviewed October 2023."
+    },
+    {
+      "id": "fsa-supplements",
+      "title": "Food supplements: guidance for businesses",
+      "publisher": "Food Standards Agency",
+      "url": "https://www.food.gov.uk/business-guidance/food-supplements",
+      "claim": "UK rules for food supplements",
+      "value": "Supplements are regulated as food, not medicines",
+      "unit": "",
+      "retrieved": "2026-12-11",
+      "verified": true,
+      "notes": "The brief URL returned 404. This is the current business guidance page. It covers definition, registration, labelling and record keeping."
+    }
+  ]
+}
