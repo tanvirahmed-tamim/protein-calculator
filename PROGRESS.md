@@ -178,6 +178,20 @@ Validated on the live site at commit `2bc0daf`: title 58 characters, description
 122 characters, both phrases present in visible copy, all 17 pages 200 with no
 `.html` links and no `noindex`, 17 clean sitemap URLs.
 
+## Agentic browsing readiness
+
+Lighthouse 13.8 added an Agentic Browsing category that reports a pass
+fraction instead of a score. The site scored 3/4: the accessibility tree,
+layout shift and `llms.txt` passed, but the ARD manifest check failed because
+`/.well-known/ard.json` returned the HTML home page.
+
+The build now generates a valid Agentic Resource Discovery (ARD v0.91)
+manifest at `dist/.well-known/ard.json`, mirrored at
+`dist/.well-known/ai-catalog.json` for older crawlers. It lists four real
+resources: the home calculator, the calculators index, the guides index and
+`llms.txt`. Every page also declares the manifest with
+`<link rel="ard" type="application/json">`.
+
 ## Deployment
 
 The Cloudflare Workers & Pages project was deleted on 14 December 2026, so the

@@ -1339,6 +1339,7 @@ ${page.tags
   <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.description)}">
   <link rel="canonical" href="${canonical}">
+  <link rel="ard" type="application/json" href="${SITE}/.well-known/ard.json" title="Agentic Resource Discovery Manifest">
   <meta name="robots" content="${robots}">
   <meta name="author" content="${BRAND} editorial team">
   <meta name="theme-color" content="#0f766e">
@@ -1431,6 +1432,67 @@ for (const file of ["llms.txt", "robots.txt"]) {
   copyFileSync(resolve("src", file), resolve("dist", file));
 }
 writeFileSync(resolve("dist/sitemap.xml"), buildSitemap());
+
+// Agentic Resource Discovery (ARD v0.91) manifest. Static JSON so agents can
+// discover the site's public resources without parsing the HTML.
+const ardManifest = {
+  entries: [
+    {
+      identifier: "urn:air:proteincalculator.uk:page:home",
+      displayName: "Free Protein Calculator UK",
+      type: "text/html",
+      url: `${SITE}/`,
+      description:
+        "Free protein calculator for UK adults. Estimates a daily protein target from body weight, activity and goal, and compares it with the UK Reference Nutrient Intake.",
+      representativeQueries: [
+        "how much protein do I need each day",
+        "free protein calculator UK",
+        "daily protein target in kg or stones and pounds"
+      ]
+    },
+    {
+      identifier: "urn:air:proteincalculator.uk:page:calculators",
+      displayName: "UK Protein and Nutrition Calculators",
+      type: "text/html",
+      url: `${SITE}/calculators`,
+      description:
+        "Index of the site's free UK nutrition calculators for protein, calories, BMI and protein supplements.",
+      representativeQueries: [
+        "list the free UK protein calculators",
+        "protein calculator for weight loss or muscle gain"
+      ]
+    },
+    {
+      identifier: "urn:air:proteincalculator.uk:page:guides",
+      displayName: "UK Protein and Nutrition Guides",
+      type: "text/html",
+      url: `${SITE}/guides`,
+      description:
+        "Plain-English guides on UK protein recommendations, protein per meal and the limits of BMI.",
+      representativeQueries: [
+        "UK protein reference nutrient intake explained",
+        "how much protein per meal"
+      ]
+    },
+    {
+      identifier: "urn:air:proteincalculator.uk:file:llms-txt",
+      displayName: "proteincalculator.uk llms.txt",
+      type: "text/plain",
+      url: `${SITE}/llms.txt`,
+      description:
+        "Compact Markdown index of the site's pages for large language models and AI agents.",
+      representativeQueries: [
+        "read the site summary for AI agents",
+        "list the protein calculator pages on proteincalculator.uk"
+      ]
+    }
+  ]
+};
+const ardDir = resolve("dist/.well-known");
+mkdirSync(ardDir, { recursive: true });
+const ardJson = `${JSON.stringify(ardManifest, null, 2)}\n`;
+writeFileSync(resolve(ardDir, "ard.json"), ardJson);
+writeFileSync(resolve(ardDir, "ai-catalog.json"), ardJson);
 console.log(
-  `Generated ${written} pages in dist/ with llms.txt, robots.txt and sitemap.xml`
+  `Generated ${written} pages in dist/ with llms.txt, robots.txt, sitemap.xml and ARD manifest`
 );
