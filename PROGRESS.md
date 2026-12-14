@@ -187,10 +187,11 @@ layout shift and `llms.txt` passed, but the ARD manifest check failed because
 
 The build now generates a valid Agentic Resource Discovery (ARD v0.91)
 manifest at `dist/.well-known/ard.json`, mirrored at
-`dist/.well-known/ai-catalog.json` for older crawlers. It lists four real
-resources: the home calculator, the calculators index, the guides index and
-`llms.txt`. Every page also declares the manifest with
-`<link rel="ard" type="application/json">`.
+`dist/.well-known/ai-catalog.json` for older crawlers. It declares the site's
+AI catalog artifact (`application/ai-catalog+json`), the only standard ARD
+media type the site actually publishes; ARD does not accept ordinary
+`text/html` pages as discovery resources. Every page also declares the
+manifest with `<link rel="ard" type="application/json">`.
 
 ## Deployment
 

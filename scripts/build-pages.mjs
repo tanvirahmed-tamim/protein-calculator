@@ -1434,56 +1434,21 @@ for (const file of ["llms.txt", "robots.txt"]) {
 writeFileSync(resolve("dist/sitemap.xml"), buildSitemap());
 
 // Agentic Resource Discovery (ARD v0.91) manifest. Static JSON so agents can
-// discover the site's public resources without parsing the HTML.
+// discover the site's agentic resources without parsing the HTML. ARD only
+// accepts agent-discovery media types, so the manifest declares the site's AI
+// catalog artifact rather than ordinary HTML pages.
 const ardManifest = {
   entries: [
     {
-      identifier: "urn:air:proteincalculator.uk:page:home",
-      displayName: "Free Protein Calculator UK",
-      type: "text/html",
-      url: `${SITE}/`,
+      identifier: "urn:air:proteincalculator.uk:catalog:main",
+      displayName: "proteincalculator.uk agent resource catalog",
+      type: "application/ai-catalog+json",
+      url: `${SITE}/.well-known/ard.json`,
       description:
-        "Free protein calculator for UK adults. Estimates a daily protein target from body weight, activity and goal, and compares it with the UK Reference Nutrient Intake.",
+        "Agentic Resource Discovery catalog published by proteincalculator.uk for AI agents and registries.",
       representativeQueries: [
-        "how much protein do I need each day",
-        "free protein calculator UK",
-        "daily protein target in kg or stones and pounds"
-      ]
-    },
-    {
-      identifier: "urn:air:proteincalculator.uk:page:calculators",
-      displayName: "UK Protein and Nutrition Calculators",
-      type: "text/html",
-      url: `${SITE}/calculators`,
-      description:
-        "Index of the site's free UK nutrition calculators for protein, calories, BMI and protein supplements.",
-      representativeQueries: [
-        "list the free UK protein calculators",
-        "protein calculator for weight loss or muscle gain"
-      ]
-    },
-    {
-      identifier: "urn:air:proteincalculator.uk:page:guides",
-      displayName: "UK Protein and Nutrition Guides",
-      type: "text/html",
-      url: `${SITE}/guides`,
-      description:
-        "Plain-English guides on UK protein recommendations, protein per meal and the limits of BMI.",
-      representativeQueries: [
-        "UK protein reference nutrient intake explained",
-        "how much protein per meal"
-      ]
-    },
-    {
-      identifier: "urn:air:proteincalculator.uk:file:llms-txt",
-      displayName: "proteincalculator.uk llms.txt",
-      type: "text/plain",
-      url: `${SITE}/llms.txt`,
-      description:
-        "Compact Markdown index of the site's pages for large language models and AI agents.",
-      representativeQueries: [
-        "read the site summary for AI agents",
-        "list the protein calculator pages on proteincalculator.uk"
+        "discover the agentic resources published by proteincalculator.uk",
+        "read the ARD catalog for the UK protein calculator site"
       ]
     }
   ]
