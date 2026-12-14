@@ -26,7 +26,7 @@ The site is generated. `src/pages/*.main.html` holds the page fragments and `scr
 | Disclaimer | `dist/disclaimer.html` | Medical and educational disclaimer |
 | Privacy | `dist/privacy.html` | Privacy notice |
 
-Every page is `noindex,follow` while the site awaits owner approval. The sitemap stays empty until a page is approved for launch.
+Every page is `noindex,follow` while the site awaits owner approval. `sitemap.xml` lists all 17 clean URLs from the first build, and the validator warns until each page loses `noindex` at launch.
 
 ## Requirements
 
@@ -91,7 +91,7 @@ npm run check
 - no external scripts and no storage, cookie, fetch, XHR or beacon APIs;
 - no JavaScript on informational pages;
 - duplicate keywords, excluded keywords and placeholder text;
-- sitemap URLs that are absolute, local and match a real page file, with a warning while a listed page is still noindex.
+- sitemap URLs that are absolute, extensionless, local and match a real page file, with a warning while a listed page is still noindex.
 
 Run the validator fixtures with:
 
@@ -146,14 +146,22 @@ dist/                    Deployable output (HTML, CSS, JS, icons, sitemap, llms.
 
 Deploy the contents of `dist/` to any static host. Internal links and assets are relative, so the site also works from a subdirectory or straight from disk.
 
-Canonicals, Open Graph URLs and sitemap entries use absolute production URLs with `.html`, for example:
+Canonicals, Open Graph URLs and sitemap entries use absolute, extensionless production URLs, for example:
 
 ```text
-https://proteincalculator.uk/bmi-calculator.html
-https://proteincalculator.uk/guides/uk-protein-recommendations.html
+https://proteincalculator.uk/bmi-calculator
+https://proteincalculator.uk/guides/uk-protein-recommendations
 ```
 
-No rewrite rule is required. The host serves the files as they are. If you later want extensionless URLs, add a redirect from each `.html` path to its clean form and update the canonical, sitemap and internal links together.
+Internal links stay as relative `.html` paths so the pages open directly from disk. For production, configure the host to serve the clean URL from the matching file. Example nginx rule:
+
+```nginx
+location / {
+  try_files $uri.html $uri $uri/ =404;
+}
+```
+
+That makes `/bmi-calculator` serve `bmi-calculator.html` and keeps the self-referencing canonical valid. Optionally add a 301 from each `.html` path to its clean form so the address bar matches the canonical.
 
 `sitemap.xml` is generated from the page list on every build and currently lists all 17 pages. Every page is still `noindex,follow` until owner approval, so the validator reports each sitemap entry as a warning. When a page becomes indexable, remove `noindex` first, then keep it in the sitemap.
 

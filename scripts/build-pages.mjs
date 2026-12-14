@@ -585,11 +585,20 @@ function normaliseSchema(value) {
     "https://proteincalculator.uk/index.html",
     "https://proteincalculator.uk/"
   );
+  text = text.replace(
+    /https:\/\/proteincalculator\.uk\/([a-z0-9/-]+)\.html#/g,
+    "https://proteincalculator.uk/$1#"
+  );
+  text = text.replace(
+    /https:\/\/proteincalculator\.uk\/([a-z0-9/-]+)\.html/g,
+    "https://proteincalculator.uk/$1"
+  );
   return JSON.parse(text);
 }
 
 function pageUrl(page) {
-  return page.file === "index.html" ? `${SITE}/` : `${SITE}/${page.file}`;
+  if (page.file === "index.html") return `${SITE}/`;
+  return `${SITE}/${page.file.replace(/\.html$/, "")}`;
 }
 
 function escapeHtml(value) {
@@ -892,7 +901,7 @@ function breadcrumbSchema(page) {
       item: item.file
         ? item.file === "index.html"
           ? `${SITE}/`
-          : `${SITE}/${item.file}`
+          : `${SITE}/${item.file.replace(/\.html$/, "")}`
         : pageUrl(page)
     }))
   };

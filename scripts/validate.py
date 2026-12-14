@@ -107,7 +107,11 @@ def visible_text(node) -> str:
 
 
 def expected_canonical_for(rel: str) -> str:
-    return SITE + "/" if rel == "index.html" else SITE + "/" + rel
+    if rel == "index.html":
+        return SITE + "/"
+    if rel.endswith(".html"):
+        rel = rel[: -len(".html")]
+    return SITE + "/" + rel
 
 
 def load_pages(path: Path) -> dict[str, dict]:
@@ -236,6 +240,8 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
     expected = expected_canonical_for(rel)
     if not canonical:
         fails.append("missing canonical link")
+    elif canonical.endswith(".html"):
+        fails.append(f"canonical ends in .html: {canonical}")
     elif canonical != expected:
         fails.append(f"canonical is {canonical}, expected {expected}")
 
@@ -533,6 +539,8 @@ def validate_sitemap(root: Path) -> tuple[list[str], list[str]]:
         if parsed.scheme not in {"http", "https"}:
             fails.append(f"sitemap URL is not absolute: {url}")
             continue
+        if url.endswith(".html"):
+            fails.append(f"sitemap URL ends in .html: {url}")
         rel = parsed.path.strip("/")
         target = root / (rel or "index.html")
         if target.is_dir():

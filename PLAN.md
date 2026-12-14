@@ -23,10 +23,10 @@ the published output.
   from visible pages until supplied.
 - D-04 No analytics, cookies or third-party scripts.
 - D-05 Internal links and assets are relative `.html` paths, rebased per page
-  depth at build time. The owner prefers double-click `file://` preview, so
-  extensionless clean URLs and root-relative paths were dropped. Canonicals,
-  Open Graph URLs and sitemap entries use `.html` production URLs. Preview is
-  available both from disk and through `node scripts/serve.mjs`.
+  depth at build time, so the owner can double-click `file://` pages. Canonicals,
+  Open Graph URLs, JSON-LD and sitemap entries are absolute, extensionless and
+  self-referencing, for example `/bmi-calculator`. The production host must serve
+  the clean URL from the matching `.html` file.
 - D-06 The calculators menu becomes native `<details>` with a CSS hover rule so
   desktop hover still works and informational pages can drop JavaScript.
 - D-07 The Python validator is authoritative. The Node checker is kept until
@@ -77,10 +77,10 @@ the published output.
   lists all 17 pages. Every page remains `noindex,follow` until owner approval,
   so the validator records each sitemap entry as a warning rather than a failure.
 - The owner asked for double-click `file://` preview. Internal links and assets
-  are therefore rebased to relative `.html` paths, and canonicals, Open Graph
-  URLs and sitemap entries use `.html` production URLs. The earlier
-  root-relative, extensionless model was dropped.
+  are therefore rebased to relative `.html` paths. Canonicals, Open Graph URLs,
+  JSON-LD and sitemap entries stay absolute and extensionless, and each canonical
+  points at its own page. The production host must serve clean URLs from the
+  matching `.html` files.
 - `/guides` is both a hub file (`guides.html`) and a directory prefix. The
   preview server still prefers `guides.html` over `guides/` for clean-URL
-  requests. Built pages link to `guides.html` directly, so no host rewrite rule
-  is required.
+  requests. Built pages link to `guides.html` directly.

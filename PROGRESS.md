@@ -70,7 +70,9 @@ Infrastructure:
 - `dist/sitemap.xml` is generated from the 17-page list on every build. All 17
   URLs are present; every page is still noindex, so the validator warns for each
   sitemap entry until launch approval.
-- `src/llms.txt` uses the `.html` guides URLs, NG246 and update dates.
+- `src/llms.txt` uses the clean page URLs, NG246 and update dates.
+- Canonicals, Open Graph URLs, JSON-LD and sitemap entries use absolute,
+  extensionless URLs. Each canonical points at its own page.
 
 ## Validator baseline
 
@@ -100,8 +102,8 @@ The validator itself is tested: `python scripts/tests/test_validate.py` reports
 
 ## Validator after Part 2
 
-Command: `python scripts/validate.py --root dist --save reports/validator-file-preview.txt`
-Full report: `reports/validator-file-preview.txt`
+Command: `python scripts/validate.py --root dist --save reports/validator-clean-urls.txt`
+Full report: `reports/validator-clean-urls.txt`
 
 **Current build: 17 pages, 21 fails, 98 warnings.** The 17 extra warnings are
 sitemap entries that still point at noindex pages; they clear as pages are
