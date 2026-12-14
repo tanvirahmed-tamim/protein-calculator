@@ -204,3 +204,5 @@ directory blank; the build succeeds but deploys no files.
 - Q-04 high body weight rule: open, build behind `TODO_REVIEWER`.
 - Q-05 analytics: open, assume no.
 - Q-06 keyword volumes: open, do not invent numbers.
+
+Verified live deployment of commit 3d5276a on 14 December 2026; Pages build command and output directory are set correctly.
