@@ -41,14 +41,18 @@ Global fixes:
 
 - Every page sends `index,follow`. The owner approved indexing on 14 December
   2026, so the launch gate is lifted.
-- Internal links and assets are relative `.html` paths, rebased for each page
-  depth at build time. The owner wants to preview by double-clicking files, so
-  the earlier root-relative, extensionless model was dropped.
+- Internal page links are relative, extensionless clean paths rebased for each
+  page depth at build time. The owner asked for clean hover URLs, so the earlier
+  relative `.html` link model was dropped. Click-through preview now uses
+  `node scripts/serve.mjs`.
 - The blog moved to `guides.html` plus `guides/` articles:
   `guides/uk-protein-recommendations.html`, `guides/protein-per-meal.html` and
   `guides/bmi-limitations.html`. Source fragments moved to `src/pages/guides/`.
 - Assets are relative (`output.css` or `../output.css`, `js/calculators.js`,
-  icons), so pages open directly from disk.
+  icons), so a page opened from disk still loads its styles, images and script.
+- Internal page links are relative and extensionless (`bmi-calculator`,
+  `../guides`), so hover text and the address bar never show `.html`. The
+  validator now rejects `.html` page links and root-relative links.
 - Removed `geo.region`, `geo.placename` and both `hreflang` alternate links.
 - Footer headings are `<p>` elements, not `<h2>`.
 - Corrected the SACN link to the energy report and replaced CG189 with NG246.
@@ -103,8 +107,8 @@ The validator itself is tested: `python scripts/tests/test_validate.py` reports
 
 ## Validator after Part 2
 
-Command: `python scripts/validate.py --root dist --save reports/validator-indexable.txt`
-Full report: `reports/validator-indexable.txt`
+Command: `python scripts/validate.py --root dist --save reports/validator-clean-links.txt`
+Full report: `reports/validator-clean-links.txt`
 
 **Current build: 17 pages, 21 fails, 81 warnings.** All 17 pages are now
 indexable, so the 17 sitemap warnings from the launch gate are gone. FAILs are
@@ -119,11 +123,11 @@ No remaining FAIL is structural. Every remaining FAIL belongs to a later phase:
 | 7 | Calculator JavaScript is 8,613 bytes gzip, budget 8 KB | Part 5 |
 | 4 | Meta descriptions outside 120 to 155 characters | Part 6 |
 
-Checks now clean: indexable robots meta on all 17 pages, relative `.html` internal
-links, canonical URLs, relative assets, footer headings, `HowTo` removal,
-`mainEntity` resolution, JSON-LD parse, FAQ schema parity, external scripts,
-forbidden APIs, duplicate keywords, sitemap URL validity, and JavaScript on
-informational pages.
+Checks now clean: indexable robots meta on all 17 pages, relative extensionless
+internal links with no `.html` page links, canonical URLs, relative assets,
+footer headings, `HowTo` removal, `mainEntity` resolution, JSON-LD parse, FAQ
+schema parity, external scripts, forbidden APIs, duplicate keywords, sitemap URL
+validity, and JavaScript on informational pages.
 
 ## JS-01 audit
 
@@ -154,11 +158,10 @@ informational pages.
 - Browser verification: all calculators still calculate after the link and
   script changes. Native details opens on click and on hover. Mobile menu opens
   with no horizontal overflow at 390 px.
-- `file://` verification: all 17 pages load their stylesheet, use no
-  root-relative links and show no broken images. Article pages load
-  `../output.css`; only calculator pages load `js/calculators.js`. The protein
-  total changes from 105 g to 126 g at 90 kg, and BMI changes from 24.5 to 31.0
-  at 95 kg.
+- `file://` verification: all 17 pages still load their stylesheet and images,
+  with no broken assets. Article pages load `../output.css`; only calculator
+  pages load `js/calculators.js`. Clean page links do not resolve under `file://`,
+  so click-through preview uses `http://localhost:4173`.
 
 ## Open decisions and blockers
 

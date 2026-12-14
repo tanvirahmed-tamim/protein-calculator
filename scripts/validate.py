@@ -245,7 +245,7 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
     elif canonical != expected:
         fails.append(f"canonical is {canonical}, expected {expected}")
 
-    # 3. Internal links: relative .html paths so the site opens from disk.
+    # 3. Internal links: relative, extensionless clean paths.
     for anchor in soup.find_all("a", href=True):
         href = anchor["href"].strip()
         if not href or href.startswith("#"):
@@ -257,8 +257,8 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
         local = href.split("#", 1)[0].split("?", 1)[0]
         if local.startswith("/"):
             fails.append(f"internal link is root-relative: {href}")
-        elif local and not local.endswith(".html"):
-            fails.append(f"internal link is not an .html file: {href}")
+        elif local.endswith(".html"):
+            fails.append(f"internal link ends in .html: {href}")
         if not internal_target_exists(root, path, href):
             fails.append(f"internal link target missing: {href}")
 

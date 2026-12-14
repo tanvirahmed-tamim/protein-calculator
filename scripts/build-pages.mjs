@@ -680,22 +680,34 @@ function siteFileExists(sitePath) {
   return pages.some((page) => page.file === sitePath);
 }
 
-// The built site opens straight from disk, so every internal link and asset is
-// written as a path relative to the current page. Root-relative and
-// extensionless paths are resolved against the site root, then rebased.
+// Pages are built with clean, extensionless URLs: internal page links must not
+// expose .html, matching the canonical, Open Graph and sitemap URLs. Assets keep
+// their extensions. Paths are resolved against the site root, then rebased
+// relative to the current page so the preview server serves them.
 function relativizeLinks(html, file) {
   const dir = posix.dirname(file);
   return html.replace(/\b(href|src|action)="([^"]*)"/g, (match, attr, value) => {
     if (!value) return match;
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return match;
     const splitAt = value.search(/[?#]/);
-    let path = splitAt === -1 ? value : value.slice(0, splitAt);
+    const path = splitAt === -1 ? value : value.slice(0, splitAt);
     const suffix = splitAt === -1 ? "" : value.slice(splitAt);
     if (!path) return match;
     let sitePath = path.startsWith("/") ? path.slice(1) : path;
     if (sitePath === "") sitePath = "index.html";
-    if (!/\.[a-z0-9]+$/i.test(sitePath)) sitePath += ".html";
-    if (!siteFileExists(sitePath)) return match;
+    const hasExtension = /\.[a-z0-9]+$/i.test(sitePath);
+    const pagePath = hasExtension ? sitePath : `${sitePath}.html`;
+    if (!siteFileExists(pagePath)) return match;
+
+    if (pagePath.endsWith(".html")) {
+      const relative = posix.relative(dir, pagePath) || pagePath;
+      if (pagePath === "index.html") {
+        const parent = posix.dirname(relative);
+        return `${attr}="${parent === "." ? "./" : `${parent}/`}${suffix}"`;
+      }
+      return `${attr}="${relative.slice(0, -5)}${suffix}"`;
+    }
+
     const relative = posix.relative(dir, sitePath) || sitePath;
     return `${attr}="${relative}${suffix}"`;
   });

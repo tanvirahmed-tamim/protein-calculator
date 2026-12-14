@@ -23,11 +23,13 @@ the published output.
 - D-03 Names, credentials and legal details stay `TODO_OWNER` and are hidden
   from visible pages until supplied.
 - D-04 No analytics, cookies or third-party scripts.
-- D-05 Internal links and assets are relative `.html` paths, rebased per page
-  depth at build time, so the owner can double-click `file://` pages. Canonicals,
-  Open Graph URLs, JSON-LD and sitemap entries are absolute, extensionless and
-  self-referencing, for example `/bmi-calculator`. The production host must serve
-  the clean URL from the matching `.html` file.
+- D-05 Internal links and assets are relative. Page links are extensionless clean
+  paths rebased per page depth, so hover text matches the URL shown to readers.
+  Canonicals, Open Graph URLs, JSON-LD and sitemap entries are absolute,
+  extensionless and self-referencing, for example `/bmi-calculator`. Preview
+  navigation needs `node scripts/serve.mjs` because `file://` cannot map a clean
+  path to its `.html` file. The production host must serve the clean URL from the
+  matching `.html` file.
 - D-06 The calculators menu becomes native `<details>` with a CSS hover rule so
   desktop hover still works and informational pages can drop JavaScript.
 - D-07 The Python validator is authoritative. The Node checker is kept until
@@ -77,11 +79,14 @@ the published output.
 - The sitemap is generated from the full page list on every build and lists all
   17 pages. Every page is `index,follow`, so the validator fails if a sitemap
   entry points at a noindex page.
-- The owner asked for double-click `file://` preview. Internal links and assets
-  are therefore rebased to relative `.html` paths. Canonicals, Open Graph URLs,
-  JSON-LD and sitemap entries stay absolute and extensionless, and each canonical
-  points at its own page. The production host must serve clean URLs from the
-  matching `.html` files.
+- The owner asked for clean links on hover. Internal page links and assets are
+  therefore rebased to relative paths, with `.html` stripped from page links.
+  Canonicals, Open Graph URLs, JSON-LD and sitemap entries stay absolute and
+  extensionless, and each canonical points at its own page. Click-through
+  preview now needs `node scripts/serve.mjs`; opening a built file from disk still
+  loads its styles but clean page links cannot resolve under `file://`. The
+  production host must serve clean URLs from the matching `.html` files.
 - `/guides` is both a hub file (`guides.html`) and a directory prefix. The
   preview server still prefers `guides.html` over `guides/` for clean-URL
-  requests. Built pages link to `guides.html` directly.
+  requests. Built pages link to the clean `guides` URL, and the host must serve
+  it from `guides.html`.

@@ -57,7 +57,7 @@ Serve the built site in another:
 npm run preview
 ```
 
-The preview is at `http://localhost:4173`. You can also open `dist/index.html` directly from disk: every internal link and asset is written as a relative path, so the pages style and navigate correctly under `file://`. A server is still useful for checking headers and clean-URL fallbacks.
+The preview is at `http://localhost:4173`. Page-to-page links are clean relative paths such as `bmi-calculator` and `../guides`, so use the preview server to click through the site. Opening `dist/index.html` from disk still loads the stylesheet and images, but extensionless links cannot resolve to `.html` files under `file://`. The server also resolves clean URLs and prefers `guides.html` over the `guides/` directory.
 
 ## Build
 
@@ -83,7 +83,7 @@ npm run check
 - one H1 and no skipped heading levels;
 - title, meta description and canonical length and accuracy;
 - indexable robots meta on every page, with no placeholders on an indexable page;
-- relative `.html` internal links that resolve to a real file, with no root-relative page links;
+- relative, extensionless internal links that resolve to a real page file, with no root-relative links or `.html` page links;
 - no footer headings, no `HowTo` schema and no unresolved JSON-LD `@id`;
 - FAQ schema parity with the visible `details.faq` blocks;
 - image alt text and dimensions;
@@ -144,7 +144,7 @@ dist/                    Deployable output (HTML, CSS, JS, icons, sitemap, llms.
 
 ## Deployment
 
-Deploy the contents of `dist/` to any static host. Internal links and assets are relative, so the site also works from a subdirectory or straight from disk.
+Deploy the contents of `dist/` to any static host. Assets and internal page links are relative, so the site works from a subdirectory.
 
 Canonicals, Open Graph URLs and sitemap entries use absolute, extensionless production URLs, for example:
 
@@ -153,7 +153,7 @@ https://proteincalculator.uk/bmi-calculator
 https://proteincalculator.uk/guides/uk-protein-recommendations
 ```
 
-Internal links stay as relative `.html` paths so the pages open directly from disk. For production, configure the host to serve the clean URL from the matching file. Example nginx rule:
+Internal links are relative and extensionless too, so hover text and the address bar match the canonical form. The host must serve the clean URL from the matching file. Example nginx rule:
 
 ```nginx
 location / {
