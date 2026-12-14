@@ -193,6 +193,10 @@ media type the site actually publishes; ARD does not accept ordinary
 `text/html` pages as discovery resources. Every page also declares the
 manifest with `<link rel="ard" type="application/json">`.
 
+Verified with Lighthouse 13.8.0 against the live site on 14 December 2026:
+Agentic Browsing reports **4/4**, with the accessibility tree, cumulative
+layout shift, `llms.txt` and ARD manifest all passing.
+
 ## Deployment
 
 The Cloudflare Workers & Pages project was deleted on 14 December 2026, so the
