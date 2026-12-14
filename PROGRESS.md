@@ -39,7 +39,8 @@ Part 2 complete. Global fixes and the JavaScript audit are done. Part 3 is next.
 
 Global fixes:
 
-- Every page now sends `noindex,follow`. The launch switch stays owner-gated.
+- Every page sends `index,follow`. The owner approved indexing on 14 December
+  2026, so the launch gate is lifted.
 - Internal links and assets are relative `.html` paths, rebased for each page
   depth at build time. The owner wants to preview by double-clicking files, so
   the earlier root-relative, extensionless model was dropped.
@@ -68,8 +69,8 @@ Infrastructure:
   clean-URL requests preview correctly.
 - The build removes stale blog output and the old `dist/js/site.js`.
 - `dist/sitemap.xml` is generated from the 17-page list on every build. All 17
-  URLs are present; every page is still noindex, so the validator warns for each
-  sitemap entry until launch approval.
+  URLs are present and every listed page is indexable; the validator fails if a
+  sitemap entry points at a noindex page.
 - `src/llms.txt` uses the clean page URLs, NG246 and update dates.
 - Canonicals, Open Graph URLs, JSON-LD and sitemap entries use absolute,
   extensionless URLs. Each canonical points at its own page.
@@ -102,12 +103,12 @@ The validator itself is tested: `python scripts/tests/test_validate.py` reports
 
 ## Validator after Part 2
 
-Command: `python scripts/validate.py --root dist --save reports/validator-clean-urls.txt`
-Full report: `reports/validator-clean-urls.txt`
+Command: `python scripts/validate.py --root dist --save reports/validator-indexable.txt`
+Full report: `reports/validator-indexable.txt`
 
-**Current build: 17 pages, 21 fails, 98 warnings.** The 17 extra warnings are
-sitemap entries that still point at noindex pages; they clear as pages are
-approved. FAILs are down from 916 at baseline.
+**Current build: 17 pages, 21 fails, 81 warnings.** All 17 pages are now
+indexable, so the 17 sitemap warnings from the launch gate are gone. FAILs are
+down from 916 at baseline.
 
 No remaining FAIL is structural. Every remaining FAIL belongs to a later phase:
 
@@ -118,10 +119,11 @@ No remaining FAIL is structural. Every remaining FAIL belongs to a later phase:
 | 7 | Calculator JavaScript is 8,613 bytes gzip, budget 8 KB | Part 5 |
 | 4 | Meta descriptions outside 120 to 155 characters | Part 6 |
 
-Checks now clean: noindex on all 17 pages, relative `.html` internal links,
-canonical URLs, relative assets, footer headings, `HowTo` removal, `mainEntity`
-resolution, JSON-LD parse, FAQ schema parity, external scripts, forbidden APIs,
-duplicate keywords, sitemap URL validity, and JavaScript on informational pages.
+Checks now clean: indexable robots meta on all 17 pages, relative `.html` internal
+links, canonical URLs, relative assets, footer headings, `HowTo` removal,
+`mainEntity` resolution, JSON-LD parse, FAQ schema parity, external scripts,
+forbidden APIs, duplicate keywords, sitemap URL validity, and JavaScript on
+informational pages.
 
 ## JS-01 audit
 

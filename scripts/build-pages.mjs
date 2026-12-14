@@ -1305,7 +1305,7 @@ function renderPage(page) {
   const canonical = pageUrl(page);
   const isArticle = page.kind === "article";
   const ogType = isArticle ? "article" : "website";
-  const robots = "noindex,follow";
+  const robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
   const graph = buildGraph(page);
 
   const articleMeta = isArticle

@@ -18,7 +18,8 @@ the published output.
 ## Decisions taken (recommended defaults)
 
 - D-01 Blog moves to `/guides`. Source fragments are renamed in Part 4.
-- D-02 Every page is `noindex,follow` until the owner approves launch.
+- D-02 Every page is `index,follow`. The owner approved indexing on 14 December
+  2026, so the earlier launch gate is lifted.
 - D-03 Names, credentials and legal details stay `TODO_OWNER` and are hidden
   from visible pages until supplied.
 - D-04 No analytics, cookies or third-party scripts.
@@ -73,9 +74,9 @@ the published output.
   the PDFs are read.
 - The Node checker was retired in Part 4 once the Python validator had more
   coverage. `npm run check` now runs `scripts/validate.py`.
-- The sitemap is generated from the full page list on every build and currently
-  lists all 17 pages. Every page remains `noindex,follow` until owner approval,
-  so the validator records each sitemap entry as a warning rather than a failure.
+- The sitemap is generated from the full page list on every build and lists all
+  17 pages. Every page is `index,follow`, so the validator fails if a sitemap
+  entry points at a noindex page.
 - The owner asked for double-click `file://` preview. Internal links and assets
   are therefore rebased to relative `.html` paths. Canonicals, Open Graph URLs,
   JSON-LD and sitemap entries stay absolute and extensionless, and each canonical

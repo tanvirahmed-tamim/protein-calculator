@@ -319,15 +319,16 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
                     if answer and answer not in visible_a:
                         fails.append(f"FAQ answer not visible: {entity.get('name', '')[:70]}")
 
-    # 6. Placeholders and launch gating
+    # 6. Placeholders on indexable pages
     robots_tag = soup.find("meta", attrs={"name": "robots"})
     robots = (robots_tag.get("content", "") if robots_tag else "").lower()
-    if "noindex" not in robots or "follow" not in robots:
-        fails.append("page is not noindex,follow while awaiting launch approval")
-    if "index" in robots and "noindex" not in robots:
-        for marker in ("TODO_OWNER", "NEEDS SOURCE", "NEEDS PHOTO", "[V]"):
-            if marker in html:
-                fails.append(f"placeholder {marker} on an indexable page")
+    if "noindex" in robots or "index" not in robots:
+        fails.append("page is not indexable")
+    if "follow" not in robots:
+        fails.append("page is missing follow")
+    for marker in ("TODO_OWNER", "NEEDS SOURCE", "NEEDS PHOTO", "[V]"):
+        if marker in html:
+            fails.append(f"placeholder {marker} on an indexable page")
 
     # 7. FAQ count on calculators and guides
     if kind in {"calculator", "guide"} and len(visible_faqs) < 7:
@@ -556,7 +557,7 @@ def validate_sitemap(root: Path) -> tuple[list[str], list[str]]:
         robots_tag = soup.find("meta", attrs={"name": "robots"})
         robots = (robots_tag.get("content", "") if robots_tag else "").lower()
         if "noindex" in robots:
-            warns.append(f"sitemap lists a noindex page: {url}")
+            fails.append(f"sitemap includes a noindex page: {url}")
     for lastmod in tree.findall(".//sm:lastmod", namespace):
         value = norm(lastmod.text)
         if value[:10] > TODAY.isoformat():

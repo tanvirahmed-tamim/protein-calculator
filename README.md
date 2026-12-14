@@ -26,7 +26,7 @@ The site is generated. `src/pages/*.main.html` holds the page fragments and `scr
 | Disclaimer | `dist/disclaimer.html` | Medical and educational disclaimer |
 | Privacy | `dist/privacy.html` | Privacy notice |
 
-Every page is `noindex,follow` while the site awaits owner approval. `sitemap.xml` lists all 17 clean URLs from the first build, and the validator warns until each page loses `noindex` at launch.
+Every page is `index,follow`. `sitemap.xml` lists all 17 clean URLs.
 
 ## Requirements
 
@@ -82,7 +82,7 @@ npm run check
 
 - one H1 and no skipped heading levels;
 - title, meta description and canonical length and accuracy;
-- `noindex,follow` on every page while launch is gated;
+- indexable robots meta on every page, with no placeholders on an indexable page;
 - relative `.html` internal links that resolve to a real file, with no root-relative page links;
 - no footer headings, no `HowTo` schema and no unresolved JSON-LD `@id`;
 - FAQ schema parity with the visible `details.faq` blocks;
@@ -91,7 +91,7 @@ npm run check
 - no external scripts and no storage, cookie, fetch, XHR or beacon APIs;
 - no JavaScript on informational pages;
 - duplicate keywords, excluded keywords and placeholder text;
-- sitemap URLs that are absolute, extensionless, local and match a real page file, with a warning while a listed page is still noindex.
+- sitemap URLs that are absolute, extensionless, local and match a real page file, with a failure if a listed page is noindex.
 
 Run the validator fixtures with:
 
@@ -163,7 +163,7 @@ location / {
 
 That makes `/bmi-calculator` serve `bmi-calculator.html` and keeps the self-referencing canonical valid. Optionally add a 301 from each `.html` path to its clean form so the address bar matches the canonical.
 
-`sitemap.xml` is generated from the page list on every build and currently lists all 17 pages. Every page is still `noindex,follow` until owner approval, so the validator reports each sitemap entry as a warning. When a page becomes indexable, remove `noindex` first, then keep it in the sitemap.
+`sitemap.xml` is generated from the page list on every build and lists all 17 pages. All pages are indexable, so the validator requires the sitemap to match real page files and fails if a listed page is noindex.
 
 ## Notes
 
