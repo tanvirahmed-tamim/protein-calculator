@@ -89,12 +89,12 @@ const pages = [
   {
     file: "index.html",
     slug: "",
-    title: "How Much Protein Do You Need? UK Daily Protein Calculator",
+    title: "Free Protein Calculator UK | How Much Protein Do You Need?",
     description:
-      "Work out a daily protein target in kilograms or stones and pounds. Compare your goal with the UK RNI of 0.75 g/kg and see what the range means in real meals.",
-    ogTitle: "UK Daily Protein Calculator",
+      "Free protein calculator UK: get a daily protein target in kg or st/lb, compare it with the UK RNI. No sign-up, no account.",
+    ogTitle: "Free Protein Calculator UK",
     ogDescription:
-      "Estimate daily protein from your weight, activity and goal, then compare it with the UK Reference Nutrient Intake.",
+      "Get a daily protein target in kg or st/lb, compare it with the UK Reference Nutrient Intake and see what it means in real meals.",
     nav: "calculators",
     kind: "calculator",
     appKey: "index",
@@ -102,9 +102,9 @@ const pages = [
     about: ["Daily protein intake", "Reference Nutrient Intake", "Protein requirements"],
     mentions: ["Muscle protein synthesis", "Body weight", "Physical activity"],
     keywords:
-      "daily protein calculator, UK protein intake, protein RNI, how much protein, protein calculator UK",
+      "free protein calculator, daily protein calculator, UK protein intake, protein RNI, how much protein, protein calculator UK",
     quickAnswer:
-      "The UK Reference Nutrient Intake for protein is 0.75 g per kg of body weight per day. That is about 56 g for a 75 kg adult. Active adults who want to build or keep muscle often use 1.2 to 2.2 g/kg, while a fat-loss phase may sit around 1.6 to 2.4 g/kg. This calculator turns your weight, activity level and goal into a practical daily target.",
+      "The UK Reference Nutrient Intake for protein is 0.75 g per kg of body weight per day. That is about 56 g for a 75 kg adult. Active adults who want to build or keep muscle often use 1.2 to 2.2 g/kg, while a fat-loss phase may sit around 1.6 to 2.4 g/kg. This free protein calculator turns your weight, activity level and goal into a practical daily target.",
     howTo: [
       "Enter your weight in kilograms or stones and pounds.",
       "Choose the activity level that best matches a normal week.",

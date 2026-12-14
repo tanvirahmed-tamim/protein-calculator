@@ -16,7 +16,7 @@ guides/bmi-limitations.html                                FAIL       1    5
 guides/protein-per-meal.html                               FAIL       1    6
 guides/uk-protein-recommendations.html                     FAIL       1    8
 guides.html                                                WARN       0    5
-index.html                                                 FAIL       3    5
+index.html                                                 FAIL       2    3
 privacy.html                                               WARN       0    2
 protein-scoop-calculator.html                              FAIL       3    6
 tdee-calculator.html                                       FAIL       2    4
@@ -121,13 +121,10 @@ guides.html
   WARN  primary keyword missing from any h2: uk protein and nutrition guides
 
 index.html
-  FAIL  meta description is 157 characters (needs 120-155)
   FAIL  only 5 visible FAQs (needs 7 or more)
   FAIL  calculator JavaScript is 8613 bytes gzip (over 8 KB)
   WARN  10 of 77 sentences are over 25 words (13%)
-  WARN  primary keyword missing from title: protein calculator uk
   WARN  primary keyword missing from h1: protein calculator uk
-  WARN  primary keyword missing from meta description: protein calculator uk
   WARN  primary keyword missing from first 100 words: protein calculator uk
 
 privacy.html
@@ -153,4 +150,4 @@ tdee-calculator.html
   WARN  primary keyword missing from meta description: tdee calculator uk
   WARN  primary keyword missing from any h2: tdee calculator uk
 
-Summary: 17 pages, 21 fail(s), 81 warning(s)
+Summary: 17 pages, 20 fail(s), 79 warning(s)

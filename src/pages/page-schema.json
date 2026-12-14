@@ -261,6 +261,7 @@
       "@type": "WebApplication",
       "@id": "https://proteincalculator.uk/index.html#app",
       "name": "UK Daily Protein Calculator",
+      "description": "A free protein calculator for UK adults, using weight, activity and goal to estimate daily protein and compare it with the UK RNI.",
       "url": "https://proteincalculator.uk/index.html",
       "applicationCategory": "HealthApplication",
       "operatingSystem": "Any",
