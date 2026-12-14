@@ -163,6 +163,40 @@ validity, and JavaScript on informational pages.
   pages load `js/calculators.js`. Clean page links do not resolve under `file://`,
   so click-through preview uses `http://localhost:4173`.
 
+## Deployment
+
+The Cloudflare Workers & Pages project was deleted on 14 December 2026, so the
+site returned 530 and then 404. It was recreated as a Cloudflare Pages project
+named `protein-calculator`, connected to
+`tanvirahmed-tamim/protein-calculator`, with `proteincalculator.uk` attached.
+
+The first Git deployments built successfully but served 404 for every file. The
+project's build command and output directory were blank, so Pages uploaded the
+repository root, which has no `index.html`. The build configuration is now:
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Root directory | `/` |
+
+A retried Git deployment from `b4566b1` then built and deployed successfully.
+The current production deployment is the Git build, not a direct upload.
+
+Live verification on 14 December 2026:
+
+- all 17 pages return 200 with no `.html` page links and no `noindex`;
+- all 17 canonicals self-reference the clean URL;
+- `sitemap.xml` lists 17 clean URLs and no `.html` URLs;
+- `robots.txt` is the site's own file, not Cloudflare's managed content signal;
+- `output.css`, `js/calculators.js`, icons, `site.webmanifest` and `llms.txt`
+  all return 200.
+
+Pushes to `main` now build and deploy automatically. `pass-1-2-fixes` remains a
+working branch at the same commit. Never leave the Pages build command or output
+directory blank; the build succeeds but deploys no files.
+
 ## Open decisions and blockers
 
 - Q-01 author and reviewer names: open, blocks visible bylines.
@@ -170,5 +204,3 @@ validity, and JavaScript on informational pages.
 - Q-04 high body weight rule: open, build behind `TODO_REVIEWER`.
 - Q-05 analytics: open, assume no.
 - Q-06 keyword volumes: open, do not invent numbers.
-- Git remote and pull request: no remote supplied, so the deliverable is a
-  local branch and a written report.

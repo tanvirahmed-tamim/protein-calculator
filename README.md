@@ -165,6 +165,30 @@ That makes `/bmi-calculator` serve `bmi-calculator.html` and keeps the self-refe
 
 `sitemap.xml` is generated from the page list on every build and lists all 17 pages. All pages are indexable, so the validator requires the sitemap to match real page files and fails if a listed page is noindex.
 
+### Cloudflare Pages
+
+The production site is a Cloudflare Pages project called `protein-calculator`, connected to `tanvirahmed-tamim/protein-calculator` and serving `https://proteincalculator.uk`.
+
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | `/` |
+
+Pushes to `main` build and deploy automatically. `pass-1-2-fixes` can stay as a working branch, but only `main` is production.
+
+Do not leave the build command or output directory blank. With blank settings Pages uploads the repository root, which has no `index.html`, so every deployment returns 404 even though the build succeeds.
+
+To deploy the current local build without a Git push:
+
+```sh
+npm run build
+npx wrangler pages deploy dist --project-name protein-calculator --branch main
+```
+
+The project's `*.pages.dev` hostname is the preview target; the custom domain is `proteincalculator.uk`. A direct upload deploys the same files but carries no commit metadata, so prefer a Git push when the change is already committed.
+
 ## Notes
 
 - UK units throughout: kg and st/lb, cm and ft/in, kcal, g and `£`.
