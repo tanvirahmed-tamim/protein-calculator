@@ -163,6 +163,21 @@ validity, and JavaScript on informational pages.
   pages load `js/calculators.js`. Clean page links do not resolve under `file://`,
   so click-through preview uses `http://localhost:4173`.
 
+## Home page search optimisation
+
+On 14 December 2026 the home page title, meta description and visible copy were
+rewritten around “free protein calculator”:
+
+- title: `Free Protein Calculator UK | How Much Protein Do You Need?` (58 characters);
+- meta description: `Free protein calculator UK: get a daily protein target in kg or st/lb, compare it with the UK RNI. No sign-up, no account.` (122 characters);
+- Open Graph title and description updated to match;
+- “free protein calculator” added naturally to the home intro and the quick
+  answer, plus keywords, WebApplication schema description and `data/pages.json`.
+
+Validated on the live site at commit `2bc0daf`: title 58 characters, description
+122 characters, both phrases present in visible copy, all 17 pages 200 with no
+`.html` links and no `noindex`, 17 clean sitemap URLs.
+
 ## Deployment
 
 The Cloudflare Workers & Pages project was deleted on 14 December 2026, so the
