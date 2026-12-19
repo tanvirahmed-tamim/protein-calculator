@@ -1,12 +1,14 @@
 # PROGRESS
 
-Branch: `pass-1-2-fixes`
+Branch: `new-pages-1` (4 new pages; base `origin/main` at `779bac8`).
+Previous working branch: `pass-1-2-fixes`.
 Started: 11 December 2026
 Baseline commit: `Baseline before Pass 1 and 2`
 
 ## Status
 
-Part 2 complete. Global fixes and the JavaScript audit are done. Part 3 is next.
+Pass 1 and 2 overhaul complete. Starting the four new pages pass on
+`new-pages-1`. Pages stay `noindex` until the owner sends `LAUNCH <slug>`.
 
 ## Source verification log
 
@@ -230,6 +232,47 @@ Live verification on 14 December 2026:
 Pushes to `main` now build and deploy automatically. `pass-1-2-fixes` remains a
 working branch at the same commit. Never leave the Pages build command or output
 directory blank; the build succeeds but deploys no files.
+
+## New pages pass: Part 1
+
+### 1.1 Stale deployment diagnosis
+
+`python scripts/check_live.py` (report: `reports/check-live.txt`) fetches every
+URL in `data/pages.json` and compares title, meta description, robots tag,
+X-Robots-Tag, canonical and H1 with `dist/`.
+
+Finding: production was not stale. The local `main` branch was stale at
+`b4566b1`, eight commits behind `origin/main` (`779bac8`), because the earlier
+commits were pushed from `pass-1-2-fixes` directly to `origin/main`. The first
+`new-pages-1` branch was cut from that old local `main`, so its built home page
+showed the old title and description while the live site showed the new ones.
+The branch was re-cut from `origin/main`.
+
+| Check | Result |
+| --- | --- |
+| `git status` | clean before task files added |
+| `git branch -a` | local `main` was `b4566b1`; `origin/main` and `origin/pass-1-2-fixes` are `779bac8` |
+| Cloudflare Pages settings | production branch `main`, build command `npm run build`, output directory `dist`, root `/` (verified on 14 December 2026; the API token returned 401 on 19 December 2026 and needs re-login) |
+| Duplicate files | only `dist/goal-protein-calculator.html`; no `public/` or second build copy |
+| Caching / redirects | `cf-cache-status: DYNAMIC`, no redirects on any checked page |
+| Goal page | MATCH (live title `Protein Calculator for Muscle Gain, Fat Loss and Recomp \| UK`); it is not stale |
+| Live check after re-cut | 17 MATCH, 0 STALE, 4 MISSING (all four missing are the trust pages below) |
+
+### Missing trust pages
+
+These rows exist in `data/pages.json` but have no source fragment and no file
+in `dist/`. They were not created in this task.
+
+| URL | Local file | Live response |
+| --- | --- | --- |
+| `/authors` | `dist/authors.html` missing | HTTP 200, but body is the home page (title "Free Protein Calculator UK…", canonical `https://proteincalculator.uk/`) |
+| `/methodology` | `dist/methodology.html` missing | HTTP 200 home-page fallback, canonical `/` |
+| `/sources` | `dist/sources.html` missing | HTTP 200 home-page fallback, canonical `/` |
+| `/editorial-policy` | `dist/editorial-policy.html` missing | HTTP 200 home-page fallback, canonical `/` |
+
+The live trust URLs are Cloudflare Pages soft-200 fallbacks to the home page,
+not real trust pages. Do not link to them as existing pages until they are
+built.
 
 ## Open decisions and blockers
 

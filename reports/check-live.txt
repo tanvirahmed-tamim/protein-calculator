@@ -1,0 +1,41 @@
+Live check against https://proteincalculator.uk (21 pages)
+
+URL                                                LIVE   CF-CACHE     RESULT   DIFF
+------------------------------------------------------------------------------------
+https://proteincalculator.uk/                      200    DYNAMIC      MATCH   
+https://proteincalculator.uk/goal-protein-calculator 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/food-protein-calculator 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/protein-scoop-calculator 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/calorie-protein-calculator 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/tdee-calculator       200    DYNAMIC      MATCH   
+https://proteincalculator.uk/bmi-calculator        200    DYNAMIC      MATCH   
+https://proteincalculator.uk/calculators           200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides                200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides/uk-protein-recommendations 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides/protein-per-meal 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides/bmi-limitations 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/about                 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/authors               200    DYNAMIC      MISSING  local file missing: dist/authors.html
+https://proteincalculator.uk/methodology           200    DYNAMIC      MISSING  local file missing: dist/methodology.html
+https://proteincalculator.uk/sources               200    DYNAMIC      MISSING  local file missing: dist/sources.html
+https://proteincalculator.uk/editorial-policy      200    DYNAMIC      MISSING  local file missing: dist/editorial-policy.html
+https://proteincalculator.uk/contact               200    DYNAMIC      MATCH   
+https://proteincalculator.uk/privacy               200    DYNAMIC      MATCH   
+https://proteincalculator.uk/disclaimer            200    DYNAMIC      MATCH   
+https://proteincalculator.uk/glossary              200    DYNAMIC      MATCH   
+
+Summary: 17 MATCH, 0 STALE, 4 MISSING
+
+Details
+
+https://proteincalculator.uk/authors
+  local file missing: dist/authors.html; live HTTP 200
+
+https://proteincalculator.uk/methodology
+  local file missing: dist/methodology.html; live HTTP 200
+
+https://proteincalculator.uk/sources
+  local file missing: dist/sources.html; live HTTP 200
+
+https://proteincalculator.uk/editorial-policy
+  local file missing: dist/editorial-policy.html; live HTTP 200
