@@ -1394,24 +1394,6 @@ for (const legacy of [
 ]) {
   rmSync(resolve(legacy), { force: true });
 }
-function xmlEscape(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-}
-
-function buildSitemap() {
-  const entries = pages
-    .map((page) => {
-      const loc = pageUrl(page);
-      const lastmod = page.updated || MODIFIED;
-      return `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
-    })
-    .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-}
-
 for (const page of pages) {
   if (page.kind === "article") {
     const fragment = readFileSync(
@@ -1431,7 +1413,7 @@ for (const page of pages) {
 for (const file of ["llms.txt", "robots.txt"]) {
   copyFileSync(resolve("src", file), resolve("dist", file));
 }
-writeFileSync(resolve("dist/sitemap.xml"), buildSitemap());
+// sitemap.xml is generated afterwards by scripts/build_sitemap.py.
 
 // Agentic Resource Discovery (ARD v0.91) manifest. Static JSON so agents can
 // discover the site's agentic resources without parsing the HTML. ARD only
@@ -1459,5 +1441,5 @@ const ardJson = `${JSON.stringify(ardManifest, null, 2)}\n`;
 writeFileSync(resolve(ardDir, "ard.json"), ardJson);
 writeFileSync(resolve(ardDir, "ai-catalog.json"), ardJson);
 console.log(
-  `Generated ${written} pages in dist/ with llms.txt, robots.txt, sitemap.xml and ARD manifest`
+  `Generated ${written} pages in dist/ with llms.txt, robots.txt and ARD manifest`
 );

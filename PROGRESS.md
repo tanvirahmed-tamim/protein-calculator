@@ -274,6 +274,30 @@ The live trust URLs are Cloudflare Pages soft-200 fallbacks to the home page,
 not real trust pages. Do not link to them as existing pages until they are
 built.
 
+### 1.2 Sitemap
+
+`scripts/build_sitemap.py` replaces the Node sitemap generator. It runs as part
+of `npm run build` (`build:pages`), after `scripts/build-pages.mjs`.
+
+Rules implemented:
+
+- include a URL only when the built file's robots meta tag contains `index`
+  and not `noindex`;
+- URL is the page's own absolute clean canonical, no `.html`, no trailing slash
+  except the home page; the script fails if canonical and URL differ;
+- `<lastmod>` comes only from `lastSubstantiveEdit` in `data/pages.json` and is
+  omitted when null; never a shared date or deploy date;
+- no `<changefreq>` or `<priority>`;
+- checks duplicates, checks no noindex URL, and fetches every URL from a
+  temporary local clean-URL server expecting HTTP 200;
+- `--dry-run` validates and prints the summary without writing.
+
+Result on 19 December 2026: 17 URLs written, 0 with `lastmod` (all
+`lastSubstantiveEdit` values are null), 0 noindex skipped, 4 missing-file rows
+skipped (`/authors`, `/methodology`, `/sources`, `/editorial-policy`). No
+unlaunched noindex page can enter the sitemap. Validator unchanged at 20
+pre-existing fails, 79 warnings.
+
 ## Open decisions and blockers
 
 - Q-01 author and reviewer names: open, blocks visible bylines.
