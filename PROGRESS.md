@@ -7,8 +7,9 @@ Baseline commit: `Baseline before Pass 1 and 2`
 
 ## Status
 
-Pass 1 and 2 overhaul complete. Starting the four new pages pass on
-`new-pages-1`. Pages stay `noindex` until the owner sends `LAUNCH <slug>`.
+Pass 1 and 2 overhaul complete. Parts 1 to 3 of the four new pages pass are
+complete on `new-pages-1`. The four new pages are built as `noindex,follow`
+drafts and stay `noindex` until the owner sends `LAUNCH <slug>` for each page.
 
 ## Source verification log
 
@@ -68,6 +69,13 @@ Global fixes:
   a CSS rule; click and keyboard use native disclosure. `site.js` was deleted.
 - Only calculator pages load JavaScript. Informational pages load no scripts.
 - Retired the Node checker. `npm run check` now runs the Python validator.
+
+### Part 3
+
+- Built the four new pages as `noindex,follow` drafts with their own deferred
+  scripts, quick answers, 9 visible FAQs each and matching FAQPage JSON-LD.
+- Added `src/data/protein-by-weight-uk.csv` (111 rows, 40 to 150 kg) and the
+  chart lookup script. See `## New pages pass: Part 3`.
 
 Infrastructure:
 
@@ -393,6 +401,101 @@ Draft-gate fixture test (temporary copy of `dist/`, not committed): a new-page
 row with `noindex,follow` passed the robots check; placeholder on the draft
 warned; new-page gates fired for FAQ count under 8, under 8 internal links and
 readability. No new-page files exist in `dist/` yet.
+
+## New pages pass: Part 3
+
+Completed the four new pages on `new-pages-1`, uncommitted until the Part 3
+commit. All four stay `noindex,follow` drafts. Each page has its own deferred
+script (one script tag, no inline JS), a quick answer, one data table, 9 visible
+FAQs with matching FAQPage schema, a sources section and 8+ unique internal body
+links. No `HowTo` schema.
+
+### Build and script changes
+
+- `scripts/build-pages.mjs`: added page configs for the four new pages as
+  `kind: "article"` with `noindex: true`, own script, `published`/`modified`
+  `2026-12-19` and 9 FAQs each (injected at `<!-- FAQ -->`). Robots meta and
+  visible/meta dates follow the draft/modified values. Guides hub schema omits
+  draft articles (`!item.noindex`). Copies `src/data/protein-by-weight-uk.csv`
+  to `dist/data/` and allows it in `siteFileExists`.
+- `scripts/copy-js.mjs`: copies and checks `calculators.js` plus the four new
+  scripts (`calc-chart.js`, `calc-tdee-levels.js`, `calc-protein-kcal.js`,
+  `calc-measure.js`).
+- `scripts/validate.py`: `NEW_PAGE_SCRIPTS` enforces the own script and gzip
+  budgets for the new pages (chart 1,536 bytes gzip; others 6,144 bytes gzip)
+  and rejects inline or extra scripts on them.
+- `src/data/protein-by-weight-uk.csv`: 111 rows for 40 to 150 kg with
+  `kg,stones_pounds,rni_075g,active_120g,training_160g,upper_200g`.
+
+### Pages
+
+| Page | Words (total) | Prose words | Flesch | Keyword coverage | Primary density | Script gzip |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/guides/protein-intake-chart-by-weight` | 1662 | 1339 | 102.2 | 100% (7/7) | 0.24% (x4) | 820 B (limit 1536) |
+| `/energy/tdee-activity-levels-explained` | 1540 | 1401 | 71.5 | 100% (11/11) | 0.13% (x2) | 495 B (limit 6144) |
+| `/energy/calories-in-protein-grams` | 1385 | 1266 | 85.1 | 100% (9/9) | 0.31% (x4) | 429 B (limit 6144) |
+| `/protein-powder/measure-protein-powder-without-a-scoop` | 1396 | 1284 | 82.8 | 100% (7/7) | 0.15% (x2) | 604 B (limit 6144) |
+
+All four pass strict readability (0 fail, 0 warn; no sentence over 25 words,
+0% passive) and strict TF-IDF (0 fail, 0 warn; maximum sibling similarity 0.25).
+The powder page is 4 words under its 1400 upper limit.
+
+### New-page content notes
+
+- Chart page: 45 to 120 kg in 5 kg steps in the visible table, plus 7 quick
+  lookup `<details>` blocks at 40, 60, 80, 100, 120, 140 and 150 kg, and a
+  download link to `/data/protein-by-weight-uk.csv`. Interactive lookup runs
+  from 40 to 150 kg and shows "-" with a message for out-of-range input.
+- TDEE page: 5 activity multipliers with a worked example (35-year-old man,
+  75 kg, 175 cm; BMR about 1,674 kcal, moderate TDEE about 2,594 kcal). The
+  interactive calculator starts at 1,673.75 kcal (BMR input) and outputs all
+  five levels; weekly average note uses about 2,469 kcal.
+- Calories page: 10 to 50 g conversion table and interactive converter
+  (default 30 g, outputs 120 kcal and 510 kJ at 4 kcal / 17 kJ per gram).
+- Powder page: comparison table is qualitative only (method, accuracy, best
+  for). The spoon calculator inputs are blank and it outputs "-" plus a prompt
+  until filled. The page contains two draft placeholders:
+  - `<!-- NEEDS MEASUREMENT: ... -->` for owner-weighed grams per level
+    tablespoon for whey concentrate, whey isolate, plant blend and chocolate
+    powder. No gram figures are invented.
+  - `<!-- NEEDS PHOTO: ... -->` for step photos (taring, levelling, scale
+    reading).
+
+### Validation
+
+- `npm.cmd run build` (use `npm.cmd`; `npm` is blocked by PowerShell execution
+  policy): 21 pages generated, all five JS files copied, sitemap written with
+  17 URLs (skips 4 noindex drafts and 4 missing trust pages), 0 lastmod.
+- `python scripts/validate.py --root dist --save reports/validator-part3.txt`:
+  21 pages, 20 fail(s), 81 warning(s). Existing 17 pages unchanged (20 fails,
+  79 warns). Chart, TDEE and calories pages PASS (0 fail, 0 warn); powder page
+  WARN (0 fail, 2 expected placeholder warnings for `NEEDS MEASUREMENT` and
+  `NEEDS PHOTO`).
+- `python scripts/readability.py --root dist --all --save reports/readability-part3.txt`:
+  strict 4 pages, 0 fail, 0 warn; baseline 17 unchanged.
+- `python scripts/tfidf_check.py --root dist --all --save reports/tfidf-part3.txt`:
+  strict 4 pages, 0 fail, 0 warn, 100% coverage each; baseline 17 unchanged.
+- `python scripts/build_sitemap.py --dry-run`: 17 URLs, 0 lastmod, 4 noindex
+  and 4 missing skipped.
+- `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
+- Node-tested all four scripts: chart 75 kg gives 11 st 11 lb, 56/90/120/150 g
+  and 999 kg gives "-"; TDEE 1673.75 gives 2,009 / 2,301 / 2,594 / 2,887 /
+  3,180; calories 20 g gives 80 kcal / 340 kJ; measure 30/10 gives 3 and empty
+  inputs give "-".
+- Metadata check: robots `noindex,follow`, clean canonicals, article
+  published/modified `2026-12-19`, single own script, 9 visible FAQs, 1 H1,
+  1 table each, Article/BreadcrumbList/FAQPage/Organization/WebSite schema with
+  no HowTo, and none of the four in `dist/sitemap.xml`.
+
+### Open items for owner
+
+- `LAUNCH <slug>` needed for each of the four pages before removing `noindex`.
+- Powder page needs owner measurements and photos before launch; the two
+  placeholder comments and validator warnings must be cleared then.
+- Trust pages `/authors`, `/methodology`, `/sources`, `/editorial-policy` are
+  still absent locally and skipped by the sitemap.
+- `lastSubstantiveEdit` is unset on the four rows in `data/pages.json`; visible
+  dates use `2026-12-19`.
 
 ## Open decisions and blockers
 

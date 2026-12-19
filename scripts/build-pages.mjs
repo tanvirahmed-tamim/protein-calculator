@@ -509,6 +509,279 @@ const pages = [
     ]
   },
   {
+    file: "guides/protein-intake-chart-by-weight.html",
+    slug: "guides/protein-intake-chart-by-weight",
+    title: "Protein Intake by Weight Chart: UK Daily Targets",
+    description:
+      "Use this protein intake by weight chart to see daily grams from 40 to 150 kg, plus stones and pounds. Ranges cover 0.75 to 2.0 g/kg.",
+    ogTitle: "Protein Intake by Weight Chart",
+    ogDescription:
+      "Daily protein targets by body weight in kilograms and stones, with four g/kg ranges.",
+    nav: "guides",
+    kind: "article",
+    noindex: true,
+    script: "calc-chart.js",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Guides", file: "guides.html" },
+      { name: "Protein intake chart by weight" }
+    ],
+    about: ["Protein intake", "Body weight", "UK dietary guidance"],
+    mentions: ["Reference Nutrient Intake", "Whey protein", "Plant protein", "Body weight"],
+    keywords:
+      "protein intake by weight, protein intake chart by weight, recommended protein intake by weight, g of protein per kg, UK protein chart",
+    published: "2026-12-19",
+    modified: "2026-12-19",
+    section: "Protein",
+    tags: ["Protein", "UK diet", "Body weight"],
+    quickAnswer:
+      "This protein intake by weight chart shows daily grams for adults from 40 to 150 kg. Four ranges cover the UK RNI at 0.75 g/kg, an active level at 1.2 g/kg, a training level at 1.6 g/kg and an upper level at 2.0 g/kg. Pick the range that fits your week, then multiply it by your weight.",
+    faqs: [
+      {
+        q: "How much protein should I eat by weight?",
+        a: "Multiply your body weight in kilograms by the g/kg figure you choose. For example, 0.75 g/kg gives 60 g at 80 kg, and 1.6 g/kg gives 128 g."
+      },
+      {
+        q: "What is the recommended protein intake by weight for adults?",
+        a: "The UK RNI is 0.75 g per kg per day. Active adults often use 1.2 to 2.0 g/kg. The chart shows four ranges from 0.75 to 2.0 g/kg."
+      },
+      {
+        q: "Why does the protein intake chart by weight stop at 150 kg?",
+        a: "The chart covers 40 to 150 kg to keep the table useful for most adults. For a higher weight, multiply your weight in kilograms by the g/kg figure."
+      },
+      {
+        q: "How many grams is 1 g, 2 g and 3 g protein per kg?",
+        a: "At 1 g/kg, a 75 kg adult gets 75 g. At 2 g/kg it is 150 g, and at 3 g/kg it is 225 g."
+      },
+      {
+        q: "How much protein if I weigh 100 kg?",
+        a: "At 100 kg, 0.75 g/kg gives 75 g and 1.2 g/kg gives 120 g. The higher ranges give 160 g at 1.6 g/kg and 200 g at 2.0 g/kg."
+      },
+      {
+        q: "Does the chart apply to women and men?",
+        a: "Yes. The g/kg approach works for both. The UK RNI is 56 g a day for men and 45 g for women."
+      },
+      {
+        q: "Should I use body weight or lean body mass?",
+        a: "The chart uses total body weight because it is simple to measure. People with a very high or very low body fat level may want advice from a dietitian."
+      },
+      {
+        q: "What if I train with weights or want to lose fat?",
+        a: "Training and a calorie deficit raise protein needs for many people. The 1.6 to 2.0 g/kg columns give a practical starting point, and a dietitian can tailor it."
+      },
+      {
+        q: "How much protein for a 6 ft man?",
+        a: "Height does not set protein needs. Body weight does. A 6 ft man who weighs 80 kg would use the 80 kg row, whatever his height."
+      }
+    ]
+  },
+  {
+    file: "energy/tdee-activity-levels-explained.html",
+    slug: "energy/tdee-activity-levels-explained",
+    title: "TDEE Calculator Activity Level Explained: 5 Multipliers",
+    description:
+      "TDEE calculator activity level explained: see how each level works, with multipliers from 1.2 to 1.9, a worked BMR example and ways to pick your level.",
+    ogTitle: "TDEE Calculator Activity Level Explained",
+    ogDescription:
+      "What the five TDEE activity multipliers mean and how to choose the right one.",
+    nav: "guides",
+    kind: "article",
+    noindex: true,
+    script: "calc-tdee-levels.js",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "TDEE calculator", file: "tdee-calculator.html" },
+      { name: "Activity levels" }
+    ],
+    about: ["Total Daily Energy Expenditure", "Physical activity level", "Energy balance"],
+    mentions: [
+      "Basal metabolic rate",
+      "Mifflin-St Jeor equation",
+      "Non-exercise activity thermogenesis",
+      "Thermic effect of food"
+    ],
+    keywords:
+      "tdee calculator activity level explained, tdee activity level multiplier, what activity level am i, tdee moderate activity",
+    published: "2026-12-19",
+    modified: "2026-12-19",
+    section: "Energy",
+    tags: ["Energy", "Calories", "Activity"],
+    quickAnswer:
+      "Most TDEE calculators use five activity multipliers: 1.2 for sedentary, 1.375 for light, 1.55 for moderate, 1.725 for very active and 1.9 for extra active. Pick the level that matches a typical week. For a 35-year-old man at 75 kg and 175 cm, BMR is about 1,674 kcal and moderate TDEE is about 2,594 kcal.",
+    faqs: [
+      {
+        q: "What are the five TDEE activity multipliers?",
+        a: "The multipliers run from 1.2 for sedentary to 1.9 for extra active. Light uses 1.375, moderate 1.55 and very active 1.725. The calculator multiplies BMR by one of these numbers."
+      },
+      {
+        q: "How do I know which activity level to pick?",
+        a: "Match the level to a typical week, including work, walking, chores and training. If you sit between two levels, start with the lower one and adjust after two or three weeks."
+      },
+      {
+        q: "What counts as light exercise?",
+        a: "Light activity usually means one to three exercise sessions a week. It can include brisk walks, gentle cycling, yoga or light strength training, alongside ordinary daily movement."
+      },
+      {
+        q: "Is a desk job with gym three times a week moderate?",
+        a: "It can be. A desk job with strength training three times a week often fits the moderate level, especially if you also walk or cycle regularly."
+      },
+      {
+        q: "Should I add exercise calories to TDEE?",
+        a: "No, not when the multiplier already includes your training. Choose one method and stay consistent. Adding workouts again can overstate your daily energy needs."
+      },
+      {
+        q: "What if I work from home and rarely leave the house?",
+        a: "A working from home routine with little walking often fits the sedentary level. Add a daily walk or short workouts and your average week may move up one level."
+      },
+      {
+        q: "What counts as very active?",
+        a: "A very active level applies to people who train six or seven days a week. It also suits some people with physically demanding jobs, though individual estimates still vary."
+      },
+      {
+        q: "Can I average my activity over a week?",
+        a: "Yes. Multiply each day's TDEE by its frequency, add the results and divide by seven. A weekly average handles rest days and busy days well."
+      },
+      {
+        q: "How accurate is a physical activity level calculator?",
+        a: "It gives a planning estimate, not a measurement. Real energy needs vary with body composition, movement and routine. Track weight and energy for a few weeks and adjust."
+      }
+    ]
+  },
+  {
+    file: "energy/calories-in-protein-grams.html",
+    slug: "energy/calories-in-protein-grams",
+    title: "How Many Calories Is 30g of Protein? 120 kcal",
+    description:
+      "Protein gives about 4 kcal and 17 kJ per gram. See how many calories is 30g of protein, plus values for 10, 20, 40 and 50 g and label tips.",
+    ogTitle: "How Many Calories Is 30g of Protein?",
+    ogDescription:
+      "Protein provides 4 kcal per gram. See calories and kilojoules for common gram amounts.",
+    nav: "guides",
+    kind: "article",
+    noindex: true,
+    script: "calc-protein-kcal.js",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calorie and protein calculator", file: "calorie-protein-calculator.html" },
+      { name: "Calories in protein" }
+    ],
+    about: ["Protein calories", "Energy in food", "Nutrition labels"],
+    mentions: ["Protein", "Kilocalories", "Kilojoules", "Whey protein"],
+    keywords:
+      "how many calories is 30g of protein, calories in protein, 4 kcal per gram, protein powder calories",
+    published: "2026-12-19",
+    modified: "2026-12-19",
+    section: "Energy",
+    tags: ["Energy", "Protein", "Calories"],
+    quickAnswer:
+      "Protein provides about 4 kcal per gram, or 17 kJ per gram. So 30 g of pure protein gives about 120 kcal and 510 kJ. If you are weighing protein powder, read the label: 30 g of powder usually contains less protein and may include carbohydrate and fat.",
+    faqs: [
+      {
+        q: "How many calories are in 1 gram of protein?",
+        a: "Protein provides about 4 kcal per gram, or 17 kJ per gram. Multiply any protein gram amount by these figures to estimate its energy."
+      },
+      {
+        q: "How many calories is 30g of protein?",
+        a: "30 g of protein gives about 120 kcal, or 510 kJ. Multiply 30 by 4 for kcal and by 17 for kJ."
+      },
+      {
+        q: "Is 30 g of protein powder the same as 30 g of protein?",
+        a: "No. Powder weight includes protein, carbohydrate, fat and other ingredients. Check the label for protein per serving and total calories."
+      },
+      {
+        q: "How many calories is 20 grams of protein?",
+        a: "20 g of protein gives about 80 kcal. It also provides about 340 kJ."
+      },
+      {
+        q: "How many calories in 10g protein?",
+        a: "10 g of protein gives about 40 kcal, or 170 kJ."
+      },
+      {
+        q: "How many calories is 50g of protein?",
+        a: "50 g of protein gives about 200 kcal, or 850 kJ."
+      },
+      {
+        q: "Do protein calories count towards my daily total?",
+        a: "Yes. Protein supplies 4 kcal per gram, so it counts toward your daily calorie intake like carbohydrate and fat. Use the calorie and protein calculator to see the split."
+      },
+      {
+        q: "How do I convert protein grams on a label into calories?",
+        a: "Multiply the protein grams by 4 to estimate kcal, or by 17 to estimate kJ. The label may already show total calories per serving."
+      },
+      {
+        q: "Why do kcal and kJ give different numbers?",
+        a: "They are two units for the same energy. The British Nutrition Foundation lists protein as 4 kcal and 17 kJ per gram."
+      }
+    ]
+  },
+  {
+    file: "protein-powder/measure-protein-powder-without-a-scoop.html",
+    slug: "protein-powder/measure-protein-powder-without-a-scoop",
+    title: "How to Measure Protein Powder Without a Scoop | UK Guide",
+    description:
+      "Learn how to measure protein powder without a scoop using a kitchen scale or a calibrated spoon. Includes a simple method and a blank spoon calculator.",
+    ogTitle: "How to Measure Protein Powder Without a Scoop",
+    ogDescription:
+      "Calibrate a kitchen spoon with scales, then use your own grams per spoon.",
+    nav: "guides",
+    kind: "article",
+    noindex: true,
+    script: "calc-measure.js",
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Protein scoop calculator", file: "protein-scoop-calculator.html" },
+      { name: "Measure without a scoop" }
+    ],
+    about: ["Protein powder", "Food measurement", "Supplements"],
+    mentions: ["Whey protein", "Plant protein", "Kitchen scales"],
+    keywords:
+      "how to measure protein powder without a scoop, protein powder tablespoon, protein powder grams, protein serving size",
+    published: "2026-12-19",
+    modified: "2026-12-19",
+    section: "Supplements",
+    tags: ["Supplements", "Protein", "Measurement"],
+    quickAnswer:
+      "To measure protein powder without a scoop, use a kitchen scale first. Put a clean container on the scale, tare it, then add powder until you reach the serving size on the label. If you have no scale, calibrate a dry spoon by weighing it once and noting the grams it holds.",
+    faqs: [
+      {
+        q: "Can I use a tablespoon instead of a protein powder scoop?",
+        a: "Yes, if you know how many grams your tablespoon holds for that powder. Weigh a level spoonful once, then use that figure to measure servings."
+      },
+      {
+        q: "How many tablespoons in a scoop of protein powder?",
+        a: "There is no fixed number, because scoop capacity and powder density vary by brand. Check the label serving in grams."
+      },
+      {
+        q: "How do I measure 30g protein powder?",
+        a: "Weigh 30 g of powder on kitchen scales, or divide 30 by the grams in one level spoon."
+      },
+      {
+        q: "How many cups is a scoop of protein powder?",
+        a: "It varies by scoop and powder. Cup sizes also vary, so weighing gives a more reliable result than a cup."
+      },
+      {
+        q: "Can I measure protein powder with a regular kitchen spoon?",
+        a: "Yes, as a rough guide. Level the spoon and check its weight on scales once."
+      },
+      {
+        q: "How do I measure protein powder without any scales?",
+        a: "Use a level spoon and accept some variation. Without scales you cannot know exact grams, so keep the measure consistent."
+      },
+      {
+        q: "Do different whey powders need different measures?",
+        a: "Yes. Whey concentrate, isolate and blends can differ in density. Check each new tub with a level spoon."
+      },
+      {
+        q: "How do I calibrate a spoon with kitchen scales?",
+        a: "Zero the scales with the empty spoon on them. Fill and level the spoon, weigh it, and repeat for an average."
+      },
+      {
+        q: "Are protein powders food supplements?",
+        a: "In the UK, food supplements count as food, not medicines. Check the label for serving, protein and warnings."
+      }
+    ]
+  },
+  {
     file: "about.html",
     slug: "about",
     title: "About proteincalculator.uk | Our Approach",
@@ -675,8 +948,10 @@ const ROOT_ASSETS = new Set([
   "llms.txt"
 ]);
 
+const DATA_ASSETS = new Set(["data/protein-by-weight-uk.csv"]);
+
 function siteFileExists(sitePath) {
-  if (ROOT_ASSETS.has(sitePath) || sitePath.startsWith("js/")) return true;
+  if (ROOT_ASSETS.has(sitePath) || DATA_ASSETS.has(sitePath) || sitePath.startsWith("js/")) return true;
   return pages.some((page) => page.file === sitePath);
 }
 
@@ -969,7 +1244,7 @@ function buildGraph(page) {
     isPartOf: { "@id": `${SITE}/#website` },
     inLanguage: "en-GB",
     datePublished: page.published || PUBLISHED,
-    dateModified: MODIFIED,
+    dateModified: page.modified || MODIFIED,
     author: { "@id": `${SITE}/#organization` },
     publisher: { "@id": `${SITE}/#organization` },
     primaryImageOfPage: { "@id": `${url}#primaryimage` },
@@ -1042,7 +1317,7 @@ function buildGraph(page) {
   }
 
   if (page.kind === "guides") {
-    const posts = pages.filter((item) => item.kind === "article");
+    const posts = pages.filter((item) => item.kind === "article" && !item.noindex);
     graph.push({
       "@type": "CollectionPage",
       "@id": `${url}#collection`,
@@ -1077,7 +1352,7 @@ function buildGraph(page) {
       mainEntityOfPage: { "@id": `${url}#webpage` },
       image: { "@id": `${url}#primaryimage` },
       datePublished: page.published,
-      dateModified: MODIFIED,
+      dateModified: page.modified || MODIFIED,
       author: { "@id": `${SITE}/#organization` },
       publisher: { "@id": `${SITE}/#organization` },
       inLanguage: "en-GB",
@@ -1317,12 +1592,14 @@ function renderPage(page) {
   const canonical = pageUrl(page);
   const isArticle = page.kind === "article";
   const ogType = isArticle ? "article" : "website";
-  const robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
+  const robots = page.noindex
+    ? "noindex,follow"
+    : "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
   const graph = buildGraph(page);
 
   const articleMeta = isArticle
     ? `  <meta property="article:published_time" content="${page.published}">
-  <meta property="article:modified_time" content="${MODIFIED}">
+  <meta property="article:modified_time" content="${page.modified || MODIFIED}">
   <meta property="article:author" content="${BRAND}">
   <meta property="article:section" content="${page.section}">
 ${page.tags
@@ -1379,6 +1656,7 @@ ${main}
   ${renderFooter()}
 
   ${page.kind === "calculator" ? '<script src="js/calculators.js" defer></script>' : ""}
+  ${page.script ? `<script src="js/${page.script}" defer></script>` : ""}
 </body>
 </html>
 `;
@@ -1413,6 +1691,12 @@ for (const page of pages) {
 for (const file of ["llms.txt", "robots.txt"]) {
   copyFileSync(resolve("src", file), resolve("dist", file));
 }
+// Static lookup data for the interactive protein-by-weight chart.
+mkdirSync(resolve("dist/data"), { recursive: true });
+copyFileSync(
+  resolve("src/data/protein-by-weight-uk.csv"),
+  resolve("dist/data/protein-by-weight-uk.csv")
+);
 // sitemap.xml is generated afterwards by scripts/build_sitemap.py.
 
 // Agentic Resource Discovery (ARD v0.91) manifest. Static JSON so agents can

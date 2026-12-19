@@ -2,6 +2,13 @@
 
 Status for every row: `idea`. Do not build any of these in this pass.
 
+Note (19 December 2026, Part 3): four new pages are built on `new-pages-1` as
+`noindex,follow` drafts and wait for `LAUNCH <slug>` per page. "Measuring powder
+without a scoop" is one of them. The powder page still needs owner measurements
+(grams per level tablespoon for whey concentrate, whey isolate, plant blend and
+chocolate powder) and step photos before launch. Do not add invented gram
+figures.
+
 Note (19 December 2026): recheck the six planned weight pages (`/protein-for/60-kg`
 and the 65, 68, 75, 80 and 90 kg equivalents) before building any of them. The
 1 kg protein-intake table on `/guides/protein-intake-chart-by-weight` already

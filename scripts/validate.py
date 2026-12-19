@@ -47,6 +47,13 @@ NEW_PAGE_MIN_PROSE_WORDS = 500
 NEW_PAGE_OG_SIZE = (1200, 630)
 PLACEHOLDER_MARKERS = ("TODO_OWNER", "NEEDS SOURCE", "NEEDS MEASUREMENT", "NEEDS PHOTO", "[V]")
 
+NEW_PAGE_SCRIPTS = {
+    "guides/protein-intake-chart-by-weight.html": ("calc-chart.js", 1536),
+    "energy/tdee-activity-levels-explained.html": ("calc-tdee-levels.js", 6144),
+    "energy/calories-in-protein-grams.html": ("calc-protein-kcal.js", 6144),
+    "protein-powder/measure-protein-powder-without-a-scoop.html": ("calc-measure.js", 6144),
+}
+
 CALCULATOR_FILES = {
     "index.html",
     "goal-protein-calculator.html",
@@ -575,6 +582,8 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
     scripts = soup.find_all("script")
     inline_js = []
     external_js = []
+    external_srcs = []
+    external_targets = []
     for script in scripts:
         if (script.get("type") or "").lower() == "application/ld+json":
             continue
@@ -590,11 +599,26 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
             target = resolve_internal(root, path, src)
             if target and target.exists():
                 external_js.append(target.read_bytes())
+                external_srcs.append(src)
+                external_targets.append(target.resolve())
             else:
                 fails.append(f"missing script file: {src}")
         else:
             inline_js.append((script.string or script.get_text() or "").encode("utf-8"))
-    if rel not in CALCULATOR_FILES and (inline_js or external_js):
+    own_script = NEW_PAGE_SCRIPTS.get(rel)
+    if own_script:
+        own_name, own_budget = own_script
+        expected_target = (root / "js" / own_name).resolve()
+        if inline_js:
+            fails.append("new page must not contain inline JavaScript")
+        if len(external_srcs) != 1 or len(external_targets) != 1 or external_targets[0] != expected_target:
+            fails.append(f"new page must load exactly one own script: js/{own_name}")
+        elif gzip_len(b"".join(external_js)) > own_budget:
+            fails.append(
+                f"new page JavaScript is {gzip_len(b''.join(external_js))} bytes gzip "
+                f"(over {own_budget / 1024:g} KB)"
+            )
+    elif rel not in CALCULATOR_FILES and (inline_js or external_js):
         fails.append("non-calculator page loads JavaScript")
     if kind == "calculator":
         total_js = b"\n".join(external_js + inline_js)
