@@ -1,0 +1,26 @@
+cluster,slug,type,role,intent,primaryKeyword,owner,status,phase,lastSubstantiveEdit,notes
+Protein requirements,/,calculator,parent calculator,transactional calculator,protein calculator uk,/,draft,live,,Part 6: add a sentence linking the full protein chart by body weight.
+Protein requirements,/goal-protein-calculator,calculator,goal calculator,transactional calculator,protein goal calculator,/goal-protein-calculator,draft,live,,Part 6: add link to the protein chart (kg and stone) in Protein goal by body weight.
+Food and protein data,/food-protein-calculator,calculator,food protein counter,transactional calculator,food protein calculator uk,/food-protein-calculator,draft,live,,Part 6: add a contextual link to the powder measuring page where it helps.
+Supplements,/protein-scoop-calculator,calculator,scoop calculator,transactional calculator,protein scoop calculator,/protein-scoop-calculator,draft,live,,Part 6: replace measure-without-a-scoop section with two sentences and a link.
+Energy and calories,/calorie-protein-calculator,calculator,macro calculator,transactional calculator,calorie and protein calculator,/calorie-protein-calculator,draft,live,,"Part 6: rename H2 to Energy per gram: protein, carbs, fat and alcohol and link calories in 30 g of protein."
+Energy and calories,/tdee-calculator,calculator,tdee calculator,transactional calculator,tdee calculator uk,/tdee-calculator,draft,live,,Part 6: shorten activity-level definitions and link the explained page.
+BMI and healthy weight,/bmi-calculator,calculator,bmi calculator,transactional calculator,bmi calculator uk,/bmi-calculator,draft,live,,
+Hub,/calculators,hub,calculators hub,navigation,uk nutrition calculators,/calculators,draft,live,,
+Hub,/guides,hub,guides hub,navigation,uk protein and nutrition guides,/guides,draft,live,,
+Protein requirements,/guides/uk-protein-recommendations,guide,guide,informational,uk protein recommendations,/guides/uk-protein-recommendations,draft,live,,Part 6: shorten RNI-by-weight table to 5 rows and link the chart page.
+Protein requirements,/guides/protein-per-meal,guide,guide,informational,how much protein per meal,/guides/protein-per-meal,draft,live,,Part 6: add one contextual link to the protein-to-calories page where it helps.
+BMI and healthy weight,/guides/bmi-limitations,guide,guide,informational,why bmi is flawed uk,/guides/bmi-limitations,draft,live,,
+Trust,/about,trust,trust page,informational,,/about,draft,live,,
+Trust,/authors,trust,trust page,informational,,/authors,draft,trust-pending,,Missing local file; trust URL returns home-page soft 200.
+Trust,/methodology,trust,trust page,informational,,/methodology,draft,trust-pending,,Missing local file; trust URL returns home-page soft 200.
+Trust,/sources,trust,trust page,informational,,/sources,draft,trust-pending,,Missing local file; trust URL returns home-page soft 200.
+Trust,/editorial-policy,trust,trust page,informational,,/editorial-policy,draft,trust-pending,,Missing local file; trust URL returns home-page soft 200.
+Trust,/contact,trust,trust page,informational,,/contact,draft,live,,
+Trust,/privacy,trust,trust page,informational,,/privacy,draft,live,,
+Trust,/disclaimer,trust,trust page,informational,,/disclaimer,draft,live,,
+Trust,/glossary,trust,glossary,informational,,/glossary,draft,live,,"Part 6: add TDEE, BMR, NEAT, PAL, thermic effect of food, kilocalorie and serving size terms."
+Protein requirements,/guides/protein-intake-chart-by-weight,guide,parent of any future weight pages,reference / lookup,protein intake by weight,/guides/protein-intake-chart-by-weight,in-progress,new-pages-1,,"In-progress. Parent of future weight pages. Recheck the six planned weight pages (for example /protein-for/60-kg and /protein-for/75-kg): the 1 kg table on this page already answers 'protein intake 70kg' style queries, so keep a weight page only if it adds unique value."
+Energy and calories,/energy/tdee-activity-levels-explained,guide,decision help for the TDEE activity dropdown,decision help (which level am I?),tdee calculator activity level explained,/energy/tdee-activity-levels-explained,in-progress,new-pages-1,,In-progress. /energy hub does not exist; breadcrumb uses Home > TDEE calculator > Activity levels (real pages only).
+Energy and calories,/energy/calories-in-protein-grams,guide,definitional quick answer plus disambiguation,definitional quick answer,how many calories is 30g of protein,/energy/calories-in-protein-grams,in-progress,new-pages-1,,In-progress. /energy hub does not exist; breadcrumb uses Home > Calorie and protein calculator > Calories in protein (real pages only). Owns '30 g of protein powder calories' and 'calories in X g of protein'. Future shake-calories page owns shakes with milk and 1/2/3 scoop mixes; future 'how much food is 30 g of protein' page owns the full food list.
+Supplements,/protein-powder/measure-protein-powder-without-a-scoop,guide,"practical how-to / troubleshooting, experience-led",how-to / troubleshooting,how to measure protein powder without a scoop,/protein-powder/measure-protein-powder-without-a-scoop,in-progress,new-pages-1,,In-progress. /protein-powder hub does not exist; breadcrumb uses Home > Protein scoop calculator > Measure without a scoop (real pages only). Owner measurements and photos needed for the calibration table.

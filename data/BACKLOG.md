@@ -2,6 +2,12 @@
 
 Status for every row: `idea`. Do not build any of these in this pass.
 
+Note (19 December 2026): recheck the six planned weight pages (`/protein-for/60-kg`
+and the 65, 68, 75, 80 and 90 kg equivalents) before building any of them. The
+1 kg protein-intake table on `/guides/protein-intake-chart-by-weight` already
+answers "protein intake 70kg" style queries, so keep a weight page only if it adds
+unique value.
+
 | Cluster | Idea | Intent | Sensitive | Depends on |
 | --- | --- | --- | --- | --- |
 | BMI | BMI for children and teens (link NHS tool) | informational | S | NHS child tool |

@@ -298,6 +298,38 @@ skipped (`/authors`, `/methodology`, `/sources`, `/editorial-policy`). No
 unlaunched noindex page can enter the sitemap. Validator unchanged at 20
 pre-existing fails, 79 warnings.
 
+### 1.3 Topical and keyword maps
+
+The brief's input files (`data/topical-map.csv`, `data/keyword-map.csv`,
+`data/kw/*.txt` and `AGENTS.md`) were absent, so the maps were derived from the
+brief and the existing pages.
+
+- `data/topical-map.csv`: 25 rows (17 live pages, 4 trust-pending rows, 4 new
+  in-progress pages) across 7 clusters: Protein requirements, Energy and
+  calories, Food and protein data, Supplements, BMI and healthy weight, Trust and
+  Hub. Notes record planned Part 6 edits and the missing trust pages.
+- `data/keyword-map.csv`: 101 rows — 16 primary, 30 secondary, 33 long-tail and
+  22 not-owned. Each new page has its primary keyword, secondary terms, long-tail
+  queries and not-owned terms pointing to the owning page or `pending:` slug.
+- `data/pages.json`: updated to 25 rows (`updated: 2026-12-19`). Existing 17
+  pages are `phase: "live"`; the four missing trust pages are
+  `phase: "trust-pending"`; the four new slugs are `status: "in-progress"`,
+  `phase: "new-pages-1"`, `lastSubstantiveEdit: null`, with unique primary
+  keywords.
+- New rows: `/guides/protein-intake-chart-by-weight`,
+  `/energy/tdee-activity-levels-explained`, `/energy/calories-in-protein-grams`,
+  `/protein-powder/measure-protein-powder-without-a-scoop`.
+
+**Weight-page recheck:** the six planned weight pages (`/protein-for/60-kg`
+and the 65, 68, 75, 80 and 90 kg equivalents) must be rechecked before any are
+built. The 1 kg protein-intake table on
+`/guides/protein-intake-chart-by-weight` already answers "protein intake 70kg"
+style queries, so keep a weight page only where it adds unique value. Logged in
+`data/BACKLOG.md`.
+
+Validator unchanged: 17 pages (built), 20 fail(s), 79 warning(s). CSV files load
+cleanly; no duplicate primary keyword in `pages.json`.
+
 ## Open decisions and blockers
 
 - Q-01 author and reviewer names: open, blocks visible bylines.
