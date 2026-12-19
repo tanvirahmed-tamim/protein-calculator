@@ -511,10 +511,10 @@ const pages = [
   {
     file: "guides/protein-intake-chart-by-weight.html",
     slug: "guides/protein-intake-chart-by-weight",
-    title: "Protein Intake by Weight Chart: UK Daily Targets",
+    title: "Protein Intake Chart by Weight (kg and Stone) | UK",
     description:
-      "Use this protein intake by weight chart to see daily grams from 40 to 150 kg, plus stones and pounds. Ranges cover 0.75 to 2.0 g/kg.",
-    ogTitle: "Protein Intake by Weight Chart",
+      "Find your daily protein by body weight in kg or stone. See the UK reference intake and higher ranges for training, from 40 to 150 kg.",
+    ogTitle: "Protein Intake Chart by Weight (kg and Stone) | UK",
     ogDescription:
       "Daily protein targets by body weight in kilograms and stones, with four g/kg ranges.",
     nav: "guides",
@@ -578,10 +578,10 @@ const pages = [
   {
     file: "energy/tdee-activity-levels-explained.html",
     slug: "energy/tdee-activity-levels-explained",
-    title: "TDEE Calculator Activity Level Explained: 5 Multipliers",
+    title: "TDEE Activity Levels Explained, with UK Job Examples",
     description:
-      "TDEE calculator activity level explained: see how each level works, with multipliers from 1.2 to 1.9, a worked BMR example and ways to pick your level.",
-    ogTitle: "TDEE Calculator Activity Level Explained",
+      "Not sure which TDEE activity level to pick? See what sedentary, light, moderate and very active mean, with UK job examples.",
+    ogTitle: "TDEE Activity Levels Explained, with UK Job Examples",
     ogDescription:
       "What the five TDEE activity multipliers mean and how to choose the right one.",
     nav: "guides",
@@ -650,10 +650,10 @@ const pages = [
   {
     file: "energy/calories-in-protein-grams.html",
     slug: "energy/calories-in-protein-grams",
-    title: "How Many Calories Is 30g of Protein? 120 kcal",
+    title: "How Many Calories in 30 g of Protein? (Quick Answer)",
     description:
-      "Protein gives about 4 kcal and 17 kJ per gram. See how many calories is 30g of protein, plus values for 10, 20, 40 and 50 g and label tips.",
-    ogTitle: "How Many Calories Is 30g of Protein?",
+      "30 g of protein is 120 calories (4 kcal per gram). See tables for 10 to 100 g, protein powder, and why real foods have more.",
+    ogTitle: "How Many Calories in 30 g of Protein? (Quick Answer)",
     ogDescription:
       "Protein provides 4 kcal per gram. See calories and kilojoules for common gram amounts.",
     nav: "guides",
@@ -717,9 +717,9 @@ const pages = [
   {
     file: "protein-powder/measure-protein-powder-without-a-scoop.html",
     slug: "protein-powder/measure-protein-powder-without-a-scoop",
-    title: "How to Measure Protein Powder Without a Scoop | UK Guide",
+    title: "How to Measure Protein Powder Without a Scoop",
     description:
-      "Learn how to measure protein powder without a scoop using a kitchen scale or a calibrated spoon. Includes a simple method and a blank spoon calculator.",
+      "No scoop? Weigh your protein powder on kitchen scales. See why a tablespoon is a poor guide and how to find your serving.",
     ogTitle: "How to Measure Protein Powder Without a Scoop",
     ogDescription:
       "Calibrate a kitchen spoon with scales, then use your own grams per spoon.",

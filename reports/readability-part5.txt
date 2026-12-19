@@ -1,0 +1,110 @@
+Readability report for D:\Projects\Protein-Calculator\dist
+Thresholds: avg sentence <= 16 words, no sentence > 25, Flesch >= 65, passive < 8%, first sentence after H2 < 30 words
+
+index.html  [FAIL; baseline]
+  words=806 sentences=88 avg=9.16 max=32 flesch=71.9 passive=6.8%
+  longest sentences: 32w: Active adults who want to build or keep muscle often use 1.2; 29w: Research-based ranges for active adults are often 1.6–2.2 g/
+  FAIL  readability: 2 sentence(s) over 25 words (longest 32): Active adults who want to build or keep muscle often use 1.2 to 2.2 g/kg, while 
+
+goal-protein-calculator.html  [FAIL; baseline]
+  words=506 sentences=50 avg=10.12 max=45 flesch=70.7 passive=2.0%
+  longest sentences: 45w: A common starting range is 1.6 to 2.2 g of protein per kg of
+  FAIL  readability: 1 sentence(s) over 25 words (longest 45): A common starting range is 1.6 to 2.2 g of protein per kg of body weight per day
+
+food-protein-calculator.html  [FAIL; baseline]
+  words=352 sentences=37 avg=9.51 max=45 flesch=77.0 passive=2.7%
+  longest sentences: 45w: As a rough guide, a palm-sized portion of chicken, fish or t
+  FAIL  readability: 1 sentence(s) over 25 words (longest 45): As a rough guide, a palm-sized portion of chicken, fish or tofu gives 25 to 35 g
+
+protein-scoop-calculator.html  [FAIL; baseline]
+  words=477 sentences=47 avg=10.15 max=31 flesch=73.1 passive=2.1%
+  longest sentences: 31w: Turn the protein left in your day into scoops of whey concen; 28w: A typical whey scoop provides 20 to 25 g of protein and cost; 27w: Use it when you are short of your daily target, and compare 
+  FAIL  readability: 3 sentence(s) over 25 words (longest 31): Turn the protein left in your day into scoops of whey concentrate, whey isolate,
+
+calorie-protein-calculator.html  [FAIL; baseline]
+  words=441 sentences=43 avg=10.26 max=33 flesch=70.2 passive=9.3%
+  longest sentences: 33w: These are standard Atwater energy factors used on UK nutriti
+  FAIL  readability: 1 sentence(s) over 25 words (longest 33): These are standard Atwater energy factors used on UK nutrition labels: protein a
+  FAIL  readability: passive voice in 4 of 43 sentences (9.3%, limit under 8%)
+
+tdee-calculator.html  [FAIL; baseline]
+  words=555 sentences=59 avg=9.41 max=34 flesch=70.0 passive=5.1%
+  longest sentences: 29w: Estimate basal metabolic rate with the Mifflin-St Jeor equat; 26w: A common starting point is a 300 to 500 kcal daily deficit f; 34w: Sedentary is little or no exercise, light is 1–3 days per we
+  FAIL  readability: 3 sentence(s) over 25 words (longest 29): Estimate basal metabolic rate with the Mifflin-St Jeor equation, multiply it by 
+
+bmi-calculator.html  [FAIL; baseline]
+  words=625 sentences=61 avg=10.25 max=40 flesch=71.1 passive=13.1%
+  longest sentences: 26w: Calculate body mass index in kilograms or stones and pounds,; 28w: For most UK adults, NHS categories are 18.5 to 24.9 for a he; 26w: For adults of South Asian, Chinese, Middle Eastern, Black Af
+  FAIL  readability: 6 sentence(s) over 25 words (longest 26): Calculate body mass index in kilograms or stones and pounds, then read it agains
+  FAIL  readability: passive voice in 8 of 61 sentences (13.1%, limit under 8%)
+
+calculators.html  [PASS; baseline]
+  words=547 sentences=55 avg=9.95 max=23 flesch=75.2 passive=1.8%
+
+guides.html  [PASS; baseline]
+  words=331 sentences=37 avg=8.95 max=25 flesch=84.8 passive=2.7%
+
+guides/uk-protein-recommendations.html  [FAIL; baseline]
+  words=971 sentences=72 avg=13.49 max=36 flesch=77.1 passive=8.3%
+  longest sentences: 30w: If you have kidney disease, liver disease, a metabolic condi; 26w: Research on resistance-trained adults often lands around 1.6; 36w: Reviews and position stands commonly describe a wider range 
+  FAIL  readability: 3 sentence(s) over 25 words (longest 30): If you have kidney disease, liver disease, a metabolic condition or a history of
+  FAIL  readability: passive voice in 6 of 72 sentences (8.3%, limit under 8%)
+
+guides/protein-per-meal.html  [FAIL; baseline]
+  words=1031 sentences=79 avg=13.05 max=28 flesch=84.2 passive=2.5%
+  longest sentences: 26w: If you eat 60 g of protein across the day and need 110 g, mo; 28w: A chicken wrap, a tuna jacket potato, a lentil soup with a y; 27w: A yoghurt, a glass of milk, a boiled egg, a handful of nuts 
+  FAIL  readability: 5 sentence(s) over 25 words (longest 26): If you eat 60 g of protein across the day and need 110 g, moving a scoop from 3p
+
+guides/bmi-limitations.html  [FAIL; baseline]
+  words=869 sentences=66 avg=13.17 max=29 flesch=72.4 passive=12.1%
+  longest sentences: 29w: If it sits outside the healthy range, that is a reason to lo; 28w: For adults of South Asian, Chinese, Middle Eastern, Black Af
+  FAIL  readability: 2 sentence(s) over 25 words (longest 29): If it sits outside the healthy range, that is a reason to look at the wider pict
+  FAIL  readability: passive voice in 8 of 66 sentences (12.1%, limit under 8%)
+
+about.html  [FAIL; baseline]
+  words=505 sentences=45 avg=11.22 max=36 flesch=63.1 passive=8.9%
+  longest sentences: 27w: They need a few numbers that make sense, a clear explanation; 36w: The food counter uses typical values from UK food compositio
+  FAIL  readability: 2 sentence(s) over 25 words (longest 27): They need a few numbers that make sense, a clear explanation of what those numbe
+  FAIL  readability: Flesch Reading Ease 63.1 is below 65
+  FAIL  readability: passive voice in 4 of 45 sentences (8.9%, limit under 8%)
+
+contact.html  [PASS; baseline]
+  words=295 sentences=31 avg=9.52 max=21 flesch=71.9 passive=3.2%
+
+privacy.html  [FAIL; baseline]
+  words=436 sentences=31 avg=14.06 max=29 flesch=61.2 passive=32.3%
+  longest sentences: 26w: This site does not set cookies for analytics, advertising or; 29w: Your browser or device may keep a standard HTTP cache of sta; 28w: If you contact us by email, your message and address will be
+  FAIL  readability: 5 sentence(s) over 25 words (longest 26): This site does not set cookies for analytics, advertising or personalisation, an
+  FAIL  readability: Flesch Reading Ease 61.2 is below 65
+  FAIL  readability: passive voice in 10 of 31 sentences (32.3%, limit under 8%)
+
+disclaimer.html  [FAIL; baseline]
+  words=473 sentences=34 avg=13.91 max=32 flesch=49.6 passive=11.8%
+  longest sentences: 32w: To the fullest extent permitted by law, proteincalculator.uk; 30w: If you spot an error, an out-of-date source or a calculation
+  long first sentences after H2: Limitation of liability=32w; Reporting a problem=30w
+  FAIL  readability: 2 sentence(s) over 25 words (longest 32): To the fullest extent permitted by law, proteincalculator.uk and its contributor
+  FAIL  readability: Flesch Reading Ease 49.6 is below 65
+  FAIL  readability: passive voice in 4 of 34 sentences (11.8%, limit under 8%)
+  FAIL  readability: first sentence after H2 is 32 words (limit under 30): Limitation of liability
+  FAIL  readability: first sentence after H2 is 30 words (limit under 30): Reporting a problem
+
+glossary.html  [PASS; baseline]
+  words=793 sentences=73 avg=10.86 max=24 flesch=67.7 passive=5.5%
+
+guides/protein-intake-chart-by-weight.html  [PASS; strict]
+  words=1094 sentences=95 avg=11.52 max=24 flesch=101.2 passive=0.0%
+
+energy/tdee-activity-levels-explained.html  [PASS; strict]
+  words=1147 sentences=96 avg=11.95 max=23 flesch=71.2 passive=0.0%
+
+energy/calories-in-protein-grams.html  [PASS; strict]
+  words=1000 sentences=91 avg=10.99 max=19 flesch=84.8 passive=0.0%
+
+protein-powder/measure-protein-powder-without-a-scoop.html  [PASS; strict]
+  words=1032 sentences=102 avg=10.12 max=23 flesch=82.6 passive=0.0%
+
+authors.html  [MISSING]
+methodology.html  [MISSING]
+sources.html  [MISSING]
+editorial-policy.html  [MISSING]
+Summary: 21 page(s) checked, 8 pass, 13 fail, 4 missing; strict: 4 (0 fail); baseline: 17 (13 with threshold notes)

@@ -7,7 +7,7 @@ Baseline commit: `Baseline before Pass 1 and 2`
 
 ## Status
 
-Pass 1 and 2 overhaul complete. Parts 1 to 3 of the four new pages pass are
+Pass 1 and 2 overhaul complete. Parts 1 to 5 of the four new pages pass are
 complete on `new-pages-1`. The four new pages are built as `noindex,follow`
 drafts and stay `noindex` until the owner sends `LAUNCH <slug>` for each page.
 
@@ -76,6 +76,15 @@ Global fixes:
   scripts, quick answers, 9 visible FAQs each and matching FAQPage JSON-LD.
 - Added `src/data/protein-by-weight-uk.csv` (111 rows, 40 to 150 kg) and the
   chart lookup script. See `## New pages pass: Part 3`.
+
+### Part 5
+
+- Implemented title A and meta A on the four new pages; Open Graph and Twitter
+  titles match the title; saved B and C title variants and B metas in
+  `data/serp-tests.json` (the brief supplies no meta C).
+- Rewrote all four answer capsules to 40 words or fewer with the key number,
+  added units to every table header, and logged the monthly CTR review reminder
+  in `## New pages pass: Part 5`. See `## New pages pass: Part 5`.
 
 Infrastructure:
 
@@ -496,6 +505,83 @@ The powder page is 4 words under its 1400 upper limit.
   still absent locally and skipped by the sitemap.
 - `lastSubstantiveEdit` is unset on the four rows in `data/pages.json`; visible
   dates use `2026-12-19`.
+
+## New pages pass: Part 5
+
+CTR and snippet optimisation for the four new pages, applied to the build
+config in `scripts/build-pages.mjs`, the four source fragments and
+`data/serp-tests.json`. All four remain `noindex,follow` drafts.
+
+### Titles and metas
+
+Title A and meta A from each brief are live for each page. Open Graph and
+Twitter titles equal the page title.
+
+| Page | Title A | Title length | Meta A length | og:title / twitter:title |
+| --- | --- | --- | --- | --- |
+| `/guides/protein-intake-chart-by-weight` | Protein Intake Chart by Weight (kg and Stone) \| UK | 50 | 133 | matches title |
+| `/energy/tdee-activity-levels-explained` | TDEE Activity Levels Explained, with UK Job Examples | 52 | 123 | matches title |
+| `/energy/calories-in-protein-grams` | How Many Calories in 30 g of Protein? (Quick Answer) | 52 | 124 | matches title |
+| `/protein-powder/measure-protein-powder-without-a-scoop` | How to Measure Protein Powder Without a Scoop | 45 | 121 | matches title |
+
+`data/serp-tests.json` stores the A/B/C titles and A/B metas from the brief
+for later testing. The brief supplies no meta C, so none was invented. The B
+and C titles are all 58 characters or fewer and the B metas are 124 to 130
+characters. Every stored option was cross-checked against the brief text.
+
+### Answer capsules and tables
+
+Answer capsules were rewritten to 40 words or fewer with the key number:
+
+| Page | Capsule words | Key number |
+| --- | --- | --- |
+| chart | 31 | 53 g for 70 kg at 0.75 g/kg |
+| TDEE | 38 | five multipliers, 1.2 to 1.9; light 1.375 |
+| calories | 36 | 120 kcal and 510 kJ for 30 g |
+| powder | 33 | weigh the label serving on kitchen scales |
+
+Table headers now carry units: `Body weight (kg)` on the chart,
+`Example TDEE (kcal)` on the TDEE page and `Protein (g)` on the calories page.
+All three tables have captions, `<th scope="col">` and `<th scope="row">`.
+The powder comparison table keeps its existing caption and scopes. Sentence-case
+H2s were already in place.
+
+### Validation
+
+- `npm.cmd run build`: 21 pages built, 5 scripts copied, sitemap 17 URLs,
+  0 lastmod, 4 noindex and 4 missing trust pages skipped.
+- `python scripts/validate.py --root dist --save reports/validator-part5.txt`:
+  21 pages, 20 fail(s), 88 warning(s). Baseline 17 pages unchanged at 20 fails,
+  79 warnings. New pages are all WARN with 0 fails: chart 2, TDEE 2, calories 2,
+  powder 3. Seven of the new warnings are the validator's literal primary
+  keyword check against the brief's title A/meta A wording
+  (`protein intake by weight`, `tdee calculator activity level explained`,
+  `how many calories is 30g of protein`, `how to measure protein powder without
+  a scoop`); the remaining two are the expected powder draft placeholders
+  (`NEEDS MEASUREMENT`, `NEEDS PHOTO`). The brief title A/meta A strings are
+  authoritative and were not altered to silence warnings.
+- `python scripts/readability.py --root dist --all --save reports/readability-part5.txt`:
+  strict 4 pages, 0 fail, 0 warn. Chart 1094 words, Flesch 101.2; TDEE 1147
+  words, Flesch 71.2; calories 1000 words, Flesch 84.8; powder 1032 words,
+  Flesch 82.6.
+- `python scripts/tfidf_check.py --root dist --all --save reports/tfidf-part5.txt`:
+  strict 4 pages, 0 fail, 0 warn, 100% keyword coverage each; primary density
+  0.24%, 0.14%, 0.31% and 0.15%; max sibling similarity 0.22, 0.25, 0.16 and
+  0.14.
+- `python scripts/build_sitemap.py --dry-run`: 17 URLs, 0 lastmod, 4 noindex
+  and 4 missing trust pages skipped.
+- `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
+- `og:image` is still the site-wide 1200x630 image; the page hero image for
+  each new page waits for Part 7.
+
+### Monthly CTR review reminder (owner task)
+
+- Review Search Console CTR per query after each new page has been live for
+  4 weeks.
+- If CTR is under 2 per cent at a top-10 position, test title B from
+  `data/serp-tests.json`.
+- Change one element at a time (title, then meta) and allow at least 4 weeks
+  before the next change.
 
 ## Open decisions and blockers
 
