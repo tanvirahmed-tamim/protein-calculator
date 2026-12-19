@@ -308,7 +308,7 @@ brief and the existing pages.
   in-progress pages) across 7 clusters: Protein requirements, Energy and
   calories, Food and protein data, Supplements, BMI and healthy weight, Trust and
   Hub. Notes record planned Part 6 edits and the missing trust pages.
-- `data/keyword-map.csv`: 101 rows — 16 primary, 30 secondary, 33 long-tail and
+- `data/keyword-map.csv`: 101 rows - 16 primary, 30 secondary, 33 long-tail and
   22 not-owned. Each new page has its primary keyword, secondary terms, long-tail
   queries and not-owned terms pointing to the owning page or `pending:` slug.
 - `data/pages.json`: updated to 25 rows (`updated: 2026-12-19`). Existing 17
@@ -329,6 +329,70 @@ style queries, so keep a weight page only where it adds unique value. Logged in
 
 Validator unchanged: 17 pages (built), 20 fail(s), 79 warning(s). CSV files load
 cleanly; no duplicate primary keyword in `pages.json`.
+
+## New pages pass: Part 2
+
+Created `scripts/readability.py` and `scripts/tfidf_check.py` (both standard
+library only), extended `scripts/validate.py`, and added `wordRange` to the four
+in-progress rows in `data/pages.json`.
+
+### Scripts and defaults
+
+- `scripts/readability.py` extracts prose from `<article>`/`<main>`, skipping
+  navigation, asides, source lists, stat grids, tables and FAQ summaries. It
+  measures average sentence length, longest sentence, Flesch Reading Ease,
+  passive voice, the first sentence after every H2 and banned AI-tell terms.
+  Existing live pages are reported as non-strict baselines; new pages (`phase:
+  "new-pages-1"`, not launched) and `--strict-all` pages are strict.
+- `scripts/tfidf_check.py` builds TF-IDF vectors (content unigrams and bigrams,
+  stopwords removed) across built pages. Required keywords are the `primary` and
+  `secondary` rows for the slug in `data/keyword-map.csv`; coverage must be at
+  least 80%. Primary keyword density must be at most 1.5%. Owned keywords used
+  more than 4 times warn. Cosine similarity against sibling pages warns above
+  0.55 and fails above 0.70. Existing pages report as non-strict baselines.
+- `scripts/validate.py` now:
+  - treats rows with `phase: "new-pages-1"` and status not in
+    `live`/`launched`/`published` as drafts: requires `noindex,follow` on them
+    and `index,follow` on every other page;
+  - fails on placeholders (`TODO_OWNER`, `NEEDS SOURCE`, `NEEDS MEASUREMENT`,
+    `NEEDS PHOTO`, `[V]`) on indexable pages and warns on draft pages;
+  - requires 8+ visible FAQs on new pages (7+ elsewhere) and strict two-way
+    FAQPage JSON-LD parity for new pages;
+  - for new pages only, checks the word range from `wordRange`, prose words
+    excluding tables/asides (floor: 500 or half the range lower bound), at least
+    one data table, at least 8 unique internal body links, at least 3 external
+    source links with `rel="noopener"`, a sources list with 3+ external links, a
+    visible Updated date that matches `lastSubstantiveEdit` when set, an OG image
+    that exists locally at 1200x630, readability thresholds, and TF-IDF checks;
+  - keeps existing baseline checks unchanged.
+
+### Run on an existing page (baseline)
+
+`python scripts/readability.py --root dist --file guides/uk-protein-recommendations.html --save reports/readability-existing.txt`
+
+- 971 words, 72 sentences, average 13.49 words, longest 36 words, Flesch 77.1,
+  passive 8.3%. Baseline notes: 3 sentences over 25 words and passive voice at
+  8.3% (limit under 8%). Exit 0 as a non-strict baseline; the same thresholds
+  fail new pages.
+
+`python scripts/tfidf_check.py --root dist --slug /guides/uk-protein-recommendations --save reports/tfidf-existing.txt`
+
+- 1,252 words, primary keyword 'uk protein recommendations' x0, 0% coverage of
+  the one keyword-map row (0/1), max sibling similarity 0.23 vs `index.html`.
+  Non-strict baseline note only. Shows existing pages do not carry the new-page
+  keyword-map requirements; new pages must.
+
+### Validator result
+
+`python scripts/validate.py --root dist --save reports/validator-part2.txt`
+returns **17 pages, 20 fail(s), 79 warning(s)** - byte-identical to the report
+before the Part 2 extension. Existing tests: `python
+scripts/tests/test_validate.py` passes 5 of 5 fixtures.
+
+Draft-gate fixture test (temporary copy of `dist/`, not committed): a new-page
+row with `noindex,follow` passed the robots check; placeholder on the draft
+warned; new-page gates fired for FAQ count under 8, under 8 internal links and
+readability. No new-page files exist in `dist/` yet.
 
 ## Open decisions and blockers
 

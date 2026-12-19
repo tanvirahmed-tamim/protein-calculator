@@ -19,6 +19,7 @@ import argparse
 import gzip
 import json
 import re
+import struct
 import sys
 from datetime import date
 from pathlib import Path
@@ -27,8 +28,24 @@ from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import readability  # noqa: E402
+import tfidf_check  # noqa: E402
+
 SITE = "https://proteincalculator.uk"
 TODAY = date.today()
+
+LAUNCHED_STATUSES = {"live", "launched", "published"}
+NEW_PAGE_PHASE = "new-pages-1"
+NEW_PAGE_MIN_FAQS = 8
+NEW_PAGE_MIN_INTERNAL_LINKS = 8
+NEW_PAGE_MIN_SOURCE_LINKS = 3
+NEW_PAGE_MIN_PROSE_WORDS = 500
+NEW_PAGE_OG_SIZE = (1200, 630)
+PLACEHOLDER_MARKERS = ("TODO_OWNER", "NEEDS SOURCE", "NEEDS MEASUREMENT", "NEEDS PHOTO", "[V]")
 
 CALCULATOR_FILES = {
     "index.html",
@@ -194,6 +211,185 @@ def types_of(node: dict) -> list[str]:
     return []
 
 
+def is_new_page(row: dict) -> bool:
+    return bool(row) and row.get("phase") == NEW_PAGE_PHASE
+
+
+def is_draft_row(row: dict) -> bool:
+    """New pages stay noindex,follow until launched (status leaves in-progress)."""
+    return is_new_page(row) and row.get("status") not in LAUNCHED_STATUSES
+
+
+def image_dimensions(path: Path) -> tuple[int, int] | None:
+    data = path.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        return struct.unpack(">II", data[16:24])
+    if data[:2] == b"\xff\xd8":
+        index = 2
+        while index + 9 < len(data):
+            if data[index] != 0xFF:
+                index += 1
+                continue
+            marker = data[index + 1]
+            if marker in {0xD8, 0xD9} or 0xD0 <= marker <= 0xD7:
+                index += 2
+                continue
+            length = struct.unpack(">H", data[index + 2 : index + 4])[0]
+            if marker in {0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF}:
+                height, width = struct.unpack(">HH", data[index + 5 : index + 9])
+                return width, height
+            index += 2 + length
+    return None
+
+
+def validate_new_page_quality(
+    soup: BeautifulSoup, scope, html: str, page: dict, root: Path, rel: str
+) -> tuple[list[str], list[str]]:
+    """Extra quality gates scoped to the four pages in phase new-pages-1."""
+    fails: list[str] = []
+    warns: list[str] = []
+    main_text = visible_text(scope)
+    total_words = count_words(main_text)
+
+    # Word range from data/pages.json.
+    word_range = page.get("wordRange")
+    if not (
+        isinstance(word_range, (list, tuple))
+        and len(word_range) == 2
+        and all(isinstance(value, int) for value in word_range)
+    ):
+        fails.append("new page is missing a valid wordRange [min, max] in data/pages.json")
+        word_range = None
+    if word_range:
+        low, high = word_range
+        if not low <= total_words <= high:
+            fails.append(f"word count {total_words} is outside the brief range {low}-{high}")
+
+    # Thin content: body copy excluding tables, asides and navigation.
+    clone = BeautifulSoup(str(scope), "lxml")
+    for bad in clone.find_all(["table", "aside", "nav", "footer", "header", "script", "style", "template"]):
+        bad.decompose()
+    prose_words = count_words(norm(clone.get_text(" ", strip=True)))
+    min_prose = max(NEW_PAGE_MIN_PROSE_WORDS, int((word_range[0] if word_range else 1000) / 2))
+    if prose_words < min_prose:
+        fails.append(
+            f"thin content: {prose_words} words outside tables/asides (needs at least {min_prose})"
+        )
+
+    # At least one data table.
+    tables = scope.find_all("table")
+    data_tables = [
+        table
+        for table in tables
+        if table.find("th") and len(table.find_all("tr")) >= 2
+    ]
+    if not data_tables:
+        fails.append("new page needs at least one data table with headers and rows")
+
+    # Body links: internal contextual links and external primary-source links.
+    link_scope = BeautifulSoup(str(scope), "lxml")
+    for bad in link_scope.find_all(["aside", "nav", "footer", "header", "script", "style", "template"]):
+        bad.decompose()
+    internal_targets: set[str] = set()
+    external_links: list[tuple[str, list[str]]] = []
+    for anchor in link_scope.find_all("a", href=True):
+        href = anchor["href"].strip()
+        if not href or href.startswith("#"):
+            continue
+        if re.match(r"^(mailto:|tel:|javascript:|data:)", href, re.IGNORECASE):
+            continue
+        if href.startswith("//") or re.match(r"^https?://", href, re.IGNORECASE):
+            rels = anchor.get("rel") or []
+            if isinstance(rels, str):
+                rels = rels.split()
+            external_links.append((href, [str(item).lower() for item in rels]))
+        else:
+            target = href.split("#", 1)[0].split("?", 1)[0]
+            if target:
+                internal_targets.add(target)
+    if len(internal_targets) < NEW_PAGE_MIN_INTERNAL_LINKS:
+        fails.append(
+            f"only {len(internal_targets)} unique internal body links (needs {NEW_PAGE_MIN_INTERNAL_LINKS} or more)"
+        )
+    with_noopener = [href for href, rels in external_links if "noopener" in rels]
+    if len(with_noopener) < NEW_PAGE_MIN_SOURCE_LINKS:
+        fails.append(
+            f"only {len(with_noopener)} external primary-source links with rel=\"noopener\" "
+            f"(needs {NEW_PAGE_MIN_SOURCE_LINKS} or more)"
+        )
+    without_noopener = [href for href, rels in external_links if "noopener" not in rels]
+    if without_noopener:
+        warns.append(f"external link without rel=\"noopener\": {without_noopener[0]}")
+
+    # Sources list.
+    sources_section = soup.find(id="sources") or scope.find(class_="source-list")
+    if sources_section is None:
+        fails.append("missing sources section (id=\"sources\")")
+    else:
+        source_links = [
+            anchor["href"]
+            for anchor in sources_section.find_all("a", href=True)
+            if anchor["href"].strip().startswith(("http://", "https://"))
+        ]
+        if len(source_links) < NEW_PAGE_MIN_SOURCE_LINKS:
+            fails.append(
+                f"sources section has {len(source_links)} external links (needs {NEW_PAGE_MIN_SOURCE_LINKS} or more)"
+            )
+
+    # Updated date.
+    page_meta = soup.find(class_="page-meta")
+    meta_html = str(page_meta) if page_meta else ""
+    match = re.search(
+        r"Updated\s*<time[^>]+datetime=\"([0-9]{4}-[0-9]{2}-[0-9]{2})\"",
+        meta_html,
+        re.IGNORECASE,
+    )
+    if not match:
+        fails.append("missing visible Updated <time datetime> in .page-meta")
+    else:
+        updated = match.group(1)
+        try:
+            parsed_updated = date.fromisoformat(updated)
+        except ValueError:
+            fails.append(f"Updated date is not a valid date: {updated}")
+        else:
+            if parsed_updated > TODAY:
+                fails.append(f"Updated date is in the future: {updated}")
+            expected_edit = page.get("lastSubstantiveEdit")
+            if expected_edit and expected_edit != updated:
+                fails.append(
+                    f"Updated date {updated} does not match lastSubstantiveEdit {expected_edit}"
+                )
+
+    # Open Graph image exists at 1200x630.
+    og_image = soup.find("meta", attrs={"property": "og:image"})
+    if not og_image or not norm(og_image.get("content", "")):
+        fails.append("missing og:image meta tag")
+    else:
+        image_url = norm(og_image.get("content", ""))
+        parsed_url = urlparse(image_url)
+        if parsed_url.scheme not in {"http", "https"} or not parsed_url.path:
+            fails.append(f"og:image is not an absolute URL: {image_url}")
+        else:
+            image_path = root / unquote(parsed_url.path.lstrip("/"))
+            if not image_path.is_file():
+                fails.append(f"og:image local file is missing: {parsed_url.path}")
+            else:
+                dimensions = image_dimensions(image_path)
+                if dimensions != NEW_PAGE_OG_SIZE:
+                    fails.append(
+                        f"og:image is {dimensions or 'not a readable PNG/JPEG'} "
+                        f"(needs {NEW_PAGE_OG_SIZE[0]}x{NEW_PAGE_OG_SIZE[1]})"
+                    )
+
+    # Readability thresholds.
+    metrics = readability.analyze_html(html)
+    for problem in readability.violations(metrics):
+        fails.append(problem)
+
+    return fails, warns
+
+
 def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[str], list[str]]:
     fails: list[str] = []
     warns: list[str] = []
@@ -290,6 +486,7 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
 
     faq_nodes = [node for node in jsonld_nodes if "FAQPage" in types_of(node)]
     visible_faqs = soup.select("details.faq")
+    strict_faq = is_new_page(page)
     if faq_nodes:
         if not visible_faqs:
             fails.append("FAQPage JSON-LD exists but no visible details.faq blocks")
@@ -302,6 +499,7 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
                 if summary:
                     answer = answer.replace(norm_key(summary.get_text()), "", 1).strip()
                 visible_a.append(answer)
+            schema_questions: list[str] = []
             for faq in faq_nodes:
                 entities = faq.get("mainEntity", [])
                 if isinstance(entities, dict):
@@ -310,6 +508,7 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
                     if "Question" not in types_of(entity):
                         continue
                     name = norm_key(entity.get("name", ""))
+                    schema_questions.append(name)
                     answer_node = entity.get("acceptedAnswer", {})
                     if isinstance(answer_node, list):
                         answer_node = answer_node[0] if answer_node else {}
@@ -318,21 +517,52 @@ def validate_file(path: Path, root: Path, pages: dict[str, dict]) -> tuple[list[
                         fails.append(f"FAQ question not visible: {entity.get('name', '')[:70]}")
                     if answer and answer not in visible_a:
                         fails.append(f"FAQ answer not visible: {entity.get('name', '')[:70]}")
+            if strict_faq:
+                if len(schema_questions) != len(visible_faqs):
+                    fails.append(
+                        f"FAQ schema has {len(schema_questions)} questions but page shows "
+                        f"{len(visible_faqs)} details.faq blocks"
+                    )
+                for question in visible_q:
+                    if question not in schema_questions:
+                        fails.append(f"visible FAQ question missing from FAQ schema: {question[:60]}")
+    elif strict_faq:
+        fails.append("new page is missing FAQPage JSON-LD")
 
-    # 6. Placeholders on indexable pages
+    # 6. Robots: new pages stay noindex,follow until launched; other pages index,follow
     robots_tag = soup.find("meta", attrs={"name": "robots"})
     robots = (robots_tag.get("content", "") if robots_tag else "").lower()
-    if "noindex" in robots or "index" not in robots:
-        fails.append("page is not indexable")
-    if "follow" not in robots:
-        fails.append("page is missing follow")
-    for marker in ("TODO_OWNER", "NEEDS SOURCE", "NEEDS PHOTO", "[V]"):
+    draft = is_draft_row(page)
+    if draft:
+        if "noindex" not in robots:
+            fails.append("draft page must be noindex,follow until launched")
+        if "follow" not in robots:
+            fails.append("draft page is missing follow")
+    else:
+        if "noindex" in robots or "index" not in robots:
+            fails.append("page is not indexable")
+        if "follow" not in robots:
+            fails.append("page is missing follow")
+
+    # 6b. Placeholders are forbidden on indexable pages; drafts warn until launch
+    for marker in PLACEHOLDER_MARKERS:
         if marker in html:
-            fails.append(f"placeholder {marker} on an indexable page")
+            if draft:
+                warns.append(f"placeholder {marker} on a draft page (remove before launch)")
+            else:
+                fails.append(f"placeholder {marker} on an indexable page")
 
     # 7. FAQ count on calculators and guides
-    if kind in {"calculator", "guide"} and len(visible_faqs) < 7:
-        fails.append(f"only {len(visible_faqs)} visible FAQs (needs 7 or more)")
+    if kind in {"calculator", "guide"}:
+        minimum_faqs = NEW_PAGE_MIN_FAQS if is_new_page(page) else 7
+        if len(visible_faqs) < minimum_faqs:
+            fails.append(f"only {len(visible_faqs)} visible FAQs (needs {minimum_faqs} or more)")
+
+    # 7b. Extra quality gates scoped to the four new pages
+    if is_new_page(page):
+        extra_fails, extra_warns = validate_new_page_quality(soup, scope, html, page, root, rel)
+        fails.extend(extra_fails)
+        warns.extend(extra_warns)
 
     # 8. Images
     for image in soup.find_all("img"):
@@ -569,6 +799,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Validate the built site.")
     parser.add_argument("--root", default="dist", help="Site root to scan (default: dist)")
     parser.add_argument("--pages", default="data/pages.json", help="Path to pages.json")
+    parser.add_argument("--keywords", default="data/keyword-map.csv", help="Path to keyword-map.csv")
     parser.add_argument("--save", help="Write the text report to this path")
     parser.add_argument("--no-pages", action="store_true", help="Skip pages.json keyword checks")
     args = parser.parse_args()
@@ -599,6 +830,18 @@ def main() -> int:
                 lines.append(f"  WARN  {message}")
 
     page_fails, page_warns = ([], []) if args.no_pages else validate_pages(Path(args.pages), root)
+    if not args.no_pages and pages and Path(args.pages).exists():
+        raw_rows = json.loads(Path(args.pages).read_text(encoding="utf-8")).get("pages", [])
+        tfidf_results, _tfidf_missing = tfidf_check.check_targets(
+            root, raw_rows, Path(args.keywords)
+        )
+        for result in tfidf_results:
+            if not result.get("strict"):
+                continue
+            for message in result["fails"]:
+                page_fails.append(f"[tfidf] {result['file']}: {message}")
+            for message in result["warns"]:
+                page_warns.append(f"[tfidf] {result['file']}: {message}")
     sitemap_fails, sitemap_warns = validate_sitemap(root)
     total_fails += len(page_fails) + len(sitemap_fails)
     total_warns += len(page_warns) + len(sitemap_warns)

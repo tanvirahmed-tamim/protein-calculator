@@ -1,0 +1,11 @@
+TF-IDF and keyword report for D:\Projects\Protein-Calculator\dist
+Thresholds: coverage >= 80%, primary density <= 1.5%, stuffing > 4 warns, sibling similarity warn > 0.55 / fail > 0.70
+
+guides/uk-protein-recommendations.html  [FAIL; baseline]
+  words=1252 primary='uk protein recommendations' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: uk protein recommendations
+  max sibling similarity=0.23 vs index.html
+  top TF-IDF n-grams: recovery, many active, adult needs, varied, rni, kg adult, intake, glass
+  FAIL  required n-gram coverage 0% is below 80% (missing: uk protein recommendations)
+
+Summary: 1 page(s) checked (0 strict: 0 fail, 0 warn; 1 baseline: 1 with threshold notes); 0 missing

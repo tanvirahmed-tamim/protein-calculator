@@ -371,7 +371,11 @@
       "status": "in-progress",
       "phase": "new-pages-1",
       "launchBatch": null,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "wordRange": [
+        1300,
+        1700
+      ]
     },
     {
       "slug": "/energy/tdee-activity-levels-explained",
@@ -394,7 +398,11 @@
       "status": "in-progress",
       "phase": "new-pages-1",
       "launchBatch": null,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "wordRange": [
+        1500,
+        1900
+      ]
     },
     {
       "slug": "/energy/calories-in-protein-grams",
@@ -415,7 +423,11 @@
       "status": "in-progress",
       "phase": "new-pages-1",
       "launchBatch": null,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "wordRange": [
+        1100,
+        1500
+      ]
     },
     {
       "slug": "/protein-powder/measure-protein-powder-without-a-scoop",
@@ -434,7 +446,11 @@
       "status": "in-progress",
       "phase": "new-pages-1",
       "launchBatch": null,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "wordRange": [
+        1100,
+        1400
+      ]
     }
   ]
 }
