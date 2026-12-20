@@ -44,9 +44,9 @@ change anything if a gate fails.
 ## Known validator WARNs on the four pages
 
 These are the only validator warnings on the four new pages (the other
-warnings in `reports/validator-part9.txt` are pre-existing baseline warnings on
-other pages). The four keyword warnings are caused by the brief's authoritative
-title/meta wording and were not changed to silence them.
+warnings in `reports/validator-followup.txt` are pre-existing baseline warnings
+on other pages). The seven keyword warnings are caused by the brief's
+authoritative title/meta wording and were not changed to silence them.
 
 - `/guides/protein-intake-chart-by-weight`: primary keyword missing from title
   (`protein intake by weight`); primary keyword missing from meta description.
@@ -66,7 +66,7 @@ pages.
 
 ## Current check_live baseline (before merge and deploy)
 
-`reports/check-live-part9.txt`: 17 existing pages MATCH; the four new pages are
+`reports/check-live-followup.txt`: 17 existing pages MATCH; the four new pages are
 STALE because the live host currently serves the home page for those URLs
 (canonical `https://proteincalculator.uk/`, index robots); the four trust pages
 are MISSING locally (the live host returns 200 for them, but no local file

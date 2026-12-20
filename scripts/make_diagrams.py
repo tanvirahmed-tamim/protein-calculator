@@ -2,7 +2,7 @@
 """Generate the four in-article SVG diagrams from page data.
 
 Standard library only. Outputs into dist/img/:
-    ch2-heat-strip.svg   rows 50 to 120 kg, RNI to 2.0 g/kg (page table columns)
+    ch2-heat-strip.svg   full chart 40 to 150 kg in 5 kg steps, RNI to 2.2 g/kg
     ac2-activity-ladder.svg  five multipliers and TDEE values for the example man
     ca2-protein-calories.svg  bars for 5 to 100 g of protein at 4 kcal per gram
     me2-spoon-compare.svg  level vs heaped spoon with a weigh-it arrow
@@ -63,44 +63,49 @@ def make_ch2() -> None:
     with CSV_PATH.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             rows[int(row["kg"])] = row
-    weights = list(range(50, 121, 10))
-    width, height = 900, 480
+    weights = list(range(40, 151, 5))
+    width, height = 900, 900
     cols = [
         ("RNI", "0.75 g/kg", "rni_075g", TEAL_LIGHT, SLATE),
         ("Active", "1.2 g/kg", "active_120g", "#99f6e4", SLATE),
         ("Training", "1.6 g/kg", "training_160g", TEAL_MID, SLATE),
         ("Upper", "2.0 g/kg", "upper_200g", TEAL, "#ffffff"),
+        ("Upper", "2.2 g/kg", "upper_220g", AMBER_LIGHT, SLATE),
     ]
     out = svg_open(
         width,
         height,
-        "Protein per day by body weight, 50 to 120 kg",
-        "Grams of protein per day by body weight and grams per kilogram",
+        "Protein per day by body weight, 40 to 150 kg",
+        "Grams of protein per day by body weight and grams per kilogram for 40 to 150 kg across five ranges",
     )
-    out.append(f'  <text x="48" y="46" font-family="{FONT}" font-size="20" font-weight="700" fill="{SLATE}">Daily protein by body weight (g/day)</text>')
-    left, top = 48, 76
-    label_w, col_w, row_h = 110, 160, 39
+    out.append(f'  <text x="40" y="36" font-family="{FONT}" font-size="20" font-weight="700" fill="{SLATE}">Daily protein by body weight (g/day)</text>')
+    out.append(f'  <text x="40" y="58" font-family="{FONT}" font-size="12" fill="{MUTED}">Full chart: 40 to 150 kg in 5 kg steps across all five ranges.</text>')
+    left, top = 40, 76
+    label_w, stone_w, col_w, row_h = 82, 104, 124, 30
+    total_w = label_w + stone_w + 5 * col_w
     # Column headers
-    out.append(f'  <text x="{left}" y="{top + 22}" font-family="{FONT}" font-size="13" font-weight="700" fill="{MUTED}">Weight</text>')
+    out.append(f'  <text x="{left + 10}" y="{top + 22}" font-family="{FONT}" font-size="12" font-weight="700" fill="{MUTED}">Weight</text>')
+    out.append(f'  <text x="{left + label_w + stone_w / 2:.0f}" y="{top + 22}" text-anchor="middle" font-family="{FONT}" font-size="12" font-weight="700" fill="{MUTED}">Stone / lb</text>')
     for i, (name, rate, _, _, _) in enumerate(cols):
-        x = left + label_w + i * col_w
-        out.append(f'  <text x="{x + col_w / 2:.0f}" y="{top + 10}" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="700" fill="{SLATE}">{esc(name)}</text>')
-        out.append(f'  <text x="{x + col_w / 2:.0f}" y="{top + 26}" text-anchor="middle" font-family="{FONT}" font-size="12" fill="{MUTED}">{esc(rate)}</text>')
-    grid_top = top + 38
+        x = left + label_w + stone_w + i * col_w
+        out.append(f'  <text x="{x + col_w / 2:.0f}" y="{top + 12}" text-anchor="middle" font-family="{FONT}" font-size="12" font-weight="700" fill="{SLATE}">{esc(name)}</text>')
+        out.append(f'  <text x="{x + col_w / 2:.0f}" y="{top + 28}" text-anchor="middle" font-family="{FONT}" font-size="11" fill="{MUTED}">{esc(rate)}</text>')
+    grid_top = top + 40
     for r, kg in enumerate(weights):
         y = grid_top + r * row_h
         if r % 2 == 0:
-            out.append(f'  <rect x="{left}" y="{y}" width="{label_w + 4 * col_w}" height="{row_h}" fill="#ffffff"/>')
-        out.append(f'  <text x="{left + 12}" y="{y + 25}" font-family="{FONT}" font-size="14" font-weight="600" fill="{SLATE}">{kg} kg</text>')
+            out.append(f'  <rect x="{left}" y="{y}" width="{total_w}" height="{row_h}" fill="#ffffff"/>')
+        out.append(f'  <text x="{left + 10}" y="{y + 20}" font-family="{FONT}" font-size="13" font-weight="700" fill="{SLATE}">{kg} kg</text>')
+        out.append(f'  <text x="{left + label_w + stone_w / 2:.0f}" y="{y + 20}" text-anchor="middle" font-family="{FONT}" font-size="11" fill="{MUTED}">{esc(rows[kg]["stones_pounds"])}</text>')
         for i, (_, _, key, fill, ink) in enumerate(cols):
-            x = left + label_w + i * col_w
+            x = left + label_w + stone_w + i * col_w
             value = rows[kg][key]
-            out.append(f'  <rect x="{x + 3}" y="{y + 4}" width="{col_w - 6}" height="{row_h - 8}" rx="8" fill="{fill}"/>')
-            out.append(f'  <text x="{x + col_w / 2:.0f}" y="{y + 25}" text-anchor="middle" font-family="{FONT}" font-size="14" font-weight="700" fill="{ink}">{esc(value)} g</text>')
+            out.append(f'  <rect x="{x + 3}" y="{y + 3}" width="{col_w - 6}" height="{row_h - 6}" rx="7" fill="{fill}"/>')
+            out.append(f'  <text x="{x + col_w / 2:.0f}" y="{y + 20}" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="700" fill="{ink}">{esc(value)} g</text>')
     grid_bottom = grid_top + len(weights) * row_h
-    out.append(f'  <rect x="{left}" y="{grid_top}" width="{label_w + 4 * col_w}" height="{grid_bottom - grid_top}" fill="none" stroke="{LINE}" stroke-width="2" rx="10"/>')
-    out.append(f'  <text x="48" y="{grid_bottom + 28}" font-family="{FONT}" font-size="12" fill="{MUTED}">Same columns and values as the page table. Values round to the nearest gram.</text>')
-    out.extend(logo_mark(838, 424, 0.75))
+    out.append(f'  <rect x="{left}" y="{grid_top}" width="{total_w}" height="{grid_bottom - grid_top}" fill="none" stroke="{LINE}" stroke-width="2" rx="10"/>')
+    out.append(f'  <text x="{left}" y="{grid_bottom + 34}" font-family="{FONT}" font-size="12" fill="{MUTED}">Values match the page table, 1 kg details and CSV. Round to the nearest gram.</text>')
+    out.extend(logo_mark(832, 824, 0.75))
     out.append("</svg>")
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "ch2-heat-strip.svg").write_text("\n".join(out) + "\n", encoding="utf-8")

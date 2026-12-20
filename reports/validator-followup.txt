@@ -1,0 +1,176 @@
+Validator report for D:\Projects\Protein-Calculator\dist
+Date: 2026-12-20
+
+FILE                                                       STATUS  FAIL WARN
+------------------------------------------------------------------------------
+about.html                                                 PASS       0    0
+bmi-calculator.html                                        FAIL       3    5
+calculators.html                                           WARN       0    4
+calorie-protein-calculator.html                            FAIL       2    6
+contact.html                                               PASS       0    0
+disclaimer.html                                            WARN       0    3
+energy/calories-in-protein-grams.html                      WARN       0    2
+energy/tdee-activity-levels-explained.html                 WARN       0    2
+food-protein-calculator.html                               FAIL       3    7
+glossary.html                                              PASS       0    0
+goal-protein-calculator.html                               FAIL       2    6
+guides/bmi-limitations.html                                FAIL       1    5
+guides/protein-intake-chart-by-weight.html                 WARN       0    2
+guides/protein-per-meal.html                               FAIL       1    6
+guides/uk-protein-recommendations.html                     FAIL       1    8
+guides.html                                                WARN       0    5
+index.html                                                 FAIL       2    3
+privacy.html                                               WARN       0    2
+protein-powder/measure-protein-powder-without-a-scoop.html WARN       0    3
+protein-scoop-calculator.html                              FAIL       3    6
+tdee-calculator.html                                       FAIL       2    4
+
+data/pages.json
+  WARN  cannibalisation: 'uk nutrition calculators' also appears in index.html
+  WARN  same h2 on 15 pages: frequently asked questions
+  WARN  same h2 on 2 pages: important educational estimate not medical advice
+  WARN  same h2 on 9 pages: sources and further reading
+  WARN  same h2 on 6 pages: related calculators
+  WARN  same h2 on 2 pages: what bmi cannot tell you
+  WARN  same h2 on 7 pages: the bottom line
+  WARN  same h2 on 7 pages: sources
+  WARN  same h2 on 3 pages: on this page
+  WARN  same h2 on 4 pages: how we made this
+  WARN  same h2 on 4 pages: related reading
+
+bmi-calculator.html
+  FAIL  meta description is 190 characters (needs 120-155)
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 8613 bytes gzip (over 8 KB)
+  WARN  10 of 61 sentences are over 25 words (16%)
+  WARN  passive voice in 8 of 61 sentences
+  WARN  primary keyword missing from title: bmi calculator uk
+  WARN  primary keyword missing from h1: bmi calculator uk
+  WARN  primary keyword missing from meta description: bmi calculator uk
+
+calculators.html
+  WARN  primary keyword missing from title: uk nutrition calculators
+  WARN  primary keyword missing from h1: uk nutrition calculators
+  WARN  primary keyword missing from first 100 words: uk nutrition calculators
+  WARN  primary keyword missing from any h2: uk nutrition calculators
+
+calorie-protein-calculator.html
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 8613 bytes gzip (over 8 KB)
+  WARN  7 of 52 sentences are over 25 words (13%)
+  WARN  primary keyword missing from title: calorie and protein calculator
+  WARN  primary keyword missing from h1: calorie and protein calculator
+  WARN  primary keyword missing from meta description: calorie and protein calculator
+  WARN  primary keyword missing from first 100 words: calorie and protein calculator
+  WARN  primary keyword missing from any h2: calorie and protein calculator
+
+disclaimer.html
+  WARN  4 of 29 sentences are over 25 words (14%)
+  WARN  passive voice in 3 of 29 sentences
+  WARN  first sentence after h2 is 31 words: Limitation of liability
+
+energy/calories-in-protein-grams.html
+  WARN  primary keyword missing from title: how many calories is 30g of protein
+  WARN  primary keyword missing from meta description: how many calories is 30g of protein
+
+energy/tdee-activity-levels-explained.html
+  WARN  primary keyword missing from title: tdee calculator activity level explained
+  WARN  primary keyword missing from meta description: tdee calculator activity level explained
+
+food-protein-calculator.html
+  FAIL  meta description is 119 characters (needs 120-155)
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 8613 bytes gzip (over 8 KB)
+  WARN  6 of 47 sentences are over 25 words (13%)
+  WARN  primary keyword missing from title: food protein calculator uk
+  WARN  primary keyword missing from h1: food protein calculator uk
+  WARN  primary keyword missing from meta description: food protein calculator uk
+  WARN  primary keyword missing from first 100 words: food protein calculator uk
+  WARN  primary keyword missing from any h2: food protein calculator uk
+  WARN  secondary keyword used 3 times: protein counter
+
+goal-protein-calculator.html
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 8613 bytes gzip (over 8 KB)
+  WARN  9 of 59 sentences are over 25 words (15%)
+  WARN  primary keyword missing from title: protein goal calculator
+  WARN  primary keyword missing from h1: protein goal calculator
+  WARN  primary keyword missing from meta description: protein goal calculator
+  WARN  primary keyword missing from first 100 words: protein goal calculator
+  WARN  primary keyword missing from any h2: protein goal calculator
+
+guides/bmi-limitations.html
+  FAIL  only 3 visible FAQs (needs 7 or more)
+  WARN  primary keyword missing from title: why bmi is flawed uk
+  WARN  primary keyword missing from h1: why bmi is flawed uk
+  WARN  primary keyword missing from meta description: why bmi is flawed uk
+  WARN  primary keyword missing from first 100 words: why bmi is flawed uk
+  WARN  primary keyword missing from any h2: why bmi is flawed uk
+
+guides/protein-intake-chart-by-weight.html
+  WARN  primary keyword missing from title: protein intake by weight
+  WARN  primary keyword missing from meta description: protein intake by weight
+
+guides/protein-per-meal.html
+  FAIL  only 3 visible FAQs (needs 7 or more)
+  WARN  10 of 90 sentences are over 25 words (11%)
+  WARN  primary keyword missing from title: how much protein per meal
+  WARN  primary keyword missing from h1: how much protein per meal
+  WARN  primary keyword missing from meta description: how much protein per meal
+  WARN  primary keyword missing from first 100 words: how much protein per meal
+  WARN  primary keyword missing from any h2: how much protein per meal
+
+guides/uk-protein-recommendations.html
+  FAIL  only 3 visible FAQs (needs 7 or more)
+  WARN  11 of 84 sentences are over 25 words (13%)
+  WARN  first sentence after h2 is 35 words: Sources
+  WARN  first sentence after h2 is 32 words: On this page
+  WARN  primary keyword missing from title: uk protein recommendations
+  WARN  primary keyword missing from h1: uk protein recommendations
+  WARN  primary keyword missing from meta description: uk protein recommendations
+  WARN  primary keyword missing from first 100 words: uk protein recommendations
+  WARN  primary keyword missing from any h2: uk protein recommendations
+
+guides.html
+  WARN  5 of 27 sentences are over 25 words (19%)
+  WARN  primary keyword missing from h1: uk protein and nutrition guides
+  WARN  primary keyword missing from meta description: uk protein and nutrition guides
+  WARN  primary keyword missing from first 100 words: uk protein and nutrition guides
+  WARN  primary keyword missing from any h2: uk protein and nutrition guides
+
+index.html
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 8613 bytes gzip (over 8 KB)
+  WARN  10 of 78 sentences are over 25 words (13%)
+  WARN  primary keyword missing from h1: protein calculator uk
+  WARN  primary keyword missing from first 100 words: protein calculator uk
+
+privacy.html
+  WARN  5 of 32 sentences are over 25 words (16%)
+  WARN  passive voice in 8 of 32 sentences
+
+protein-powder/measure-protein-powder-without-a-scoop.html
+  WARN  placeholder NEEDS MEASUREMENT on a draft page (remove before launch)
+  WARN  placeholder NEEDS PHOTO on a draft page (remove before launch)
+  WARN  primary keyword missing from meta description: how to measure protein powder without a scoop
+
+protein-scoop-calculator.html
+  FAIL  meta description is 157 characters (needs 120-155)
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 8613 bytes gzip (over 8 KB)
+  WARN  8 of 60 sentences are over 25 words (13%)
+  WARN  primary keyword missing from title: protein scoop calculator
+  WARN  primary keyword missing from h1: protein scoop calculator
+  WARN  primary keyword missing from meta description: protein scoop calculator
+  WARN  primary keyword missing from first 100 words: protein scoop calculator
+  WARN  primary keyword missing from any h2: protein scoop calculator
+
+tdee-calculator.html
+  FAIL  only 5 visible FAQs (needs 7 or more)
+  FAIL  calculator JavaScript is 8613 bytes gzip (over 8 KB)
+  WARN  10 of 64 sentences are over 25 words (16%)
+  WARN  primary keyword missing from h1: tdee calculator uk
+  WARN  primary keyword missing from meta description: tdee calculator uk
+  WARN  primary keyword missing from any h2: tdee calculator uk
+
+Summary: 21 pages, 20 fail(s), 90 warning(s)

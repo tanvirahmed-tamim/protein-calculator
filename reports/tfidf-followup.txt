@@ -1,0 +1,137 @@
+TF-IDF and keyword report for D:\Projects\Protein-Calculator\dist
+Thresholds: coverage >= 80%, primary density <= 1.5%, stuffing > 4 warns, sibling similarity warn > 0.55 / fail > 0.70
+
+index.html  [FAIL; baseline]
+  words=1289 primary='protein calculator uk' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: protein calculator uk
+  max sibling similarity=0.29 vs goal-protein-calculator.html
+  top TF-IDF n-grams: uk rni, muscle gain, bmr, active, kg, gain, prevent, deficiency
+  FAIL  required n-gram coverage 0% is below 80% (missing: protein calculator uk)
+
+goal-protein-calculator.html  [FAIL; baseline]
+  words=883 primary='protein goal calculator' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: protein goal calculator
+  max sibling similarity=0.29 vs index.html
+  top TF-IDF n-grams: recomposition, evenly, meals meals, cut, body recomposition, muscle gain, meal, meals
+  FAIL  required n-gram coverage 0% is below 80% (missing: protein goal calculator)
+
+food-protein-calculator.html  [FAIL; baseline]
+  words=799 primary='food protein calculator uk' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: food protein calculator uk
+  max sibling similarity=0.15 vs guides/uk-protein-recommendations.html
+  top TF-IDF n-grams: dinner snack, snack kcal, selected, snack, breakfast lunch, lunch dinner, kcal, cooked
+  FAIL  required n-gram coverage 0% is below 80% (missing: food protein calculator uk)
+
+protein-scoop-calculator.html  [FAIL; baseline]
+  words=801 primary='protein scoop calculator' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: protein scoop calculator
+  max sibling similarity=0.14 vs protein-powder/measure-protein-powder-without-a-scoop.html
+  top TF-IDF n-grams: price, cost, cost per, scoop protein, tub, clear whey, product, servings
+  FAIL  required n-gram coverage 0% is below 80% (missing: protein scoop calculator)
+
+calorie-protein-calculator.html  [FAIL; baseline]
+  words=682 primary='calorie and protein calculator' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: calorie and protein calculator
+  max sibling similarity=0.14 vs goal-protein-calculator.html
+  top TF-IDF n-grams: remaining calories, fat kcal, kcal, kcal kcal, remaining, per gram, alcohol, energy factors
+  FAIL  required n-gram coverage 0% is below 80% (missing: calorie and protein calculator)
+
+tdee-calculator.html  [FAIL; baseline]
+  words=896 primary='tdee calculator uk' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: tdee calculator uk
+  max sibling similarity=0.26 vs index.html
+  top TF-IDF n-grams: bmr, kcal, week, multiplier, days per, deficit minus, minus kcal, per week
+  FAIL  required n-gram coverage 0% is below 80% (missing: tdee calculator uk)
+
+bmi-calculator.html  [FAIL; baseline]
+  words=887 primary='bmi calculator uk' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: bmi calculator uk
+  max sibling similarity=0.32 vs guides/bmi-limitations.html
+  top TF-IDF n-grams: lower thresholds, thresholds, african, standard adult, south, asian, chinese, eastern
+  FAIL  required n-gram coverage 0% is below 80% (missing: bmi calculator uk)
+
+calculators.html  [FAIL; baseline]
+  words=684 primary='uk nutrition calculators' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: uk nutrition calculators
+  max sibling similarity=0.17 vs index.html
+  top TF-IDF n-grams: open calculator, calculator split, tools, open, order, shopping, work towards, plan meals
+  FAIL  required n-gram coverage 0% is below 80% (missing: uk nutrition calculators)
+
+guides.html  [FAIL; baseline]
+  words=409 primary='uk protein and nutrition guides' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: uk protein and nutrition guides
+  max sibling similarity=0.15 vs index.html
+  top TF-IDF n-grams: november min, guides, november, sources update, much need, look like, min, min read
+  FAIL  required n-gram coverage 0% is below 80% (missing: uk protein and nutrition guides)
+
+guides/uk-protein-recommendations.html  [FAIL; baseline]
+  words=1331 primary='uk protein recommendations' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: uk protein recommendations
+  max sibling similarity=0.23 vs index.html
+  top TF-IDF n-grams: varied, recovery, many active, adult needs, rni, kg adult, glass, cooked
+  FAIL  required n-gram coverage 0% is below 80% (missing: uk protein recommendations)
+
+guides/protein-per-meal.html  [FAIL; baseline]
+  words=1277 primary='how much protein per meal' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: how much protein per meal
+  max sibling similarity=0.21 vs guides/uk-protein-recommendations.html
+  top TF-IDF n-grams: snacks, three meals, people may, wrap, stir, fry, edamame, meals plus
+  FAIL  required n-gram coverage 0% is below 80% (missing: how much protein per meal)
+
+guides/bmi-limitations.html  [FAIL; baseline]
+  words=1045 primary='why bmi is flawed uk' x0 density=0.00% coverage=0.0% (0/1)
+  missing required keywords: why bmi is flawed uk
+  max sibling similarity=0.32 vs bmi-calculator.html
+  top TF-IDF n-grams: waist, blood, bmi, african, pressure, blood pressure, bmi can, risk
+  FAIL  required n-gram coverage 0% is below 80% (missing: why bmi is flawed uk)
+
+about.html  [PASS; baseline]
+  words=611 primary='' x0 density=0.00% coverage=n/a
+  max sibling similarity=0.14 vs calculators.html
+  top TF-IDF n-grams: site, independent, clinic, original, present, calculators plain, english guides, free use
+
+contact.html  [PASS; baseline]
+  words=334 primary='' x0 density=0.00% coverage=n/a
+  max sibling similarity=0.12 vs about.html
+  top TF-IDF n-grams: email, accessibility, reply, corrections, suggestions, system, urgent, source suggestions
+
+privacy.html  [PASS; baseline]
+  words=465 primary='' x0 density=0.00% coverage=n/a
+  max sibling similarity=0.11 vs about.html
+  top TF-IDF n-grams: inputs, storage, external, calculator inputs, cookies, will, browser, accounts
+
+disclaimer.html  [PASS; baseline]
+  words=504 primary='' x0 density=0.00% coverage=n/a
+  max sibling similarity=0.13 vs bmi-calculator.html
+  top TF-IDF n-grams: professional, qualified, liability, medication, outputs, ingredients, substitute, always
+
+glossary.html  [PASS; baseline]
+  words=1036 primary='' x0 density=0.00% coverage=n/a
+  max sibling similarity=0.14 vs guides/uk-protein-recommendations.html
+  top TF-IDF n-grams: source sacn, pal, body uses, physical activity, nutrient, amino, muscle protein, group
+
+guides/protein-intake-chart-by-weight.html  [PASS; strict]
+  words=4115 primary='protein intake by weight' x4 density=0.10% coverage=100.0% (7/7)
+  max sibling similarity=0.22 vs index.html
+  top TF-IDF n-grams: upper kg, kg upper, lb, training kg, kg steps, st lb, kg st, lb kg
+
+energy/tdee-activity-levels-explained.html  [PASS; strict]
+  words=1604 primary='tdee calculator activity level explained' x2 density=0.12% coverage=100.0% (11/11)
+  max sibling similarity=0.26 vs tdee-calculator.html
+  top TF-IDF n-grams: multiplier, bmr, light, average, walking, workouts, weekly average, five
+
+energy/calories-in-protein-grams.html  [PASS; strict]
+  words=1403 primary='how many calories is 30g of protein' x4 density=0.28% coverage=100.0% (9/9)
+  max sibling similarity=0.16 vs guides/protein-intake-chart-by-weight.html
+  top TF-IDF n-grams: kcal kj, kj, gives kcal, many calories, kcal, protein gives, protein grams, kj kcal
+
+protein-powder/measure-protein-powder-without-a-scoop.html  [PASS; strict]
+  words=1414 primary='how to measure protein powder without a scoop' x2 density=0.14% coverage=100.0% (7/7)
+  max sibling similarity=0.15 vs energy/calories-in-protein-grams.html
+  top TF-IDF n-grams: spoon, cup, scales, kitchen, tablespoon, level spoon, kitchen scales, tablespoons
+
+authors.html  [MISSING]
+methodology.html  [MISSING]
+sources.html  [MISSING]
+editorial-policy.html  [MISSING]
+Summary: 21 page(s) checked (4 strict: 0 fail, 0 warn; 17 baseline: 12 with threshold notes); 4 missing

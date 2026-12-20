@@ -1,0 +1,102 @@
+{
+  "updated": "2026-12-20",
+  "note": "Planned internal links from the four new pages. These targets do not exist yet, so the links are skipped in the HTML and kept as comment markers until scripts/apply_pending_links.py finds the target page.",
+  "links": [
+    {
+      "from": "/guides/protein-intake-chart-by-weight",
+      "to": "/protein-for/women",
+      "anchor": "protein for women",
+      "section": "Related reading"
+    },
+    {
+      "from": "/guides/protein-intake-chart-by-weight",
+      "to": "/protein-for/men",
+      "anchor": "protein for men",
+      "section": "Related reading"
+    },
+    {
+      "from": "/guides/protein-intake-chart-by-weight",
+      "to": "/protein-for/over-50s",
+      "anchor": "protein for over-50s",
+      "section": "Related reading"
+    },
+    {
+      "from": "/guides/protein-intake-chart-by-weight",
+      "to": "/guides/is-2g-protein-per-kg-too-much",
+      "anchor": "is 2 g per kg too much",
+      "section": "Related reading"
+    },
+    {
+      "from": "/guides/protein-intake-chart-by-weight",
+      "to": "/protein-for/75-kg",
+      "anchor": "protein for 75 kg",
+      "section": "Related reading"
+    },
+    {
+      "from": "/energy/tdee-activity-levels-explained",
+      "to": "/energy/tdee-and-steps",
+      "anchor": "TDEE and steps",
+      "section": "Related reading"
+    },
+    {
+      "from": "/energy/tdee-activity-levels-explained",
+      "to": "/energy/maintenance-calories-explained",
+      "anchor": "maintenance calories explained",
+      "section": "Related reading"
+    },
+    {
+      "from": "/energy/tdee-activity-levels-explained",
+      "to": "/energy/what-is-a-calorie-deficit",
+      "anchor": "what is a calorie deficit",
+      "section": "Related reading"
+    },
+    {
+      "from": "/energy/calories-in-protein-grams",
+      "to": "/protein-powder/protein-shake-calories",
+      "anchor": "protein shake calories",
+      "section": "Related reading"
+    },
+    {
+      "from": "/energy/calories-in-protein-grams",
+      "to": "/foods/how-much-food-is-30g-of-protein",
+      "anchor": "how much food is 30 g of protein",
+      "section": "Related reading"
+    },
+    {
+      "from": "/energy/calories-in-protein-grams",
+      "to": "/foods/protein-in-chicken-breast",
+      "anchor": "protein in chicken breast",
+      "section": "Related reading"
+    },
+    {
+      "from": "/energy/calories-in-protein-grams",
+      "to": "/guides/high-protein-label-claims-uk",
+      "anchor": "high-protein label claims in the UK",
+      "section": "Related reading"
+    },
+    {
+      "from": "/protein-powder/measure-protein-powder-without-a-scoop",
+      "to": "/protein-powder/protein-scoop-sizes-by-brand",
+      "anchor": "protein scoop sizes by brand",
+      "section": "Related reading"
+    },
+    {
+      "from": "/protein-powder/measure-protein-powder-without-a-scoop",
+      "to": "/protein-powder/protein-scoop-ml-to-grams",
+      "anchor": "protein scoop ml to grams",
+      "section": "Related reading"
+    },
+    {
+      "from": "/protein-powder/measure-protein-powder-without-a-scoop",
+      "to": "/protein-powder/protein-shake-calories",
+      "anchor": "protein shake calories",
+      "section": "Related reading"
+    },
+    {
+      "from": "/protein-powder/measure-protein-powder-without-a-scoop",
+      "to": "/protein-powder",
+      "anchor": "protein powder hub",
+      "section": "Related reading"
+    }
+  ]
+}

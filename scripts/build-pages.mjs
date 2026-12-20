@@ -544,7 +544,7 @@ const pages = [
       "Find your daily protein by body weight in kg or stone. See the UK reference intake and higher ranges for training, from 40 to 150 kg.",
     ogTitle: "Protein Intake Chart by Weight (kg and Stone) | UK",
     ogDescription:
-      "Daily protein targets by body weight in kilograms and stones, with four g/kg ranges.",
+      "Daily protein targets by body weight in kilograms and stones, with five g/kg ranges.",
     nav: "guides",
     kind: "article",
     noindex: true,
@@ -553,7 +553,7 @@ const pages = [
     script: "calc-chart.js",
     hero: {
       src: "/img/ch1-og.jpg",
-      alt: "Bar chart and weighing scale illustration for the protein intake by weight chart",
+      alt: "Line chart of daily protein targets from 40 to 150 kg across five g/kg ranges",
       caption: "Protein intake by body weight: chart and daily targets"
     },
     diagrams: [
@@ -561,9 +561,9 @@ const pages = [
         id: "ch2",
         src: "/img/ch2-heat-strip.svg",
         width: 900,
-        height: 480,
-        alt: "Grams of protein per day by body weight and grams per kilogram",
-        caption: "Daily protein grams from 50 to 120 kg across the four ranges in the table. Values match the table."
+        height: 900,
+        alt: "Full chart of daily protein grams from 40 to 150 kg across five g/kg ranges",
+        caption: "The full chart: 40 to 150 kg in 5 kg steps across all five ranges. Values match the table and CSV."
       }
     ],
     breadcrumb: [
@@ -580,7 +580,7 @@ const pages = [
     section: "Protein",
     tags: ["Protein", "UK diet", "Body weight"],
     quickAnswer:
-      "This protein intake by weight chart shows daily grams for adults from 40 to 150 kg. Four ranges cover the UK RNI at 0.75 g/kg, an active level at 1.2 g/kg, a training level at 1.6 g/kg and an upper level at 2.0 g/kg. Pick the range that fits your week, then multiply it by your weight.",
+      "This protein intake by weight chart shows daily grams for adults from 40 to 150 kg. Five ranges cover the UK RNI at 0.75 g/kg, an active level at 1.2 g/kg, a training level at 1.6 g/kg and upper levels at 2.0 and 2.2 g/kg. Pick the range that fits your week, then multiply it by your weight.",
     faqs: [
       {
         q: "How much protein should I eat by weight?",
@@ -588,7 +588,7 @@ const pages = [
       },
       {
         q: "What is the recommended protein intake by weight for adults?",
-        a: "The UK RNI is 0.75 g per kg per day. Active adults often use 1.2 to 2.0 g/kg. The chart shows four ranges from 0.75 to 2.0 g/kg."
+        a: "The UK RNI is 0.75 g per kg per day. Active adults often use 1.2 to 2.2 g/kg. The chart shows five ranges from 0.75 to 2.2 g/kg."
       },
       {
         q: "Why does the protein intake chart by weight stop at 150 kg?",
@@ -600,7 +600,7 @@ const pages = [
       },
       {
         q: "How much protein if I weigh 100 kg?",
-        a: "At 100 kg, 0.75 g/kg gives 75 g and 1.2 g/kg gives 120 g. The higher ranges give 160 g at 1.6 g/kg and 200 g at 2.0 g/kg."
+        a: "At 100 kg, 0.75 g/kg gives 75 g and 1.2 g/kg gives 120 g. Higher ranges give 160 g at 1.6 g/kg, 200 g at 2.0 g/kg and 220 g at 2.2 g/kg."
       },
       {
         q: "Does the chart apply to women and men?",
@@ -612,7 +612,7 @@ const pages = [
       },
       {
         q: "What if I train with weights or want to lose fat?",
-        a: "Training and a calorie deficit raise protein needs for many people. The 1.6 to 2.0 g/kg columns give a practical starting point, and a dietitian can tailor it."
+        a: "Training and a calorie deficit raise protein needs for many people. The 1.6 to 2.2 g/kg columns give a practical starting point, and a dietitian can tailor it."
       },
       {
         q: "How much protein for a 6 ft man?",

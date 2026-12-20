@@ -899,6 +899,82 @@ Launch control and final checks. All four pages and their edits stay
   and 4 missing trust pages skipped.
 - `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
 
+## Follow-up: chart total chart and page blocks (20 December 2026)
+
+Branch `new-pages-1`. All four pages remain `noindex,follow`; sitemap still has
+17 existing URLs and no new URLs.
+
+### Chart page and data
+
+- `/guides/protein-intake-chart-by-weight` now uses five ranges: 0.75, 1.2,
+  1.6, 2.0 and 2.2 g/kg. The visible table covers 45 to 120 kg in 5 kg steps.
+  Twelve `<details>` bands cover every whole kilogram from 40 to 150 kg (111
+  one-kilo rows). `src/data/protein-by-weight-uk.csv` adds `upper_220g` and
+  matches the page rows; `src/js/calc-chart.js` outputs the 2.2 g/kg value.
+- `dist/img/ch1-og.jpg` (1200x630, 64,672 bytes; WebP and AVIF also written) is
+  now a complete line chart of daily protein totals from 40 to 150 kg across
+  all five ranges, drawn from the CSV. `ch1-bg.png` is a clean grid behind it.
+- `dist/img/ch2-heat-strip.svg` (900x900, 37,456 bytes) is the full chart from
+  40 to 150 kg in 5 kg steps across all five ranges, with the logo mark. The
+  hero alt text and diagram alt/caption were updated to describe the full
+  chart. Both images were opened and checked for layout and legibility.
+- `data/sources.json`: Morton 2018 value and notes updated with the full-text
+  findings read on PMC on 20 December 2026: break point 1.62 g/kg/day (95% CI
+  1.03 to 2.20) and about 2.2 g/kg/day suggested as prudent.
+
+### Page blocks and pending links
+
+- All four new pages now carry a "How we made this" box, a "Related reading"
+  list, the exact safety line and `Updated 20 December 2026`. Related reading
+  lists link the new pages to each other where relevant and stay within the
+  brief's 4 to 6 links per page.
+- `data/pending-links.json` records 16 planned internal links. The source pages
+  keep HTML comment markers; the targets are not built and are not linked in
+  visible HTML. `scripts/apply_pending_links.py` (standard library only;
+  dry-run by default, `--apply` writes) replaces markers only when a target
+  exists. Dry run: 16 total, 0 ready, 16 waiting.
+
+### Validation
+
+- `scripts/validate.py`: new-page word range now counts prose excluding tables
+  (the brief excludes tables for the chart). Added a chart-specific gate:
+  CSV must have 111 rows, every 40 to 150 kg row must match the CSV across all
+  five ranges, and the 2.2 g/kg column must be present. Baseline checks for
+  existing pages are unchanged.
+- `python scripts/validate.py --root dist --save reports/validator-followup.txt`:
+  **21 pages, 20 fail(s), 90 warning(s)**. The 20 fails are the pre-existing
+  baseline on existing pages; all four new pages have 0 FAIL. New-page warnings
+  are 9 total: chart 2, TDEE 2, calories 2, measure 3 (7 keyword warnings plus
+  the 2 expected powder placeholders). The 2 extra warnings versus Part 9 are
+  the repeated "how we made this" and "related reading" H2s across the four new
+  pages. Prose words excluding tables: chart 1,523, TDEE 1,506, calories 1,367,
+  measure 1,381 (all inside their brief ranges).
+- `python scripts/readability.py --root dist --all --save reports/readability-followup.txt --report-only`:
+  21 pages checked, 8 pass, 13 fail, 4 missing; strict 4 (0 fail), baseline 17
+  (13 with threshold notes). New pages: chart 1,250 words/Flesch 98.4, TDEE
+  1,266/72.4, calories 1,109/84.5, measure 1,131/81.5.
+- `python scripts/tfidf_check.py --root dist --all --save reports/tfidf-followup.txt --report-only`:
+  21 pages checked (4 strict: 0 fail, 0 warn; 17 baseline: 12 with threshold
+  notes), 4 missing. New pages pass strict with 100% keyword coverage; primary
+  density 0.10%, 0.12%, 0.28%, 0.14%; max sibling similarity 0.22, 0.26, 0.16,
+  0.15.
+- `python scripts/build_sitemap.py --dry-run`: 17 URLs, 0 lastmod, 4 noindex
+  and 4 missing trust pages skipped. `dist/sitemap.xml` has 17 `<loc>` entries.
+- `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
+- `python scripts/launch.py /guides/protein-intake-chart-by-weight --dry-run`:
+  blocked as expected by missing trust pages and Q-01 author/reviewer; reports
+  2 keyword warnings.
+- `python scripts/check_live.py --timeout 15 --save reports/check-live-followup.txt`:
+  pre-merge baseline 17 MATCH, 4 STALE, 4 MISSING (unchanged).
+
+### Note on other pages
+
+All four new pages exist in `src/pages/` and `dist/` and are in PR #1. The
+other planned pages named in the brief are recorded in `data/pending-links.json`
+and `data/BACKLOG.md`; they are not built in this pass. The trust pages
+`/authors`, `/methodology`, `/sources` and `/editorial-policy` are still missing
+locally and remain a launch dependency.
+
 ## Open decisions and blockers
 
 - Q-01 author and reviewer names: open, blocks visible bylines.

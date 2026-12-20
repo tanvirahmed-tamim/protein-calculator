@@ -13,7 +13,7 @@
   }
 
   function setAll(placeholders) {
-    var names = ["stones", "rni", "active", "training", "upper"];
+    var names = ["stones", "rni", "active", "training", "upper", "upper220"];
     for (var i = 0; i < names.length; i += 1) {
       set(names[i], placeholders);
     }
@@ -34,6 +34,7 @@
     set("active", row.active + " g");
     set("training", row.training + " g");
     set("upper", row.upper + " g");
+    set("upper220", row.upper220 + " g");
     if (status) status.textContent = kg + " kg is about " + row.stones + ".";
   }
 
@@ -48,13 +49,14 @@
       var lines = text.trim().split(/\r?\n/);
       for (var i = 1; i < lines.length; i += 1) {
         var cells = lines[i].split(",");
-        if (cells.length < 6) continue;
+        if (cells.length < 7) continue;
         rows[cells[0].trim()] = {
           stones: cells[1].trim(),
           rni: cells[2].trim(),
           active: cells[3].trim(),
           training: cells[4].trim(),
-          upper: cells[5].trim()
+          upper: cells[5].trim(),
+          upper220: cells[6].trim()
         };
       }
       ready = true;

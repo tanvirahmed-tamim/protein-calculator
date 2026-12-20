@@ -16,6 +16,7 @@ Usage:
 
 from __future__ import annotations
 
+import csv
 import shutil
 from pathlib import Path
 
@@ -23,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 SRC_DIR = Path("src/img")
 DIST_DIR = Path("dist/img")
+CHART_CSV = Path("src/data/protein-by-weight-uk.csv")
 W, H = 1200, 630
 MAX_BYTES = 150 * 1024
 
@@ -31,6 +33,16 @@ MUTED = (71, 85, 105)
 TEAL = (15, 118, 110)
 AMBER = (251, 191, 36)
 WHITE = (255, 255, 255)
+PAPER = (248, 250, 252)
+LINE = (226, 232, 240)
+
+CHART_RANGES = [
+    ("0.75 g/kg", "rni_075g", (94, 234, 212)),
+    ("1.2 g/kg", "active_120g", (45, 212, 191)),
+    ("1.6 g/kg", "training_160g", (20, 184, 166)),
+    ("2.0 g/kg", "upper_200g", (15, 118, 110)),
+    ("2.2 g/kg", "upper_220g", (217, 119, 6)),
+]
 
 PAGES = [
     {
@@ -126,6 +138,56 @@ def draw_wordmark(draw: ImageDraw.ImageDraw, x: int, baseline_y: int) -> None:
     draw.text((x + 62, baseline_y - 24), "proteincalculator.uk", font=face, fill=INK, anchor="lm")
 
 
+def draw_chart(draw: ImageDraw.ImageDraw) -> None:
+    """Draw the complete protein-by-weight chart on the right of the OG image."""
+    with CHART_CSV.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    by_weight = {int(row["kg"]): row for row in rows}
+
+    # Chart panel on the right, clear of the 45 per cent title panel.
+    draw.rounded_rectangle([556, 46, 1170, 592], radius=18, fill=PAPER, outline=LINE, width=2)
+    draw.text((578, 62), "Daily protein targets (g/day)", font=font("bold", 19), fill=INK)
+    draw.text((578, 88), "By body weight, 40 to 150 kg", font=font("regular", 12), fill=MUTED)
+
+    x0, x1, y0, y1 = 624, 1108, 118, 510
+    max_g = 340
+    # Horizontal grid and y-axis labels.
+    for value in (0, 100, 200, 300):
+        y = y1 - (value / max_g) * (y1 - y0)
+        draw.line([(x0, y), (x1, y)], fill=LINE, width=1)
+        draw.text((x0 - 10, y), str(value), font=font("regular", 11), fill=MUTED, anchor="rm")
+    # Vertical grid and x-axis labels.
+    for weight in (40, 60, 80, 100, 120, 140):
+        x = x0 + ((weight - 40) / 110) * (x1 - x0)
+        draw.line([(x, y0), (x, y1)], fill=LINE, width=1)
+        draw.text((x, y1 + 16), str(weight), font=font("regular", 11), fill=MUTED, anchor="mm")
+    draw.text(((x0 + x1) / 2, y1 + 34), "Body weight (kg)", font=font("regular", 11), fill=MUTED, anchor="mm")
+
+    # Five lines from the CSV values.
+    weights = sorted(by_weight)
+    for label, key, colour in CHART_RANGES:
+        points = [
+            (
+                x0 + ((kg - 40) / 110) * (x1 - x0),
+                y1 - (int(by_weight[kg][key]) / max_g) * (y1 - y0),
+            )
+            for kg in weights
+        ]
+        draw.line(points, fill=colour, width=3, joint="curve")
+        end_x, end_y = points[-1]
+        draw.ellipse([end_x - 3, end_y - 3, end_x + 3, end_y + 3], fill=colour)
+        ink = INK if colour == (217, 119, 6) else MUTED
+        draw.text((end_x + 8, end_y), by_weight[150][key], font=font("bold", 11), fill=ink, anchor="lm")
+
+    # Legend along the bottom of the panel.
+    legend_x = 580
+    legend_y = 564
+    for label, _key, colour in CHART_RANGES:
+        draw.line([(legend_x, legend_y), (legend_x + 16, legend_y)], fill=colour, width=3)
+        draw.text((legend_x + 22, legend_y), label, font=font("regular", 11), fill=INK, anchor="lm")
+        legend_x += 22 + int(font("regular", 11).getlength(label)) + 18
+
+
 def save_under_limit(image: Image.Image, path: Path, fmt: str) -> None:
     quality = 84
     while True:
@@ -165,6 +227,8 @@ def make_page(page: dict) -> None:
     canvas = Image.alpha_composite(canvas, panel)
 
     draw = ImageDraw.Draw(canvas)
+    if page["id"] == "ch1":
+        draw_chart(draw)
     # Amber accent bar.
     draw.rounded_rectangle([56, 62, 132, 72], radius=5, fill=AMBER)
 

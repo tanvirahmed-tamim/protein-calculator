@@ -46,11 +46,11 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
       "datePublished": "2018-03-01",
       "claim": "Protein intake and resistance-training gains",
-      "value": "1.62 g/kg/day plateau for fat-free mass gains",
+      "value": "1.62 g/kg/day plateau for fat-free mass gains (95% CI 1.03 to 2.20); about 2.2 g/kg/day may be prudent for maximising resistance-training gains",
       "unit": "g/kg/day",
       "retrieved": "2026-12-11",
       "verified": true,
-      "notes": "Abstract read via NCBI E-utilities. The journal page returned 403, so the PubMed record was used. 49 studies, 1863 participants. Publication date 2018-03-01 confirmed by NCBI esummary (pubdate 2018 Mar; sortpubdate 2018/03/01; epub 2017-07-11)."
+      "notes": "Abstract read via NCBI E-utilities. The journal page returned 403, so the PubMed record was used. 49 studies, 1863 participants. Publication date 2018-03-01 confirmed by NCBI esummary (pubdate 2018 Mar; sortpubdate 2018/03/01; epub 2017-07-11). Full text read on PMC (PMC5867436) on 2026-12-20: break point 1.62 g/kg/day (95% CI 1.03 to 2.20) and the authors suggest ~2.2 g/kg/day may be prudent for maximising resistance-training gains in fat-free mass."
     },
     {
       "id": "mifflin-1990",

@@ -16,6 +16,7 @@ Exit code is 1 when any FAIL is found, 0 otherwise.
 from __future__ import annotations
 
 import argparse
+import csv
 import gzip
 import json
 import re
@@ -300,7 +301,11 @@ def validate_new_page_quality(
     main_text = visible_text(scope)
     total_words = count_words(main_text)
 
-    # Word range from data/pages.json.
+    # Word range from data/pages.json. The brief's word ranges exclude tables.
+    clone = BeautifulSoup(str(scope), "lxml")
+    for bad in clone.find_all(["table", "aside", "nav", "footer", "header", "script", "style", "template"]):
+        bad.decompose()
+    prose_words = count_words(norm(clone.get_text(" ", strip=True)))
     word_range = page.get("wordRange")
     if not (
         isinstance(word_range, (list, tuple))
@@ -311,14 +316,12 @@ def validate_new_page_quality(
         word_range = None
     if word_range:
         low, high = word_range
-        if not low <= total_words <= high:
-            fails.append(f"word count {total_words} is outside the brief range {low}-{high}")
+        if not low <= prose_words <= high:
+            fails.append(
+                f"word count {prose_words} excluding tables is outside the brief range {low}-{high}"
+            )
 
     # Thin content: body copy excluding tables, asides and navigation.
-    clone = BeautifulSoup(str(scope), "lxml")
-    for bad in clone.find_all(["table", "aside", "nav", "footer", "header", "script", "style", "template"]):
-        bad.decompose()
-    prose_words = count_words(norm(clone.get_text(" ", strip=True)))
     min_prose = max(NEW_PAGE_MIN_PROSE_WORDS, int((word_range[0] if word_range else 1000) / 2))
     if prose_words < min_prose:
         fails.append(
@@ -334,6 +337,40 @@ def validate_new_page_quality(
     ]
     if not data_tables:
         fails.append("new page needs at least one data table with headers and rows")
+
+    # Chart page: the CSV and visible tables must cover every whole kilogram
+    # from 40 to 150 and all five g/kg ranges.
+    if rel == "guides/protein-intake-chart-by-weight.html":
+        csv_path = root / "data" / "protein-by-weight-uk.csv"
+        if not csv_path.is_file():
+            fails.append("chart page is missing data/protein-by-weight-uk.csv")
+        else:
+            with csv_path.open(encoding="utf-8", newline="") as handle:
+                csv_rows = list(csv.DictReader(handle))
+            if len(csv_rows) != 111:
+                fails.append(f"chart CSV has {len(csv_rows)} rows (needs 111 for 40-150 kg)")
+            by_kg = {row.get("kg"): row for row in csv_rows}
+            keys = ("rni_075g", "active_120g", "training_160g", "upper_200g", "upper_220g")
+            page_rows: dict[str, list[str]] = {}
+            for tr in scope.find_all("tr"):
+                th = tr.find("th", attrs={"scope": "row"})
+                if not th:
+                    continue
+                weight = norm(th.get_text()).replace(" kg", "")
+                cells = [norm(td.get_text()).replace(" g", "") for td in tr.find_all("td")]
+                if len(cells) == 6:
+                    page_rows[weight] = cells
+            for kg in range(40, 151):
+                key = str(kg)
+                csv_row = by_kg.get(key)
+                if not csv_row:
+                    fails.append(f"chart CSV is missing {kg} kg")
+                    continue
+                expected = [csv_row.get("stones_pounds", "")] + [csv_row.get(k, "") for k in keys]
+                if page_rows.get(key) != expected:
+                    fails.append(f"chart table row for {kg} kg does not match the CSV")
+            if not any("2.2 g/kg" in norm(th.get_text()) for th in scope.find_all("th")):
+                fails.append("chart table is missing the 2.2 g/kg column")
 
     # Body links: internal contextual links and external primary-source links.
     link_scope = BeautifulSoup(str(scope), "lxml")

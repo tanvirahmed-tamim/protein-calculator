@@ -8,7 +8,7 @@ left 45 per cent calm and empty, teal #0f766e, amber #fbbf24, off-white #f8fafc
 and slate #0f172a. No text, logos, people or realistic food.
 
 Outputs (1600x900 PNG):
-    src/img/src/ch1-bg.png  chart: rising bar chart and bathroom scale
+    src/img/src/ch1-bg.png  clean grid; make_og.py draws the complete data chart
     src/img/src/ac1-bg.png  activity: five-step staircase, chair to dumbbell
     src/img/src/ca1-bg.png  calories: balance scale, weight and flame, molecule
     src/img/src/me1-bg.png  measure: kitchen scale, bowl, level spoon, shaker
@@ -71,37 +71,11 @@ def finish(image: Image.Image, name: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# IM-CH1: rising bar chart and bathroom-style weighing scale
+# IM-CH1: clean grid; the complete data chart is drawn in scripts/make_og.py
 # ---------------------------------------------------------------------------
 
 def make_ch1() -> None:
-    image, draw = base_canvas()
-    # Axis
-    thick_line(draw, [(1720, 1480), (2960, 1480)], fill=SLATE, width=16)
-    thick_line(draw, [(1720, 1480), (1720, 520)], fill=SLATE, width=16)
-    # Five rising bars
-    bars = [(1810, 1120, 2050, TEAL_LIGHT), (2110, 980, 2350, TEAL_MID),
-            (2410, 840, 2650, TEAL), (2710, 680, 2950, TEAL_DARK)]
-    for x1, top, x2, colour in bars:
-        rounded(draw, [x1, top, x2, 1470], 26, fill=colour, outline=TEAL, width=14)
-    # Amber highlight cap on the tallest bar
-    rounded(draw, [2710, 640, 2950, 720], 22, fill=AMBER, outline=TEAL, width=14)
-    # Trend line with dots
-    points = [(1930, 1040), (2230, 900), (2530, 760), (2830, 600)]
-    thick_line(draw, points, fill=AMBER, width=14)
-    for x, y in points:
-        draw.ellipse([x - 24, y - 24, x + 24, y + 24], fill=AMBER, outline=OFF_WHITE, width=8)
-
-    # Bathroom-style weighing scale, lower left of the illustration area
-    rounded(draw, [1700, 1180, 2080, 1470], 46, fill="#ffffff", outline=TEAL, width=18)
-    # Dial
-    draw.ellipse([1820, 1235, 1960, 1375], fill=TEAL_LIGHT, outline=TEAL, width=14)
-    # Needle
-    thick_line(draw, [(1890, 1305), (1935, 1265)], fill=SLATE, width=12)
-    draw.ellipse([1878, 1293, 1902, 1317], fill=SLATE)
-    # Scale feet
-    rounded(draw, [1745, 1445, 1815, 1500], 18, fill=TEAL, outline=TEAL, width=4)
-    rounded(draw, [1965, 1445, 2035, 1500], 18, fill=TEAL, outline=TEAL, width=4)
+    image, _draw = base_canvas()
     finish(image, "ch1")
 
 
