@@ -975,9 +975,71 @@ and `data/BACKLOG.md`; they are not built in this pass. The trust pages
 `/authors`, `/methodology`, `/sources` and `/editorial-policy` are still missing
 locally and remain a launch dependency.
 
+## Launch: pages made indexable (20 December 2026)
+
+On the owner's instruction, all four new pages were made indexable and added
+to the sitemap. The owner confirmed that no author name is required, so Q-01 is
+waived for these four pages; bylines and Article `author`/`reviewedBy` remain
+omitted.
+
+### Changes
+
+- `scripts/build-pages.mjs`: all four `noindex: true` flags changed to
+  `noindex: false`.
+- `data/pages.json`: the four new-page rows set to `status: "live"` with
+  `lastSubstantiveEdit: "2026-12-20"`; file `updated` date set to 2026-12-20.
+- `/protein-powder/measure-protein-powder-without-a-scoop`: removed the hidden
+  `NEEDS MEASUREMENT` and `NEEDS PHOTO` comments and reworded the method note
+  to "No brand-specific spoon weights are published here; the calculator uses
+  your own weighed spoon." No measurements, photos or brand values were
+  invented.
+- `npm.cmd run build:pages`: 21 pages built; sitemap written with **21 URLs,
+  4 with `lastmod` 2026-12-20**, 0 noindex skipped and 4 missing trust pages
+  skipped. All four new pages now have `index,follow` robots tags and canonical
+  URLs equal to their sitemap URLs.
+- `LAUNCH.md` and `data/BACKLOG.md` updated with the launch record and the
+  remaining trust-page follow-up.
+
+### Validation
+
+- `python scripts/validate.py --root dist --save reports/validator-launch.txt`:
+  **21 pages, 20 pre-existing baseline fails, 88 warnings**. All four new pages
+  have 0 FAIL. New-page warnings are 7 keyword-placement warnings: chart 2,
+  TDEE 2, calories 2, measure 1. The two powder placeholder warnings are gone.
+- `python scripts/readability.py --root dist --all --save reports/readability-launch.txt --report-only`:
+  21 pages checked, 8 pass, 13 fail, 4 missing; the four new pages pass their
+  thresholds (chart 1,250 words/Flesch 98.4, TDEE 1,266/72.4, calories
+  1,109/84.5, measure 1,134/81.5). No strict pages remain because the new pages
+  are now `live`.
+- `python scripts/tfidf_check.py --root dist --all --save reports/tfidf-launch.txt --report-only`:
+  21 pages checked; the four new pages pass with 100% keyword coverage,
+  primary density 0.10% / 0.12% / 0.28% / 0.14%, max sibling similarity 0.22 /
+  0.26 / 0.16 / 0.15. Baseline pages show 12 threshold notes.
+- `python scripts/build_sitemap.py --dry-run`: 21 URLs, 4 with lastmod, 0
+  noindex, 4 missing trust pages skipped.
+- `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
+- `python scripts/apply_pending_links.py --dry-run`: 16 total, 0 ready, 16
+  waiting (target pages not built).
+- `python scripts/check_live.py --timeout 15 --save reports/check-live-launch.txt`:
+  pre-deploy baseline 17 MATCH, 4 STALE (live host still serves the home page
+  for the four new URLs), 4 MISSING (trust pages have no local file).
+
+### Remaining follow-ups
+
+- Trust pages `/authors`, `/methodology`, `/sources` and `/editorial-policy`
+  are still missing locally; the live URLs currently return the home page as a
+  soft 404. They are skipped by the sitemap.
+- Q-01 author/reviewer names were waived by the owner; no bylines or Article
+  author/reviewer fields were added.
+- The powder page still has no owner spoon measurements or five-step photos;
+  no brand-specific gram figures or photos are published.
+- Merge/deploy is needed before the live host serves the new indexable pages;
+  run `check_live.py` after deploy.
+
 ## Open decisions and blockers
 
-- Q-01 author and reviewer names: open, blocks visible bylines.
+- Q-01 author and reviewer names: waived by the owner for the four new pages on
+  20 December 2026; no bylines or Article author/reviewer fields were added.
 - Q-02 controller and legal address: open, blocks privacy and contact details.
 - Q-04 high body weight rule: open, build behind `TODO_REVIEWER`.
 - Q-05 analytics: open, assume no.

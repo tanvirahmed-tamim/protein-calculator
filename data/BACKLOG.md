@@ -2,12 +2,13 @@
 
 Status for every row: `idea`. Do not build any of these in this pass.
 
-Note (19 December 2026, Part 3): four new pages are built on `new-pages-1` as
-`noindex,follow` drafts and wait for `LAUNCH <slug>` per page. "Measuring powder
-without a scoop" is one of them. The powder page still needs owner measurements
-(grams per level tablespoon for whey concentrate, whey isolate, plant blend and
-chocolate powder) and step photos before launch. Do not add invented gram
-figures.
+Note (20 December 2026): the four new pages on `new-pages-1` were made
+indexable on the owner's instruction and added to the sitemap. Q-01 author and
+reviewer names were waived by the owner and trust pages remain a follow-up.
+"Measuring powder without a scoop" is one of the four pages; it still has no
+owner measurements (grams per level tablespoon for whey concentrate, whey
+isolate, plant blend and chocolate powder) or step photos, so no brand-specific
+gram figures or photos are published. Do not add invented figures.
 
 Note (19 December 2026): recheck the six planned weight pages (`/protein-for/60-kg`
 and the 65, 68, 75, 80 and 90 kg equivalents) before building any of them. The

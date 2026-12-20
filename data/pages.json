@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "pages": [
     {
       "slug": "/",
@@ -368,10 +368,10 @@
         "g of protein per kg of body weight"
       ],
       "owner": "/guides/protein-intake-chart-by-weight",
-      "status": "in-progress",
+      "status": "live",
       "phase": "new-pages-1",
       "launchBatch": null,
-      "lastSubstantiveEdit": null,
+      "lastSubstantiveEdit": "2026-12-20",
       "wordRange": [
         1300,
         1700
@@ -395,10 +395,10 @@
         "what activity level am i"
       ],
       "owner": "/energy/tdee-activity-levels-explained",
-      "status": "in-progress",
+      "status": "live",
       "phase": "new-pages-1",
       "launchBatch": null,
-      "lastSubstantiveEdit": null,
+      "lastSubstantiveEdit": "2026-12-20",
       "wordRange": [
         1500,
         1900
@@ -420,10 +420,10 @@
         "how many calories in 10g protein"
       ],
       "owner": "/energy/calories-in-protein-grams",
-      "status": "in-progress",
+      "status": "live",
       "phase": "new-pages-1",
       "launchBatch": null,
-      "lastSubstantiveEdit": null,
+      "lastSubstantiveEdit": "2026-12-20",
       "wordRange": [
         1100,
         1500
@@ -443,10 +443,10 @@
         "how to measure protein powder"
       ],
       "owner": "/protein-powder/measure-protein-powder-without-a-scoop",
-      "status": "in-progress",
+      "status": "live",
       "phase": "new-pages-1",
       "launchBatch": null,
-      "lastSubstantiveEdit": null,
+      "lastSubstantiveEdit": "2026-12-20",
       "wordRange": [
         1100,
         1400
