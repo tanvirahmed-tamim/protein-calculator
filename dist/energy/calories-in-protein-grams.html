@@ -19,16 +19,16 @@
   <meta property="og:title" content="How Many Calories in 30 g of Protein? (Quick Answer)">
   <meta property="og:description" content="Protein provides 4 kcal per gram. See calories and kilojoules for common gram amounts.">
   <meta property="og:url" content="https://proteincalculator.uk/energy/calories-in-protein-grams">
-  <meta property="og:image" content="https://proteincalculator.uk/og-image.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://proteincalculator.uk/img/ca1-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="How Many Calories in 30 g of Protein? (Quick Answer)">
+  <meta property="og:image:alt" content="Balance scale with a gram weight and a flame icon showing calories in protein">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How Many Calories in 30 g of Protein? (Quick Answer)">
   <meta name="twitter:description" content="Protein provides 4 kcal per gram. See calories and kilojoules for common gram amounts.">
-  <meta name="twitter:image" content="https://proteincalculator.uk/og-image.png">
+  <meta name="twitter:image" content="https://proteincalculator.uk/img/ca1-og.jpg">
   <meta property="article:published_time" content="2026-12-19">
   <meta property="article:modified_time" content="2026-12-19">
   <meta property="article:author" content="proteincalculator.uk">
@@ -49,9 +49,10 @@
       "url": "https://proteincalculator.uk/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://proteincalculator.uk/icon-512.png",
-        "width": 512,
-        "height": 512
+        "url": "https://proteincalculator.uk/img/brand/logo.svg",
+        "width": 48,
+        "height": 48,
+        "encodingFormat": "image/svg+xml"
       },
       "image": "https://proteincalculator.uk/og-image.png",
       "email": "hello@proteincalculator.uk",
@@ -166,10 +167,18 @@
     {
       "@type": "ImageObject",
       "@id": "https://proteincalculator.uk/energy/calories-in-protein-grams#primaryimage",
-      "url": "https://proteincalculator.uk/og-image.png",
+      "url": "https://proteincalculator.uk/img/ca1-og.jpg",
       "width": 1200,
       "height": 630,
-      "caption": "How Many Calories in 30 g of Protein? (Quick Answer) | proteincalculator.uk"
+      "caption": "How many calories is 30g of protein?"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://proteincalculator.uk/energy/calories-in-protein-grams#diagram-ca2",
+      "url": "https://proteincalculator.uk/img/ca2-protein-calories.svg",
+      "width": 900,
+      "height": 480,
+      "caption": "Calories in protein from 5 g to 100 g at 4 kcal per gram, with 30 g highlighted at 120 kcal."
     },
     {
       "@type": "BreadcrumbList",
@@ -282,9 +291,14 @@
       "mainEntityOfPage": {
         "@id": "https://proteincalculator.uk/energy/calories-in-protein-grams#webpage"
       },
-      "image": {
-        "@id": "https://proteincalculator.uk/energy/calories-in-protein-grams#primaryimage"
-      },
+      "image": [
+        {
+          "@id": "https://proteincalculator.uk/energy/calories-in-protein-grams#primaryimage"
+        },
+        {
+          "@id": "https://proteincalculator.uk/energy/calories-in-protein-grams#diagram-ca2"
+        }
+      ],
       "datePublished": "2026-12-19",
       "dateModified": "2026-12-19",
       "author": {
@@ -296,7 +310,7 @@
       "inLanguage": "en-GB",
       "articleSection": "Energy",
       "keywords": "Energy, Protein, Calories",
-      "wordCount": 1116,
+      "wordCount": 1137,
       "isPartOf": {
         "@id": "https://proteincalculator.uk/#website"
       },
@@ -343,13 +357,7 @@
   <header class="site-header">
     <div class="container-page flex min-h-16 items-center justify-between gap-3">
       <a class="inline-flex min-h-11 items-center gap-2.5 " href="../" aria-label="proteincalculator.uk home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="../img/brand/logo-wordmark.svg" width="420" height="64" alt="proteincalculator.uk">
             </a>
 
       <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
@@ -458,6 +466,14 @@
         </div>
       </section>
 
+      <figure class="hero-figure not-prose mb-10">
+        <picture>
+          <source srcset="../img/ca1-og.avif" type="image/avif">
+          <source srcset="../img/ca1-og.webp" type="image/webp">
+          <img class="h-auto w-full rounded-[var(--radius-card)] border border-line" src="../img/ca1-og.jpg" width="1200" height="630" alt="Balance scale with a gram weight and a flame icon showing calories in protein" decoding="async" fetchpriority="high">
+        </picture>
+      </figure>
+
       <div class="grid gap-10 pb-16 lg:grid-cols-12">
         <article class="article-prose lg:col-span-8">
           <div class="quick-answer not-prose">
@@ -490,6 +506,11 @@
             </table>
           </div>
           <p>Each row multiplies protein grams by 4 for kcal and by 17 for kJ. The figures round to the nearest whole unit.</p>
+
+          <figure class="not-prose my-8">
+            <img class="h-auto w-full rounded-[var(--radius-card)] border border-line bg-paper" src="../img/ca2-protein-calories.svg" width="900" height="480" alt="Calories in 5 to 100 grams of protein at 4 kilocalories per gram" loading="lazy" decoding="async">
+            <figcaption class="mt-3 text-xs leading-relaxed text-muted">Calories in protein from 5 g to 100 g at 4 kcal per gram, with 30 g highlighted at 120 kcal.</figcaption>
+          </figure>
 
           <h2 id="convert">How to convert grams of protein into calories</h2>
           <p>Multiply your protein grams by 4 to get kcal. Multiply the same grams by 17 to get kJ.</p>
@@ -635,13 +656,7 @@
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
           <a class="inline-flex min-h-11 items-center gap-2.5 " href="../" aria-label="proteincalculator.uk home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="../img/brand/logo-wordmark.svg" width="420" height="64" alt="proteincalculator.uk">
             </a>
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">Free UK nutrition calculators for protein, energy, body metrics and supplements. Written for healthy adults, with sources shown and no medical claims.</p>
           <p class="mt-3 text-xs leading-relaxed text-muted">No accounts. No cookies. No analytics. Calculations run in your browser.</p>

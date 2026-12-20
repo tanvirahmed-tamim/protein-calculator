@@ -549,6 +549,21 @@ const pages = [
     kind: "article",
     noindex: true,
     script: "calc-chart.js",
+    hero: {
+      src: "/img/ch1-og.jpg",
+      alt: "Bar chart and weighing scale illustration for the protein intake by weight chart",
+      caption: "Protein intake by body weight: chart and daily targets"
+    },
+    diagrams: [
+      {
+        id: "ch2",
+        src: "/img/ch2-heat-strip.svg",
+        width: 900,
+        height: 480,
+        alt: "Grams of protein per day by body weight and grams per kilogram",
+        caption: "Daily protein grams from 50 to 120 kg across the four ranges in the table. Values match the table."
+      }
+    ],
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Guides", file: "guides.html" },
@@ -616,6 +631,21 @@ const pages = [
     kind: "article",
     noindex: true,
     script: "calc-tdee-levels.js",
+    hero: {
+      src: "/img/ac1-og.jpg",
+      alt: "Five-step staircase from a desk chair to a dumbbell showing TDEE activity levels",
+      caption: "TDEE calculator activity level explained"
+    },
+    diagrams: [
+      {
+        id: "ac2",
+        src: "/img/ac2-activity-ladder.svg",
+        width: 900,
+        height: 480,
+        alt: "Five activity levels with multipliers and calories for a 75 kg man",
+        caption: "The five activity multipliers and example TDEE values for a 75 kg man with a BMR of 1,673.75 kcal."
+      }
+    ],
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "TDEE calculator", file: "tdee-calculator.html" },
@@ -688,6 +718,21 @@ const pages = [
     kind: "article",
     noindex: true,
     script: "calc-protein-kcal.js",
+    hero: {
+      src: "/img/ca1-og.jpg",
+      alt: "Balance scale with a gram weight and a flame icon showing calories in protein",
+      caption: "How many calories is 30g of protein?"
+    },
+    diagrams: [
+      {
+        id: "ca2",
+        src: "/img/ca2-protein-calories.svg",
+        width: 900,
+        height: 480,
+        alt: "Calories in 5 to 100 grams of protein at 4 kilocalories per gram",
+        caption: "Calories in protein from 5 g to 100 g at 4 kcal per gram, with 30 g highlighted at 120 kcal."
+      }
+    ],
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calorie and protein calculator", file: "calorie-protein-calculator.html" },
@@ -755,6 +800,21 @@ const pages = [
     kind: "article",
     noindex: true,
     script: "calc-measure.js",
+    hero: {
+      src: "/img/me1-og.jpg",
+      alt: "Kitchen scale, bowl, level spoon and shaker for measuring protein powder",
+      caption: "How to measure protein powder without a scoop"
+    },
+    diagrams: [
+      {
+        id: "me2",
+        src: "/img/me2-spoon-compare.svg",
+        width: 900,
+        height: 360,
+        alt: "A level spoon and a heaped spoon of protein powder next to scales",
+        caption: "Level and heaped spoons differ. Check your own spoon on scales."
+      }
+    ],
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Protein scoop calculator", file: "protein-scoop-calculator.html" },
@@ -980,7 +1040,7 @@ const ROOT_ASSETS = new Set([
 const DATA_ASSETS = new Set(["data/protein-by-weight-uk.csv"]);
 
 function siteFileExists(sitePath) {
-  if (ROOT_ASSETS.has(sitePath) || DATA_ASSETS.has(sitePath) || sitePath.startsWith("js/")) return true;
+  if (ROOT_ASSETS.has(sitePath) || DATA_ASSETS.has(sitePath) || sitePath.startsWith("js/") || sitePath.startsWith("img/")) return true;
   return pages.some((page) => page.file === sitePath);
 }
 
@@ -990,7 +1050,7 @@ function siteFileExists(sitePath) {
 // relative to the current page so the preview server serves them.
 function relativizeLinks(html, file) {
   const dir = posix.dirname(file);
-  return html.replace(/\b(href|src|action)="([^"]*)"/g, (match, attr, value) => {
+  const rebased = html.replace(/\b(href|src|action)="([^"]*)"/g, (match, attr, value) => {
     if (!value) return match;
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return match;
     const splitAt = value.search(/[?#]/);
@@ -1015,6 +1075,19 @@ function relativizeLinks(html, file) {
     const relative = posix.relative(dir, sitePath) || sitePath;
     return `${attr}="${relative}${suffix}"`;
   });
+  return rebased.replace(/\bsrcset="([^"]*)"/g, (match, value) => {
+    const parts = value.split(",").map((part) => {
+      const trimmed = part.trim();
+      if (!trimmed) return trimmed;
+      const [url, ...descriptor] = trimmed.split(/\s+/);
+      if (!url || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url)) return trimmed;
+      const sitePath = url.startsWith("/") ? url.slice(1) : url;
+      if (!siteFileExists(sitePath)) return trimmed;
+      const relative = posix.relative(dir, sitePath) || sitePath;
+      return [relative, ...descriptor].join(" ");
+    });
+    return `srcset="${parts.join(", ")}"`;
+  });
 }
 
 const navigationItems = [
@@ -1025,13 +1098,7 @@ const navigationItems = [
 
 function logoMarkup(extraClass = "") {
   return `<a class="inline-flex min-h-11 items-center gap-2.5 ${extraClass}" href="index.html" aria-label="${BRAND} home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="/img/brand/logo-wordmark.svg" width="420" height="64" alt="${BRAND}">
             </a>`;
 }
 
@@ -1235,9 +1302,10 @@ function buildGraph(page) {
     url: `${SITE}/`,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE}/icon-512.png`,
-      width: 512,
-      height: 512
+      url: `${SITE}/img/brand/logo.svg`,
+      width: 48,
+      height: 48,
+      encodingFormat: "image/svg+xml"
     },
     image: OG_IMAGE,
     email: EMAIL,
@@ -1305,16 +1373,26 @@ function buildGraph(page) {
     webpage.mainEntity = { "@id": `${url}#app` };
   }
 
+  const primaryImageUrl = page.hero ? `${SITE}${page.hero.src}` : OG_IMAGE;
   const image = {
     "@type": "ImageObject",
     "@id": `${url}#primaryimage`,
-    url: OG_IMAGE,
+    url: primaryImageUrl,
     width: 1200,
     height: 630,
-    caption: `${page.ogTitle} | ${BRAND}`
+    caption: page.hero ? page.hero.caption : `${page.ogTitle} | ${BRAND}`
   };
 
-  const graph = [organization, website, webpage, image, breadcrumbSchema(page)];
+  const diagramNodes = (page.diagrams || []).map((diagram) => ({
+    "@type": "ImageObject",
+    "@id": `${url}#diagram-${diagram.id}`,
+    url: `${SITE}${diagram.src}`,
+    width: diagram.width,
+    height: diagram.height,
+    caption: diagram.caption
+  }));
+
+  const graph = [organization, website, webpage, image, ...diagramNodes, breadcrumbSchema(page)];
 
   if (page.appKey && pageSchema[page.appKey]) {
     graph.push(...normaliseSchema(pageSchema[page.appKey]));
@@ -1381,7 +1459,12 @@ function buildGraph(page) {
       description: page.description,
       url,
       mainEntityOfPage: { "@id": `${url}#webpage` },
-      image: { "@id": `${url}#primaryimage` },
+      image: (page.diagrams || []).length
+        ? [
+            { "@id": `${url}#primaryimage` },
+            ...page.diagrams.map((diagram) => ({ "@id": `${url}#diagram-${diagram.id}` }))
+          ]
+        : { "@id": `${url}#primaryimage` },
       datePublished: page.published,
       dateModified: page.modified || MODIFIED,
       author: { "@id": `${SITE}/#organization` },
@@ -1639,6 +1722,9 @@ function renderPage(page) {
   }
 
   const canonical = pageUrl(page);
+  const ogImage = page.hero ? `${SITE}${page.hero.src}` : OG_IMAGE;
+  const ogImageType = page.hero ? "image/jpeg" : "image/png";
+  const ogImageAlt = page.hero ? page.hero.alt : page.ogTitle;
   const isArticle = page.kind === "article";
   const ogType = isArticle ? "article" : "website";
   const robots = page.noindex
@@ -1678,16 +1764,16 @@ ${page.tags
   <meta property="og:title" content="${escapeHtml(page.ogTitle)}">
   <meta property="og:description" content="${escapeHtml(page.ogDescription)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${OG_IMAGE}">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:type" content="${ogImageType}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escapeHtml(page.ogTitle)}">
+  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(page.ogTitle)}">
   <meta name="twitter:description" content="${escapeHtml(page.ogDescription)}">
-  <meta name="twitter:image" content="${OG_IMAGE}">
+  <meta name="twitter:image" content="${ogImage}">
 ${articleMeta}  <link rel="stylesheet" href="output.css">
   <script type="application/ld+json">
 ${JSON.stringify(graph, null, 2)}

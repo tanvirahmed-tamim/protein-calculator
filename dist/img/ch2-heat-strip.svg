@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Protein per day by body weight, 50 to 120 kg</title>
+  <desc id="diagram-desc">Grams of protein per day by body weight and grams per kilogram</desc>
+  <rect width="900" height="480" rx="18" fill="#f8fafc"/>
+  <text x="48" y="46" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Daily protein by body weight (g/day)</text>
+  <text x="48" y="98" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#475569">Weight</text>
+  <text x="238" y="86" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">RNI</text>
+  <text x="238" y="102" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">0.75 g/kg</text>
+  <text x="398" y="86" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Active</text>
+  <text x="398" y="102" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">1.2 g/kg</text>
+  <text x="558" y="86" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Training</text>
+  <text x="558" y="102" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">1.6 g/kg</text>
+  <text x="718" y="86" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Upper</text>
+  <text x="718" y="102" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">2.0 g/kg</text>
+  <rect x="48" y="114" width="750" height="39" fill="#ffffff"/>
+  <text x="60" y="139" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">50 kg</text>
+  <rect x="161" y="118" width="154" height="31" rx="8" fill="#ccfbf1"/>
+  <text x="238" y="139" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">38 g</text>
+  <rect x="321" y="118" width="154" height="31" rx="8" fill="#99f6e4"/>
+  <text x="398" y="139" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">60 g</text>
+  <rect x="481" y="118" width="154" height="31" rx="8" fill="#2dd4bf"/>
+  <text x="558" y="139" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">80 g</text>
+  <rect x="641" y="118" width="154" height="31" rx="8" fill="#0f766e"/>
+  <text x="718" y="139" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">100 g</text>
+  <text x="60" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">60 kg</text>
+  <rect x="161" y="157" width="154" height="31" rx="8" fill="#ccfbf1"/>
+  <text x="238" y="178" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">45 g</text>
+  <rect x="321" y="157" width="154" height="31" rx="8" fill="#99f6e4"/>
+  <text x="398" y="178" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">72 g</text>
+  <rect x="481" y="157" width="154" height="31" rx="8" fill="#2dd4bf"/>
+  <text x="558" y="178" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">96 g</text>
+  <rect x="641" y="157" width="154" height="31" rx="8" fill="#0f766e"/>
+  <text x="718" y="178" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">120 g</text>
+  <rect x="48" y="192" width="750" height="39" fill="#ffffff"/>
+  <text x="60" y="217" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">70 kg</text>
+  <rect x="161" y="196" width="154" height="31" rx="8" fill="#ccfbf1"/>
+  <text x="238" y="217" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">53 g</text>
+  <rect x="321" y="196" width="154" height="31" rx="8" fill="#99f6e4"/>
+  <text x="398" y="217" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">84 g</text>
+  <rect x="481" y="196" width="154" height="31" rx="8" fill="#2dd4bf"/>
+  <text x="558" y="217" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">112 g</text>
+  <rect x="641" y="196" width="154" height="31" rx="8" fill="#0f766e"/>
+  <text x="718" y="217" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">140 g</text>
+  <text x="60" y="256" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">80 kg</text>
+  <rect x="161" y="235" width="154" height="31" rx="8" fill="#ccfbf1"/>
+  <text x="238" y="256" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">60 g</text>
+  <rect x="321" y="235" width="154" height="31" rx="8" fill="#99f6e4"/>
+  <text x="398" y="256" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">96 g</text>
+  <rect x="481" y="235" width="154" height="31" rx="8" fill="#2dd4bf"/>
+  <text x="558" y="256" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">128 g</text>
+  <rect x="641" y="235" width="154" height="31" rx="8" fill="#0f766e"/>
+  <text x="718" y="256" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">160 g</text>
+  <rect x="48" y="270" width="750" height="39" fill="#ffffff"/>
+  <text x="60" y="295" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">90 kg</text>
+  <rect x="161" y="274" width="154" height="31" rx="8" fill="#ccfbf1"/>
+  <text x="238" y="295" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">68 g</text>
+  <rect x="321" y="274" width="154" height="31" rx="8" fill="#99f6e4"/>
+  <text x="398" y="295" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">108 g</text>
+  <rect x="481" y="274" width="154" height="31" rx="8" fill="#2dd4bf"/>
+  <text x="558" y="295" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">144 g</text>
+  <rect x="641" y="274" width="154" height="31" rx="8" fill="#0f766e"/>
+  <text x="718" y="295" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">180 g</text>
+  <text x="60" y="334" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">100 kg</text>
+  <rect x="161" y="313" width="154" height="31" rx="8" fill="#ccfbf1"/>
+  <text x="238" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">75 g</text>
+  <rect x="321" y="313" width="154" height="31" rx="8" fill="#99f6e4"/>
+  <text x="398" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">120 g</text>
+  <rect x="481" y="313" width="154" height="31" rx="8" fill="#2dd4bf"/>
+  <text x="558" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">160 g</text>
+  <rect x="641" y="313" width="154" height="31" rx="8" fill="#0f766e"/>
+  <text x="718" y="334" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">200 g</text>
+  <rect x="48" y="348" width="750" height="39" fill="#ffffff"/>
+  <text x="60" y="373" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">110 kg</text>
+  <rect x="161" y="352" width="154" height="31" rx="8" fill="#ccfbf1"/>
+  <text x="238" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">83 g</text>
+  <rect x="321" y="352" width="154" height="31" rx="8" fill="#99f6e4"/>
+  <text x="398" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">132 g</text>
+  <rect x="481" y="352" width="154" height="31" rx="8" fill="#2dd4bf"/>
+  <text x="558" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">176 g</text>
+  <rect x="641" y="352" width="154" height="31" rx="8" fill="#0f766e"/>
+  <text x="718" y="373" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">220 g</text>
+  <text x="60" y="412" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#0f172a">120 kg</text>
+  <rect x="161" y="391" width="154" height="31" rx="8" fill="#ccfbf1"/>
+  <text x="238" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">90 g</text>
+  <rect x="321" y="391" width="154" height="31" rx="8" fill="#99f6e4"/>
+  <text x="398" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">144 g</text>
+  <rect x="481" y="391" width="154" height="31" rx="8" fill="#2dd4bf"/>
+  <text x="558" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0f172a">192 g</text>
+  <rect x="641" y="391" width="154" height="31" rx="8" fill="#0f766e"/>
+  <text x="718" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ffffff">240 g</text>
+  <rect x="48" y="114" width="750" height="312" fill="none" stroke="#e2e8f0" stroke-width="2" rx="10"/>
+  <text x="48" y="454" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Same columns and values as the page table. Values round to the nearest gram.</text>
+  <g class="brand-mark" transform="translate(838 424) scale(0.75)" aria-hidden="true">
+    <rect width="48" height="48" rx="12" fill="#0f766e"/>
+    <path d="M16 36.5V11.5" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"/>
+  </g>
+</svg>

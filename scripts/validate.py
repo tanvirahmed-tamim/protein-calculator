@@ -394,6 +394,212 @@ def validate_new_page_quality(
     for problem in readability.violations(metrics):
         fails.append(problem)
 
+    # Part 7: brand logo assets, hero <picture>, diagram figures and image schema.
+    page_path = root / rel
+    for logo_rel in ("img/brand/logo.svg", "img/brand/logo-wordmark.svg"):
+        if not (root / logo_rel).is_file():
+            fails.append(f"missing brand logo file: {logo_rel}")
+
+    hero = scope.find("figure", class_="hero-figure")
+    hero_target: Path | None = None
+    content_images = scope.find_all("img")
+    if not content_images:
+        fails.append("new page has no content images")
+    elif hero is None or not any(image is content_images[0] for image in hero.find_all("img")):
+        fails.append("first content image is not the hero figure image")
+    if hero is None:
+        fails.append("new page is missing the hero figure")
+    else:
+        picture = hero.find("picture")
+        if picture is None:
+            fails.append("hero image is not wrapped in <picture>")
+        else:
+            source_types = {
+                norm(source.get("type", "")).lower(): source
+                for source in picture.find_all("source")
+            }
+            for mime in ("image/avif", "image/webp"):
+                source = source_types.get(mime)
+                if source is None or not norm(source.get("srcset", "")):
+                    fails.append(f"hero <picture> is missing a {mime} source")
+                else:
+                    for candidate in source["srcset"].split(","):
+                        parts = candidate.strip().split()
+                        if not parts:
+                            continue
+                        target = resolve_internal(root, page_path, parts[0])
+                        if target is None or not target.is_file():
+                            fails.append(f"hero {mime} file is missing: {parts[0]}")
+        hero_img = picture.find("img") if picture else None
+        if hero_img is None:
+            fails.append("hero <picture> is missing the fallback <img>")
+        else:
+            src = norm(hero_img.get("src", ""))
+            if not src.lower().endswith((".jpg", ".jpeg")):
+                fails.append("hero fallback image must be a JPEG")
+            hero_target = resolve_internal(root, page_path, src)
+            if hero_target is None or not hero_target.is_file():
+                fails.append(f"hero fallback image file is missing: {src}")
+                hero_target = None
+            else:
+                size = hero_target.stat().st_size
+                if size > 150 * 1024:
+                    fails.append(f"hero image is {size:,} bytes (over 150 KB)")
+                dimensions = image_dimensions(hero_target)
+                if dimensions != NEW_PAGE_OG_SIZE:
+                    fails.append(
+                        f"hero image is {dimensions or 'not a readable JPEG'} "
+                        f"(needs {NEW_PAGE_OG_SIZE[0]}x{NEW_PAGE_OG_SIZE[1]})"
+                    )
+            if norm(hero_img.get("width", "")) != str(NEW_PAGE_OG_SIZE[0]) or norm(
+                hero_img.get("height", "")
+            ) != str(NEW_PAGE_OG_SIZE[1]):
+                fails.append("hero image width/height attributes must be 1200x630")
+            alt = norm(hero_img.get("alt", ""))
+            if not alt:
+                fails.append("hero image is missing alt text")
+            elif len(alt) >= 125:
+                fails.append(f"hero image alt text is {len(alt)} characters (needs under 125)")
+            if norm(hero_img.get("decoding", "")).lower() != "async":
+                fails.append("hero image must use decoding=\"async\"")
+            if norm(hero_img.get("fetchpriority", "")).lower() != "high":
+                fails.append("hero image must use fetchpriority=\"high\"")
+            if norm(hero_img.get("loading", "")).lower() == "lazy":
+                fails.append("hero image must not use lazy loading")
+
+    if hero_target is not None:
+        for attr, label in (
+            ({"property": "og:image"}, "og:image"),
+            ({"name": "twitter:image"}, "twitter:image"),
+        ):
+            meta = soup.find("meta", attrs=attr)
+            if not meta:
+                fails.append(f"missing {label} meta tag")
+                continue
+            parsed = urlparse(norm(meta.get("content", "")))
+            target = resolve_internal(root, page_path, parsed.path) if parsed.path else None
+            if target is None or target.resolve() != hero_target.resolve():
+                fails.append(f"{label} does not match the hero image file")
+
+    diagram_figures = [
+        figure
+        for figure in scope.find_all("figure")
+        if figure is not hero
+        and figure.find("img", src=re.compile(r"\.svg(?:\?|$)", re.IGNORECASE))
+    ]
+    if not diagram_figures:
+        fails.append("new page has no in-article SVG diagram figure")
+    diagram_specs: list[tuple[Path, int, int, str]] = []
+    for figure in diagram_figures:
+        diagram_img = figure.find("img")
+        src = norm(diagram_img.get("src", ""))
+        target = resolve_internal(root, page_path, src)
+        if target is None or not target.is_file():
+            fails.append(f"diagram SVG file is missing: {src}")
+            continue
+        svg_text = target.read_text(encoding="utf-8", errors="replace")
+        if 'class="brand-mark"' not in svg_text:
+            fails.append(f"diagram SVG is missing the brand logo mark: {src}")
+        width_attr = norm(diagram_img.get("width", ""))
+        height_attr = norm(diagram_img.get("height", ""))
+        if not width_attr.isdigit() or not height_attr.isdigit():
+            fails.append(f"diagram image needs numeric width/height: {src}")
+            continue
+        match = re.search(r'<svg[^>]*\bwidth="(\d+)"[^>]*\bheight="(\d+)"', svg_text)
+        if not match or (int(match.group(1)), int(match.group(2))) != (
+            int(width_attr),
+            int(height_attr),
+        ):
+            fails.append(f"diagram SVG size does not match the img width/height: {src}")
+        if not norm(diagram_img.get("alt", "")):
+            fails.append(f"diagram image is missing alt text: {src}")
+        if norm(diagram_img.get("decoding", "")).lower() != "async":
+            fails.append(f"diagram image must use decoding=\"async\": {src}")
+        if norm(diagram_img.get("loading", "")).lower() != "lazy":
+            fails.append(f"diagram image must use loading=\"lazy\": {src}")
+        figcaption = figure.find("figcaption")
+        caption = norm(figcaption.get_text(" ", strip=True)) if figcaption else ""
+        if not caption:
+            fails.append(f"diagram figure is missing a figcaption: {src}")
+        diagram_specs.append((target, int(width_attr), int(height_attr), caption))
+
+    for image in content_images:
+        if hero is not None and any(image is item for item in hero.find_all("img")):
+            continue
+        if norm(image.get("loading", "")).lower() != "lazy":
+            fails.append(f"non-hero image must use loading=\"lazy\": {image.get('src', '')}")
+        if norm(image.get("decoding", "")).lower() != "async":
+            fails.append(f"non-hero image must use decoding=\"async\": {image.get('src', '')}")
+
+    jsonld_nodes: list[dict] = []
+    for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+        raw = script.string or script.get_text()
+        try:
+            jsonld_nodes.extend(flatten_jsonld(json.loads(raw)))
+        except json.JSONDecodeError:
+            continue  # validate_file already reports unparseable JSON-LD.
+    organizations = [node for node in jsonld_nodes if "Organization" in types_of(node)]
+    if not organizations:
+        fails.append("new page JSON-LD is missing the Organization node")
+    else:
+        logo = organizations[0].get("logo")
+        if not isinstance(logo, dict) or not str(logo.get("url", "")).endswith(
+            "/img/brand/logo.svg"
+        ):
+            fails.append("Organization.logo must use /img/brand/logo.svg")
+        elif (logo.get("width"), logo.get("height")) != (48, 48):
+            fails.append("Organization.logo must declare width 48 and height 48")
+
+    image_nodes = [node for node in jsonld_nodes if "ImageObject" in types_of(node)]
+    primary_nodes = [
+        node for node in image_nodes if str(node.get("@id", "")).endswith("#primaryimage")
+    ]
+    if not primary_nodes:
+        fails.append("new page JSON-LD is missing the primary ImageObject")
+    else:
+        node = primary_nodes[0]
+        for key in ("url", "width", "height", "caption"):
+            if not node.get(key):
+                fails.append(f"primary ImageObject is missing {key}")
+        if hero_target is not None and node.get("url"):
+            parsed = urlparse(str(node["url"]))
+            target = resolve_internal(root, page_path, parsed.path) if parsed.path else None
+            if target is None or target.resolve() != hero_target.resolve():
+                fails.append("primary ImageObject url does not match the hero image")
+    for target, width, height, caption in diagram_specs:
+        matched = []
+        for node in image_nodes:
+            if not isinstance(node.get("url"), str):
+                continue
+            parsed = urlparse(node["url"])
+            resolved = resolve_internal(root, page_path, parsed.path) if parsed.path else None
+            if resolved is not None and resolved.resolve() == target.resolve():
+                matched.append(node)
+        if not matched:
+            fails.append(f"diagram ImageObject missing from JSON-LD: {target.name}")
+            continue
+        node = matched[0]
+        for key in ("caption", "width", "height"):
+            if not node.get(key):
+                fails.append(f"diagram ImageObject for {target.name} is missing {key}")
+        if node.get("width") != width or node.get("height") != height:
+            fails.append(f"diagram ImageObject size does not match img for {target.name}")
+        if norm(str(node.get("caption", ""))) != caption:
+            fails.append(f"diagram ImageObject caption does not match figcaption for {target.name}")
+
+    articles = [node for node in jsonld_nodes if "Article" in types_of(node)]
+    if not articles:
+        fails.append("new page JSON-LD is missing the Article node")
+    else:
+        refs = articles[0].get("image")
+        if isinstance(refs, dict):
+            refs = [refs]
+        ref_ids = {str(ref.get("@id")) for ref in refs or [] if isinstance(ref, dict)}
+        if not any(ref_id.endswith("#primaryimage") for ref_id in ref_ids):
+            fails.append("Article.image must reference the primary ImageObject")
+        if len(ref_ids) < 1 + len(diagram_specs):
+            fails.append("Article.image must reference the hero and every diagram ImageObject")
+
     return fails, warns
 
 

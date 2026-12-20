@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Calories in 5 to 100 grams of protein</title>
+  <desc id="diagram-desc">Calories in 5 to 100 grams of protein at 4 kilocalories per gram</desc>
+  <rect width="900" height="480" rx="18" fill="#f8fafc"/>
+  <text x="48" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Calories in 5 to 100 g of protein</text>
+  <text x="48" y="66" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">At 4 kcal per gram. The 30 g bar gives 120 kcal.</text>
+  <line x1="64" y1="384" x2="792" y2="384" stroke="#0f172a" stroke-width="2"/>
+  <rect x="70.2" y="369.4" width="24.0" height="14.6" rx="4" fill="#2dd4bf"/>
+  <text x="82.2" y="361.4" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">20</text>
+  <rect x="106.6" y="354.8" width="24.0" height="29.2" rx="4" fill="#0f766e"/>
+  <text x="118.6" y="346.8" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">40</text>
+  <text x="118.6" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">10 g</text>
+  <rect x="143.0" y="340.2" width="24.0" height="43.8" rx="4" fill="#2dd4bf"/>
+  <rect x="179.4" y="325.6" width="24.0" height="58.4" rx="4" fill="#0f766e"/>
+  <text x="191.4" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">20 g</text>
+  <rect x="215.8" y="311.0" width="24.0" height="73.0" rx="4" fill="#2dd4bf"/>
+  <rect x="252.2" y="296.4" width="24.0" height="87.6" rx="4" fill="#fbbf24"/>
+  <text x="264.2" y="288.4" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">120 kcal</text>
+  <text x="264.2" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">30 g</text>
+  <rect x="288.6" y="281.8" width="24.0" height="102.2" rx="4" fill="#2dd4bf"/>
+  <rect x="325.0" y="267.2" width="24.0" height="116.8" rx="4" fill="#0f766e"/>
+  <text x="337.0" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">40 g</text>
+  <rect x="361.4" y="252.6" width="24.0" height="131.4" rx="4" fill="#2dd4bf"/>
+  <rect x="397.8" y="238.0" width="24.0" height="146.0" rx="4" fill="#0f766e"/>
+  <text x="409.8" y="230.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">200</text>
+  <text x="409.8" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">50 g</text>
+  <rect x="434.2" y="223.4" width="24.0" height="160.6" rx="4" fill="#2dd4bf"/>
+  <rect x="470.6" y="208.8" width="24.0" height="175.2" rx="4" fill="#0f766e"/>
+  <text x="482.6" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">60 g</text>
+  <rect x="507.0" y="194.2" width="24.0" height="189.8" rx="4" fill="#2dd4bf"/>
+  <rect x="543.4" y="179.6" width="24.0" height="204.4" rx="4" fill="#0f766e"/>
+  <text x="555.4" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">70 g</text>
+  <rect x="579.8" y="165.0" width="24.0" height="219.0" rx="4" fill="#2dd4bf"/>
+  <rect x="616.2" y="150.4" width="24.0" height="233.6" rx="4" fill="#0f766e"/>
+  <text x="628.2" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">80 g</text>
+  <rect x="652.6" y="135.8" width="24.0" height="248.2" rx="4" fill="#2dd4bf"/>
+  <rect x="689.0" y="121.2" width="24.0" height="262.8" rx="4" fill="#0f766e"/>
+  <text x="701.0" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">90 g</text>
+  <rect x="725.4" y="106.6" width="24.0" height="277.4" rx="4" fill="#2dd4bf"/>
+  <rect x="761.8" y="92.0" width="24.0" height="292.0" rx="4" fill="#0f766e"/>
+  <text x="773.8" y="84.0" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">400</text>
+  <text x="773.8" y="406" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#0f172a">100 g</text>
+  <text x="64" y="432" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Protein grams x 4 = kcal. Multiply the same grams by 17 for kJ.</text>
+  <g class="brand-mark" transform="translate(838 424) scale(0.75)" aria-hidden="true">
+    <rect width="48" height="48" rx="12" fill="#0f766e"/>
+    <path d="M16 36.5V11.5" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"/>
+  </g>
+</svg>

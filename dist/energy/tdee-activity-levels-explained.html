@@ -19,16 +19,16 @@
   <meta property="og:title" content="TDEE Activity Levels Explained, with UK Job Examples">
   <meta property="og:description" content="What the five TDEE activity multipliers mean and how to choose the right one.">
   <meta property="og:url" content="https://proteincalculator.uk/energy/tdee-activity-levels-explained">
-  <meta property="og:image" content="https://proteincalculator.uk/og-image.png">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="https://proteincalculator.uk/img/ac1-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TDEE Activity Levels Explained, with UK Job Examples">
+  <meta property="og:image:alt" content="Five-step staircase from a desk chair to a dumbbell showing TDEE activity levels">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="TDEE Activity Levels Explained, with UK Job Examples">
   <meta name="twitter:description" content="What the five TDEE activity multipliers mean and how to choose the right one.">
-  <meta name="twitter:image" content="https://proteincalculator.uk/og-image.png">
+  <meta name="twitter:image" content="https://proteincalculator.uk/img/ac1-og.jpg">
   <meta property="article:published_time" content="2026-12-19">
   <meta property="article:modified_time" content="2026-12-19">
   <meta property="article:author" content="proteincalculator.uk">
@@ -49,9 +49,10 @@
       "url": "https://proteincalculator.uk/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://proteincalculator.uk/icon-512.png",
-        "width": 512,
-        "height": 512
+        "url": "https://proteincalculator.uk/img/brand/logo.svg",
+        "width": 48,
+        "height": 48,
+        "encodingFormat": "image/svg+xml"
       },
       "image": "https://proteincalculator.uk/og-image.png",
       "email": "hello@proteincalculator.uk",
@@ -166,10 +167,18 @@
     {
       "@type": "ImageObject",
       "@id": "https://proteincalculator.uk/energy/tdee-activity-levels-explained#primaryimage",
-      "url": "https://proteincalculator.uk/og-image.png",
+      "url": "https://proteincalculator.uk/img/ac1-og.jpg",
       "width": 1200,
       "height": 630,
-      "caption": "TDEE Activity Levels Explained, with UK Job Examples | proteincalculator.uk"
+      "caption": "TDEE calculator activity level explained"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://proteincalculator.uk/energy/tdee-activity-levels-explained#diagram-ac2",
+      "url": "https://proteincalculator.uk/img/ac2-activity-ladder.svg",
+      "width": 900,
+      "height": 480,
+      "caption": "The five activity multipliers and example TDEE values for a 75 kg man with a BMR of 1,673.75 kcal."
     },
     {
       "@type": "BreadcrumbList",
@@ -282,9 +291,14 @@
       "mainEntityOfPage": {
         "@id": "https://proteincalculator.uk/energy/tdee-activity-levels-explained#webpage"
       },
-      "image": {
-        "@id": "https://proteincalculator.uk/energy/tdee-activity-levels-explained#primaryimage"
-      },
+      "image": [
+        {
+          "@id": "https://proteincalculator.uk/energy/tdee-activity-levels-explained#primaryimage"
+        },
+        {
+          "@id": "https://proteincalculator.uk/energy/tdee-activity-levels-explained#diagram-ac2"
+        }
+      ],
       "datePublished": "2026-12-19",
       "dateModified": "2026-12-19",
       "author": {
@@ -296,7 +310,7 @@
       "inLanguage": "en-GB",
       "articleSection": "Energy",
       "keywords": "Energy, Calories, Activity",
-      "wordCount": 1181,
+      "wordCount": 1200,
       "isPartOf": {
         "@id": "https://proteincalculator.uk/#website"
       },
@@ -343,13 +357,7 @@
   <header class="site-header">
     <div class="container-page flex min-h-16 items-center justify-between gap-3">
       <a class="inline-flex min-h-11 items-center gap-2.5 " href="../" aria-label="proteincalculator.uk home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="../img/brand/logo-wordmark.svg" width="420" height="64" alt="proteincalculator.uk">
             </a>
 
       <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
@@ -458,6 +466,14 @@
         </div>
       </section>
 
+      <figure class="hero-figure not-prose mb-10">
+        <picture>
+          <source srcset="../img/ac1-og.avif" type="image/avif">
+          <source srcset="../img/ac1-og.webp" type="image/webp">
+          <img class="h-auto w-full rounded-[var(--radius-card)] border border-line" src="../img/ac1-og.jpg" width="1200" height="630" alt="Five-step staircase from a desk chair to a dumbbell showing TDEE activity levels" decoding="async" fetchpriority="high">
+        </picture>
+      </figure>
+
       <div class="grid gap-10 pb-16 lg:grid-cols-12">
         <article class="article-prose lg:col-span-8">
           <div class="quick-answer not-prose">
@@ -484,6 +500,11 @@
             </table>
           </div>
           <p>These multipliers are conventional estimates, not individual measurements. Use the <a href="../tdee-calculator">TDEE calculator</a> to get your own BMR and maintenance figure.</p>
+
+          <figure class="not-prose my-8">
+            <img class="h-auto w-full rounded-[var(--radius-card)] border border-line bg-paper" src="../img/ac2-activity-ladder.svg" width="900" height="480" alt="Five activity levels with multipliers and calories for a 75 kg man" loading="lazy" decoding="async">
+            <figcaption class="mt-3 text-xs leading-relaxed text-muted">The five activity multipliers and example TDEE values for a 75 kg man with a BMR of 1,673.75 kcal.</figcaption>
+          </figure>
 
           <h2 id="choose">How to determine activity level for TDEE</h2>
           <p>Start with your usual week rather than your best one. Ask what activity level am I really doing across work, travel, chores and training? Count everything that keeps you moving, then compare your answer with the examples below. A physical activity level calculator only helps when the input reflects a normal week.</p>
@@ -632,13 +653,7 @@
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
           <a class="inline-flex min-h-11 items-center gap-2.5 " href="../" aria-label="proteincalculator.uk home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="../img/brand/logo-wordmark.svg" width="420" height="64" alt="proteincalculator.uk">
             </a>
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">Free UK nutrition calculators for protein, energy, body metrics and supplements. Written for healthy adults, with sources shown and no medical claims.</p>
           <p class="mt-3 text-xs leading-relaxed text-muted">No accounts. No cookies. No analytics. Calculations run in your browser.</p>

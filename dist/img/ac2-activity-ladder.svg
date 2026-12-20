@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Five activity levels with multipliers and example TDEE</title>
+  <desc id="diagram-desc">Five activity levels with multipliers and calories for a 75 kg man</desc>
+  <rect width="900" height="480" rx="18" fill="#f8fafc"/>
+  <text x="48" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Five activity levels for a 75 kg man</text>
+  <text x="48" y="66" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#475569">BMR 1,673.75 kcal x multiplier = estimated daily TDEE</text>
+  <line x1="48" y1="388" x2="778" y2="388" stroke="#0f172a" stroke-width="3"/>
+  <rect x="48" y="336" width="146" height="52" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>
+  <rect x="50" y="336" width="142" height="8" fill="#fbbf24"/>
+  <text x="121" y="308" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">1.2</text>
+  <text x="121" y="326" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#115e59">2,009 kcal</text>
+  <text x="121" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Sedentary</text>
+  <rect x="194" y="284" width="146" height="104" fill="#ffffff" stroke="#0f766e" stroke-width="4"/>
+  <rect x="196" y="284" width="142" height="8" fill="#fbbf24"/>
+  <text x="267" y="256" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">1.375</text>
+  <text x="267" y="274" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#115e59">2,301 kcal</text>
+  <text x="267" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Light</text>
+  <rect x="340" y="232" width="146" height="156" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>
+  <rect x="342" y="232" width="142" height="8" fill="#fbbf24"/>
+  <text x="413" y="204" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">1.55</text>
+  <text x="413" y="222" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#115e59">2,594 kcal</text>
+  <text x="413" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Moderate</text>
+  <rect x="486" y="180" width="146" height="208" fill="#ffffff" stroke="#0f766e" stroke-width="4"/>
+  <rect x="488" y="180" width="142" height="8" fill="#fbbf24"/>
+  <text x="559" y="152" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">1.725</text>
+  <text x="559" y="170" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#115e59">2,887 kcal</text>
+  <text x="559" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Very active</text>
+  <rect x="632" y="128" width="146" height="260" fill="#ccfbf1" stroke="#0f766e" stroke-width="4"/>
+  <rect x="634" y="128" width="142" height="8" fill="#fbbf24"/>
+  <text x="705" y="100" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">1.9</text>
+  <text x="705" y="118" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#115e59">3,180 kcal</text>
+  <text x="705" y="412" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#0f172a">Extra active</text>
+  <text x="48" y="448" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Example values match the page table: 2,009 / 2,301 / 2,594 / 2,887 / 3,180 kcal.</text>
+  <g class="brand-mark" transform="translate(838 424) scale(0.75)" aria-hidden="true">
+    <rect width="48" height="48" rx="12" fill="#0f766e"/>
+    <path d="M16 36.5V11.5" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"/>
+  </g>
+</svg>

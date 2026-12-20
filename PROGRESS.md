@@ -663,6 +663,110 @@ still has 0 `lastmod` values.
   and 4 missing trust pages skipped.
 - `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
 
+## New pages pass: Part 7
+
+Images, brand logo and diagram pipeline for the four new pages. All four pages
+stay `noindex,follow` drafts.
+
+### Brand logo
+
+- `src/img/brand/logo.svg`: 48x48 mark matching `src/mark.svg` / the generated
+  `favicon.svg` (teal `#0f766e` rounded square, white P, amber `#fbbf24` dot).
+- `src/img/brand/logo-wordmark.svg`: 420x64 mark plus bold dark `#0f172a`
+  `proteincalculator.uk`.
+- `scripts/make_og.py` copies both to `dist/img/brand/`. The site header and
+  footer now use `logo-wordmark.svg` through `<img>` (with width, height and
+  alt), and `Organization.logo` in JSON-LD uses `/img/brand/logo.svg` at 48x48
+  with `encodingFormat: image/svg+xml`.
+
+### Backgrounds, hero/OG composites and diagrams
+
+- **Background generation note:** the brief asks for an AI image tool using the
+  four fixed prompts. No AI image tool is available in this environment, so
+  `scripts/make_backgrounds.py` draws the same briefed compositions as flat
+  vector-style art with Pillow (16:9, right-side illustration, left 45 per cent
+  calm, teal/amber/off-white/slate palette, no text, logo, people or realistic
+  food). Outputs `src/img/src/{ch1,ac1,ca1,me1}-bg.png` (1600x900), copied to
+  `dist/img/src/` by `scripts/make_og.py`. These are programmatic illustrations,
+  not AI-generated images; replace them if owner-supplied art is preferred.
+- `scripts/make_og.py` (Pillow, as allowed by the brief) composites each
+  background to 1200x630 with a semi-opaque white left panel, the page H1 in
+  bold (max three lines, auto-fit), the logo wordmark at lower left and an amber
+  accent bar. Outputs `dist/img/<id>-og.jpg`, `.webp` and `.avif`, all under
+  150 KB: ch1 51,282 / 20,204 / 14,705 B; ac1 48,404 / 17,626 / 14,900 B;
+  ca1 48,432 / 20,192 / 17,718 B; me1 50,082 / 19,952 / 14,247 B.
+- `scripts/make_diagrams.py` (standard library only) generates the four
+  in-article SVGs from page data with the logo mark small in the bottom-right
+  corner:
+  - `ch2-heat-strip.svg` (900x480): rows 50 to 120 kg from
+    `src/data/protein-by-weight-uk.csv`. **Discrepancy:** the brief says
+    "columns RNI to 2.2 g/kg", but the chart page table has four columns
+    (0.75, 1.2, 1.6 and 2.0 g/kg) and no 2.2 column, so the diagram uses the
+    same four columns as the page table and CSV.
+  - `ac2-activity-ladder.svg` (900x480): five multipliers 1.2 to 1.9 and TDEE
+    values for the 75 kg example man. Values use half-up rounding to match the
+    page table: 2,009 / 2,301 / 2,594 / 2,887 / 3,180 kcal.
+  - `ca2-protein-calories.svg` (900x480): bars for 5 to 100 g of protein at
+    4 kcal per gram, with 30 g highlighted at 120 kcal.
+  - `me2-spoon-compare.svg` (900x360): level versus heaped spoon with a
+    "weigh it" arrow to kitchen scales.
+- `package.json`: added `build:backgrounds` and `build:images`; `build` now runs
+  `build:icons`, `build:images` (OG composites and diagrams) before
+  `build:pages`, then JS and CSS.
+- `scripts/build-pages.mjs`: `relativizeLinks` now rebases `srcset` as well as
+  `href`/`src`/`action`, and `siteFileExists` accepts `img/` assets.
+
+### Page markup and schema
+
+- Each of the four fragments has a hero `<figure class="hero-figure">` after the
+  title section, wrapping `<picture>` with AVIF and WebP `<source>` elements and
+  a JPEG `<img>` fallback. The hero is the first content image, 1200x630,
+  `fetchpriority="high"`, `decoding="async"`, no lazy loading, with the brief's
+  alt text (under 125 characters).
+- Each page has one in-article diagram `<figure>` placed after its data table
+  paragraph, with the brief's alt text, `loading="lazy"`, `decoding="async"`,
+  width/height attributes and a visible `<figcaption>`.
+- Measure page `NEEDS PHOTO` comment updated to the brief's owner five-step
+  shot brief: scales, tare, adding powder, level, shaker; overhead, natural
+  light, unbranded bowl, scales display readable; never AI images. The photos
+  themselves are not present.
+- Per-page `og:image`/`twitter:image` now use the page's `/img/<id>-og.jpg`
+  hero file (existing pages keep `/og-image.png`). JSON-LD adds a per-page
+  primary `ImageObject` (url, width 1200, height 630, caption) and a diagram
+  `ImageObject` (url, width, height, caption), with `Article.image` referencing
+  the primary image and each diagram.
+- The measure page diagram figcaption was shortened to keep the page inside the
+  validator word range after adding the caption (was 1,405 words, now 1,399).
+
+### Validation
+
+- `scripts/validate.py` gained Part 7 gates for the four new pages: brand logo
+  files exist; first content image is the hero `<picture>` with AVIF and WebP
+  sources, JPEG fallback, 1200x630 attributes, size under 150 KB, alt under 125
+  characters, `decoding="async"`, `fetchpriority="high"` and no lazy loading;
+  `og:image` and `twitter:image` match the hero file; each diagram SVG exists,
+  contains the `brand-mark` logo group, matches its declared width/height, is
+  lazy and async and has alt text and a figcaption; non-hero images are lazy and
+  async; `Organization.logo`, primary and diagram `ImageObject` fields and
+  `Article.image` references are present and consistent.
+- `npm.cmd run build`: 21 pages built, 5 scripts copied, sitemap 17 URLs, 0
+  lastmod, 4 noindex drafts and 4 missing trust pages skipped. Asset check:
+  163 relative assets, 0 missing, 0 root-relative.
+- `python scripts/validate.py --root dist --save reports/validator-part7.txt`:
+  **21 pages, 20 fail(s), 88 warning(s)** (same as Part 6 baseline). New pages
+  pass with only expected warnings: chart 2, TDEE 2, calories 2, powder 3
+  (keyword warnings plus the 2 expected powder placeholders).
+- `python scripts/readability.py --root dist --all --save reports/readability-part7.txt --report-only`:
+  21 pages checked, 8 pass, 13 fail, 4 missing; strict 4 (0 fail), baseline 17
+  (13 with threshold notes). New pages: chart 1,113 words/Flesch 101.2, TDEE
+  1,168/71.6, calories 1,021/85.3, measure 1,043/82.9.
+- `python scripts/tfidf_check.py --root dist --all --save reports/tfidf-part7.txt --report-only`:
+  21 pages checked (4 strict: 0 fail, 0 warn; 17 baseline: 12 with threshold
+  notes), 4 missing.
+- `python scripts/build_sitemap.py --dry-run`: 17 URLs, 0 lastmod, 4 noindex
+  and 4 missing trust pages skipped.
+- `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
+
 ## Open decisions and blockers
 
 - Q-01 author and reviewer names: open, blocks visible bylines.
