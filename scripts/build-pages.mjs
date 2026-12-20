@@ -548,6 +548,8 @@ const pages = [
     nav: "guides",
     kind: "article",
     noindex: true,
+    schema: "part8",
+    appName: "Protein intake by weight lookup",
     script: "calc-chart.js",
     hero: {
       src: "/img/ch1-og.jpg",
@@ -569,8 +571,8 @@ const pages = [
       { name: "Guides", file: "guides.html" },
       { name: "Protein intake chart by weight" }
     ],
-    about: ["Protein intake", "Body weight", "UK dietary guidance"],
-    mentions: ["Reference Nutrient Intake", "Whey protein", "Plant protein", "Body weight"],
+    about: ["Protein", "Body weight", "Dietary reference value"],
+    mentions: ["Stone (unit)", "Kilogram"],
     keywords:
       "protein intake by weight, protein intake chart by weight, recommended protein intake by weight, g of protein per kg, UK protein chart",
     published: "2026-12-19",
@@ -630,6 +632,8 @@ const pages = [
     nav: "guides",
     kind: "article",
     noindex: true,
+    schema: "part8",
+    appName: "TDEE activity level calculator",
     script: "calc-tdee-levels.js",
     hero: {
       src: "/img/ac1-og.jpg",
@@ -651,13 +655,8 @@ const pages = [
       { name: "TDEE calculator", file: "tdee-calculator.html" },
       { name: "Activity levels" }
     ],
-    about: ["Total Daily Energy Expenditure", "Physical activity level", "Energy balance"],
-    mentions: [
-      "Basal metabolic rate",
-      "Mifflin-St Jeor equation",
-      "Non-exercise activity thermogenesis",
-      "Thermic effect of food"
-    ],
+    about: ["Total Daily Energy Expenditure", "Basal metabolic rate", "Physical activity level"],
+    mentions: ["Non-exercise activity thermogenesis", "Mifflin-St Jeor equation"],
     keywords:
       "tdee calculator activity level explained, tdee activity level multiplier, what activity level am i, tdee moderate activity",
     published: "2026-12-19",
@@ -717,6 +716,8 @@ const pages = [
     nav: "guides",
     kind: "article",
     noindex: true,
+    schema: "part8",
+    appName: "Protein calories calculator",
     script: "calc-protein-kcal.js",
     hero: {
       src: "/img/ca1-og.jpg",
@@ -738,8 +739,8 @@ const pages = [
       { name: "Calorie and protein calculator", file: "calorie-protein-calculator.html" },
       { name: "Calories in protein" }
     ],
-    about: ["Protein calories", "Energy in food", "Nutrition labels"],
-    mentions: ["Protein", "Kilocalories", "Kilojoules", "Whey protein"],
+    about: ["Protein", "Kilocalorie"],
+    mentions: ["Kilojoule", "Whey protein"],
     keywords:
       "how many calories is 30g of protein, calories in protein, 4 kcal per gram, protein powder calories",
     published: "2026-12-19",
@@ -799,6 +800,8 @@ const pages = [
     nav: "guides",
     kind: "article",
     noindex: true,
+    schema: "part8",
+    appName: "Spoon calculator for your own powder",
     script: "calc-measure.js",
     hero: {
       src: "/img/me1-og.jpg",
@@ -820,8 +823,8 @@ const pages = [
       { name: "Protein scoop calculator", file: "protein-scoop-calculator.html" },
       { name: "Measure without a scoop" }
     ],
-    about: ["Protein powder", "Food measurement", "Supplements"],
-    mentions: ["Whey protein", "Plant protein", "Kitchen scales"],
+    about: ["Protein powder", "Kitchen scales"],
+    mentions: ["Tablespoon", "Whey protein"],
     keywords:
       "how to measure protein powder without a scoop, protein powder tablespoon, protein powder grams, protein serving size",
     published: "2026-12-19",
@@ -1822,6 +1825,34 @@ for (const page of pages) {
   writeFileSync(output, html);
   written += 1;
 }
+
+// Hand the four new pages' front matter to scripts/build_schema.py, which
+// builds their JSON-LD from this plus the visible page content. The handoff
+// file is temporary and removed after the schema step.
+const schemaFrontMatter = pages
+  .filter((page) => page.schema === "part8")
+  .map((page) => ({
+    file: page.file,
+    slug: page.slug,
+    fragment: `src/pages/${page.file.replace(/\.html$/, "")}.main.html`,
+    title: page.title,
+    description: page.description,
+    published: page.published,
+    modified: page.modified,
+    section: page.section,
+    tags: page.tags,
+    keywords: page.keywords,
+    about: page.about,
+    mentions: page.mentions,
+    breadcrumb: page.breadcrumb,
+    hero: page.hero,
+    diagrams: page.diagrams,
+    appName: page.appName
+  }));
+writeFileSync(
+  resolve("dist/.schema-frontmatter.json"),
+  `${JSON.stringify({ pages: schemaFrontMatter }, null, 2)}\n`
+);
 
 for (const file of ["llms.txt", "robots.txt"]) {
   copyFileSync(resolve("src", file), resolve("dist", file));

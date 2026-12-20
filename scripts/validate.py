@@ -20,10 +20,11 @@ import gzip
 import json
 import re
 import struct
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
-from urllib.parse import unquote, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
@@ -119,6 +120,47 @@ def norm(text: str) -> str:
 
 def norm_key(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
+
+
+def visible_faq_pairs(soup: BeautifulSoup) -> list[tuple[str, str]]:
+    """Return visible FAQ (question, answer) text without the + icon."""
+    pairs: list[tuple[str, str]] = []
+    for item in soup.select("details.faq"):
+        summary = item.find("summary")
+        question = ""
+        if summary is not None:
+            clone = BeautifulSoup(str(summary), "lxml")
+            for icon in clone.select(".faq-icon"):
+                icon.decompose()
+            question = norm(clone.get_text(" ", strip=True))
+        paragraph = item.find("p")
+        answer = norm(paragraph.get_text(" ", strip=True)) if paragraph else ""
+        pairs.append((question, answer))
+    return pairs
+
+
+def load_schema_data(name: str) -> dict:
+    path = Path(__file__).resolve().parents[1] / "data" / name
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def git_date_for_fragment(fragment_rel: str) -> str:
+    repo_root = Path(__file__).resolve().parents[1]
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", fragment_rel],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    except OSError:
+        return ""
+    if result.returncode == 0:
+        lines = result.stdout.strip().splitlines()
+        if lines and re.fullmatch(r"\d{4}-\d{2}-\d{2}", lines[0]):
+            return lines[0]
+    return ""
 
 
 def visible_text(node) -> str:
@@ -599,6 +641,464 @@ def validate_new_page_quality(
             fails.append("Article.image must reference the primary ImageObject")
         if len(ref_ids) < 1 + len(diagram_specs):
             fails.append("Article.image must reference the hero and every diagram ImageObject")
+
+    # Part 8: script-generated JSON-LD @graph from front matter and visible content.
+    ld_scripts = soup.find_all("script", attrs={"type": "application/ld+json"})
+    if len(ld_scripts) != 1:
+        fails.append(f"new page must have exactly one JSON-LD script (found {len(ld_scripts)})")
+    else:
+        raw_ld = ld_scripts[0].string or ld_scripts[0].get_text()
+        try:
+            ld_data = json.loads(raw_ld)
+        except json.JSONDecodeError:
+            ld_data = None  # validate_file reports unparseable JSON-LD.
+        if ld_data is not None and not isinstance(ld_data, dict):
+            fails.append("new page JSON-LD must be a single JSON object with @context and @graph")
+        elif isinstance(ld_data, dict):
+            canonical = ""
+            for link in soup.find_all("link", href=True):
+                rels = link.get("rel") or []
+                if isinstance(rels, str):
+                    rels = rels.split()
+                if "canonical" in [str(item).lower() for item in rels]:
+                    canonical = norm(link.get("href", ""))
+                    break
+            slug = str(page.get("slug", "")).strip()
+            if slug and not slug.startswith("/"):
+                slug = "/" + slug
+            expected_url = f"{SITE}{slug}" if slug else ""
+            if canonical and expected_url and canonical != expected_url:
+                fails.append(f"canonical {canonical} does not match page row slug {expected_url}")
+            page_url = canonical or expected_url
+            if not page_url:
+                fails.append("cannot determine page URL for JSON-LD checks")
+
+            if ld_data.get("@context") != "https://schema.org":
+                fails.append("new page JSON-LD @context must be https://schema.org")
+            if set(ld_data.keys()) != {"@context", "@graph"}:
+                fails.append("new page JSON-LD must have only @context and @graph at top level")
+            graph = ld_data.get("@graph")
+            if not isinstance(graph, list) or not graph:
+                fails.append("new page JSON-LD @graph must be a non-empty list")
+            elif page_url:
+                defined: dict[str, dict] = {}
+                for node in graph:
+                    if not isinstance(node, dict):
+                        fails.append("new page @graph contains a non-object node")
+                        continue
+                    node_id = node.get("@id")
+                    if not node_id:
+                        fails.append(f"top-level @graph node is missing @id: {node.get('@type')}")
+                        continue
+                    if node_id in defined:
+                        fails.append(f"duplicate JSON-LD @id: {node_id}")
+                    defined[str(node_id)] = node
+                    if not types_of(node):
+                        fails.append(f"JSON-LD node is missing @type: {node_id}")
+
+                all_nodes = flatten_jsonld(graph)
+                for node in all_nodes:
+                    if set(node.keys()) == {"@id"}:
+                        ref = str(node["@id"])
+                        if ref.startswith(SITE) and ref not in defined:
+                            fails.append(f"unresolved @id reference: {ref}")
+                    node_types = set(types_of(node))
+                    if "HowTo" in node_types:
+                        fails.append("new page JSON-LD contains a HowTo node")
+                    for forbidden in ("aggregateRating", "review", "reviews"):
+                        if forbidden in node:
+                            fails.append(f"new page JSON-LD contains a forbidden {forbidden} property")
+
+                org_id = f"{SITE}/#organization"
+                website_id = f"{SITE}/#website"
+                required_ids = [
+                    org_id,
+                    website_id,
+                    f"{page_url}#webpage",
+                    f"{page_url}#article",
+                    f"{page_url}#breadcrumb",
+                    f"{page_url}#faq",
+                    f"{page_url}#app",
+                    f"{page_url}#primaryimage",
+                ]
+                for required_id in required_ids:
+                    if required_id not in defined:
+                        fails.append(f"new page JSON-LD is missing required @id: {required_id}")
+
+                org = defined.get(org_id)
+                if org is not None:
+                    if "Organization" not in types_of(org):
+                        fails.append("JSON-LD node #organization must be an Organization")
+                    if "sameAs" in org:
+                        fails.append("Organization must not have sameAs until real profiles exist")
+                    if not norm(str(org.get("name", ""))):
+                        fails.append("Organization.name is missing")
+                    if org.get("url") != f"{SITE}/":
+                        fails.append("Organization.url must be the site root")
+                    logo = org.get("logo")
+                    if not isinstance(logo, dict) or "ImageObject" not in types_of(logo):
+                        fails.append("Organization.logo must be an ImageObject")
+                    else:
+                        if not str(logo.get("url", "")).endswith("/img/brand/logo.svg"):
+                            fails.append("Organization.logo must use /img/brand/logo.svg")
+                        if not isinstance(logo.get("width"), int) or not isinstance(
+                            logo.get("height"), int
+                        ):
+                            fails.append("Organization.logo must declare numeric width and height")
+
+                website = defined.get(website_id)
+                if website is not None:
+                    if "WebSite" not in types_of(website):
+                        fails.append("JSON-LD node #website must be a WebSite")
+                    if website.get("publisher") != {"@id": org_id}:
+                        fails.append("WebSite.publisher must reference Organization")
+                    if website.get("inLanguage") != "en-GB":
+                        fails.append("WebSite.inLanguage must be en-GB")
+
+                webpage_id = f"{page_url}#webpage"
+                webpage = defined.get(webpage_id)
+                if webpage is not None:
+                    if "WebPage" not in types_of(webpage):
+                        fails.append("JSON-LD #webpage node must include WebPage type")
+                    if webpage.get("url") != page_url:
+                        fails.append("WebPage.url does not match the page URL")
+                    if webpage.get("inLanguage") != "en-GB":
+                        fails.append("WebPage.inLanguage must be en-GB")
+                    if webpage.get("isPartOf") != {"@id": website_id}:
+                        fails.append("WebPage.isPartOf must reference WebSite")
+                    if webpage.get("publisher") != {"@id": org_id}:
+                        fails.append("WebPage.publisher must reference Organization")
+                    if webpage.get("primaryImageOfPage") != {"@id": f"{page_url}#primaryimage"}:
+                        fails.append("WebPage.primaryImageOfPage must reference #primaryimage")
+                    if webpage.get("breadcrumb") != {"@id": f"{page_url}#breadcrumb"}:
+                        fails.append("WebPage.breadcrumb must reference #breadcrumb")
+                    if webpage.get("mainEntity") != {"@id": f"{page_url}#app"}:
+                        fails.append("WebPage.mainEntity must reference #app")
+
+                h1 = soup.find("h1")
+                visible_h1 = norm(h1.get_text(" ", strip=True)) if h1 else ""
+                meta_desc_tag = soup.find("meta", attrs={"name": "description"})
+                meta_description = norm(meta_desc_tag.get("content", "")) if meta_desc_tag else ""
+                published = ""
+                page_meta_node = soup.find(class_="page-meta")
+                if page_meta_node is not None:
+                    times = page_meta_node.find_all("time")
+                    if times:
+                        published = norm(times[0].get("datetime", ""))
+                if not visible_h1:
+                    fails.append("visible H1 is missing")
+                if not meta_description:
+                    fails.append("meta description is missing")
+
+                article_id = f"{page_url}#article"
+                article = defined.get(article_id)
+                if article is not None:
+                    if "Article" not in types_of(article):
+                        fails.append("JSON-LD #article node must be an Article")
+                    if article.get("headline") != visible_h1:
+                        fails.append("Article.headline does not equal the visible H1")
+                    if article.get("description") != meta_description:
+                        fails.append("Article.description does not equal the meta description")
+                    if published and article.get("datePublished") != published:
+                        fails.append("Article.datePublished does not equal the visible Published date")
+                    if not published:
+                        fails.append("Article.datePublished cannot be checked: visible Published date missing")
+                    fragment_rel = (
+                        f"src/pages/{rel[:-5]}.main.html"
+                        if rel.endswith(".html")
+                        else f"src/pages/{rel}.main.html"
+                    )
+                    git_modified = git_date_for_fragment(fragment_rel)
+                    schema_modified = str(article.get("dateModified", ""))
+                    if git_modified:
+                        if schema_modified != git_modified:
+                            fails.append(
+                                f"Article.dateModified {schema_modified} does not equal git date {git_modified}"
+                            )
+                    elif not re.fullmatch(r"\d{4}-\d{2}-\d{2}", schema_modified):
+                        fails.append("Article.dateModified is missing or not YYYY-MM-DD")
+                    else:
+                        warns.append("could not verify Article.dateModified against git history")
+                    if (
+                        re.fullmatch(r"\d{4}-\d{2}-\d{2}", schema_modified)
+                        and published
+                        and schema_modified < published
+                    ):
+                        fails.append("Article.dateModified is before Article.datePublished")
+                    if article.get("inLanguage") != "en-GB":
+                        fails.append("Article.inLanguage must be en-GB")
+                    if article.get("isPartOf") != {"@id": website_id}:
+                        fails.append("Article.isPartOf must reference WebSite")
+                    if article.get("publisher") != {"@id": org_id}:
+                        fails.append("Article.publisher must reference Organization")
+                    if article.get("mainEntityOfPage") != {"@id": webpage_id}:
+                        fails.append("Article.mainEntityOfPage must reference WebPage")
+                    for key in ("author", "reviewedBy"):
+                        if key in article:
+                            fails.append(f"Article must not include {key} until Q-01")
+
+                    # about/mentions: sameAs only from verified data/entities.json entries.
+                    try:
+                        entities_data = load_schema_data("entities.json")
+                    except (OSError, json.JSONDecodeError) as error:
+                        fails.append(f"cannot read data/entities.json: {error}")
+                        entities_data = {"entities": []}
+                    verified_entities: dict[str, set[str]] = {}
+                    for entity in entities_data.get("entities", []):
+                        if entity.get("verified") is not True or not entity.get("name"):
+                            continue
+                        urls: set[str] = set()
+                        if entity.get("wikipedia_url"):
+                            urls.add(str(entity["wikipedia_url"]))
+                        if entity.get("wikidata_id"):
+                            urls.add(f"https://www.wikidata.org/wiki/{entity['wikidata_id']}")
+                        verified_entities[str(entity["name"]).casefold()] = urls
+                    for field in ("about", "mentions"):
+                        values = article.get(field)
+                        if not isinstance(values, list) or not values:
+                            fails.append(f"Article.{field} must be a non-empty list")
+                            continue
+                        for item in values:
+                            if not isinstance(item, dict) or "Thing" not in types_of(item):
+                                fails.append(f"Article.{field} contains a non-Thing item")
+                                continue
+                            name = norm(str(item.get("name", "")))
+                            if not name:
+                                fails.append(f"Article.{field} Thing is missing a name")
+                                continue
+                            same_as = item.get("sameAs")
+                            allowed = verified_entities.get(name.casefold())
+                            if same_as is None:
+                                if allowed:
+                                    fails.append(
+                                        f"Article.{field} Thing {name!r} is missing verified sameAs"
+                                    )
+                                continue
+                            if isinstance(same_as, str):
+                                same_as = [same_as]
+                            if not isinstance(same_as, list) or not all(
+                                isinstance(url, str) for url in same_as
+                            ):
+                                fails.append(f"Article.{field} Thing {name!r} has invalid sameAs")
+                                continue
+                            if allowed is None:
+                                fails.append(
+                                    f"Article.{field} Thing {name!r} has sameAs but is not "
+                                    "verified in data/entities.json"
+                                )
+                            else:
+                                for url in same_as:
+                                    if url not in allowed:
+                                        fails.append(
+                                            f"Article.{field} Thing {name!r} has unverified "
+                                            f"sameAs URL: {url}"
+                                        )
+
+                    # citation: verified visible sources; dates only when verified.
+                    try:
+                        sources_data = load_schema_data("sources.json")
+                    except (OSError, json.JSONDecodeError) as error:
+                        fails.append(f"cannot read data/sources.json: {error}")
+                        sources_data = {"sources": []}
+                    sources_by_url = {
+                        str(source.get("url", "")): source
+                        for source in sources_data.get("sources", [])
+                        if source.get("url")
+                    }
+                    citations = article.get("citation")
+                    if not isinstance(citations, list) or not citations:
+                        fails.append("Article.citation must be a non-empty list")
+                    else:
+                        cited_urls: list[str] = []
+                        for citation in citations:
+                            if not isinstance(citation, dict) or "CreativeWork" not in types_of(
+                                citation
+                            ):
+                                fails.append("Article.citation item is not a CreativeWork")
+                                continue
+                            url = norm(str(citation.get("url", "")))
+                            cited_urls.append(url)
+                            if not norm(str(citation.get("name", ""))):
+                                fails.append(f"citation is missing name: {url or '(no url)'}")
+                            publisher = citation.get("publisher")
+                            if not isinstance(publisher, dict) or not norm(
+                                str(publisher.get("name", ""))
+                            ):
+                                fails.append(
+                                    f"citation is missing publisher: {url or '(no url)'}"
+                                )
+                            source = sources_by_url.get(url)
+                            if source is None:
+                                fails.append(f"citation URL is not in data/sources.json: {url}")
+                                continue
+                            if source.get("verified") is not True:
+                                fails.append(f"citation source is not verified: {source.get('id')}")
+                            if norm(str(citation.get("name", ""))) != norm(
+                                str(source.get("title", ""))
+                            ):
+                                fails.append(f"citation name does not match data/sources.json: {url}")
+                            if isinstance(publisher, dict) and norm(
+                                str(publisher.get("name", ""))
+                            ) != norm(str(source.get("publisher", ""))):
+                                fails.append(
+                                    f"citation publisher does not match data/sources.json: {url}"
+                                )
+                            verified_date = source.get("datePublished")
+                            if verified_date:
+                                if citation.get("datePublished") != verified_date:
+                                    fails.append(
+                                        "citation datePublished does not match verified source "
+                                        f"date: {url}"
+                                    )
+                            elif "datePublished" in citation:
+                                fails.append(
+                                    "citation has datePublished but source has no verified "
+                                    f"date: {url}"
+                                )
+                        sources_section_for_schema = soup.find(id="sources")
+                        visible_source_urls: list[str] = []
+                        if sources_section_for_schema is not None:
+                            for anchor in sources_section_for_schema.find_all("a", href=True):
+                                href = norm(anchor.get("href", ""))
+                                if href.startswith(("http://", "https://")):
+                                    visible_source_urls.append(href)
+                        else:
+                            for source_list in scope.find_all("ul", class_="source-list"):
+                                for anchor in source_list.find_all("a", href=True):
+                                    href = norm(anchor.get("href", ""))
+                                    if href.startswith(("http://", "https://")):
+                                        visible_source_urls.append(href)
+                        if cited_urls != visible_source_urls:
+                            fails.append(
+                                "Article.citation URLs do not match the visible sources list in order"
+                            )
+
+                    primary = defined.get(f"{page_url}#primaryimage")
+                    if primary is not None:
+                        if "ImageObject" not in types_of(primary):
+                            fails.append("#primaryimage must be an ImageObject")
+                        if not norm(str(primary.get("caption", ""))):
+                            fails.append("primary ImageObject is missing caption")
+                        if not isinstance(primary.get("width"), int) or not isinstance(
+                            primary.get("height"), int
+                        ):
+                            fails.append("primary ImageObject must declare numeric width and height")
+                    article_refs = article.get("image")
+                    if isinstance(article_refs, dict):
+                        article_refs = [article_refs]
+                    article_ref_ids = {
+                        str(ref.get("@id"))
+                        for ref in (article_refs or [])
+                        if isinstance(ref, dict) and ref.get("@id")
+                    }
+                    if f"{page_url}#primaryimage" not in article_ref_ids:
+                        fails.append("Article.image must reference #primaryimage")
+                    if len(article_ref_ids) < 1 + len(diagram_specs):
+                        fails.append("Article.image must reference the hero and every diagram ImageObject")
+                    for ref_id in article_ref_ids:
+                        if ref_id.startswith(SITE) and ref_id not in defined:
+                            fails.append(f"Article.image has unresolved @id reference: {ref_id}")
+
+                # FAQPage must equal the visible FAQ text exactly.
+                faq_node = defined.get(f"{page_url}#faq")
+                if faq_node is not None:
+                    if "FAQPage" not in types_of(faq_node):
+                        fails.append("JSON-LD #faq node must be an FAQPage")
+                    schema_pairs: list[tuple[str, str]] = []
+                    main_entity = faq_node.get("mainEntity")
+                    if not isinstance(main_entity, list):
+                        fails.append("FAQPage.mainEntity must be a list")
+                    else:
+                        for question in main_entity:
+                            if not isinstance(question, dict) or "Question" not in types_of(question):
+                                fails.append("FAQPage contains a non-Question item")
+                                continue
+                            answer_node = question.get("acceptedAnswer")
+                            if not isinstance(answer_node, dict) or "Answer" not in types_of(
+                                answer_node
+                            ):
+                                fails.append("FAQPage question is missing an Answer")
+                                answer_text = ""
+                            else:
+                                answer_text = norm(str(answer_node.get("text", "")))
+                            schema_pairs.append(
+                                (norm(str(question.get("name", ""))), answer_text)
+                            )
+                    visible_pairs = visible_faq_pairs(soup)
+                    if schema_pairs != visible_pairs:
+                        fails.append(
+                            "FAQPage question/answer text does not equal the visible FAQ text exactly"
+                        )
+
+                # BreadcrumbList must match the visible breadcrumb trail.
+                breadcrumb_node = defined.get(f"{page_url}#breadcrumb")
+                if breadcrumb_node is not None:
+                    if "BreadcrumbList" not in types_of(breadcrumb_node):
+                        fails.append("JSON-LD #breadcrumb node must be a BreadcrumbList")
+                    breadcrumb_nav = next(
+                        (
+                            nav
+                            for nav in soup.find_all("nav")
+                            if norm(nav.get("aria-label", "")).lower() == "breadcrumb"
+                        ),
+                        None,
+                    )
+                    visible_items: list[dict] = []
+                    if breadcrumb_nav is not None:
+                        ordered = breadcrumb_nav.find("ol")
+                        if ordered is not None:
+                            list_items = ordered.find_all("li", recursive=False)
+                        else:
+                            list_items = breadcrumb_nav.find_all("li", recursive=False)
+                        for li in list_items:
+                            if str(li.get("aria-hidden", "")).lower() == "true":
+                                continue
+                            anchor = li.find("a", href=True)
+                            current = li.find("span", attrs={"aria-current": "page"})
+                            if anchor is not None:
+                                name = norm(anchor.get_text(" ", strip=True))
+                                item_url = urljoin(page_url, norm(anchor.get("href", "")))
+                            elif current is not None:
+                                name = norm(current.get_text(" ", strip=True))
+                                item_url = page_url
+                            else:
+                                continue
+                            if name:
+                                visible_items.append(
+                                    {
+                                        "@type": "ListItem",
+                                        "position": len(visible_items) + 1,
+                                        "name": name,
+                                        "item": item_url,
+                                    }
+                                )
+                    if breadcrumb_node.get("itemListElement") != visible_items:
+                        fails.append("BreadcrumbList does not match the visible breadcrumb trail")
+
+                # WebApplication fields.
+                app_node = defined.get(f"{page_url}#app")
+                if app_node is not None:
+                    if "WebApplication" not in types_of(app_node):
+                        fails.append("JSON-LD #app node must be a WebApplication")
+                    if not norm(str(app_node.get("name", ""))):
+                        fails.append("WebApplication.name is missing")
+                    if app_node.get("applicationCategory") != "HealthApplication":
+                        fails.append("WebApplication.applicationCategory must be HealthApplication")
+                    if app_node.get("operatingSystem") != "Web":
+                        fails.append("WebApplication.operatingSystem must be Web")
+                    if app_node.get("isAccessibleForFree") is not True:
+                        fails.append("WebApplication.isAccessibleForFree must be true")
+                    if (
+                        app_node.get("browserRequirements")
+                        != "Live results need JavaScript. A static example works without it."
+                    ):
+                        fails.append(
+                            "WebApplication.browserRequirements must use the required wording"
+                        )
+                    if app_node.get("url") != f"{page_url}#app":
+                        fails.append("WebApplication.url must equal the page URL#app")
+                    if app_node.get("publisher") != {"@id": org_id}:
+                        fails.append("WebApplication.publisher must reference Organization")
 
     return fails, warns
 
