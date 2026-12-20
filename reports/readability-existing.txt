@@ -1,0 +1,10 @@
+Readability report for D:\Projects\Protein-Calculator\dist
+Thresholds: avg sentence <= 16 words, no sentence > 25, Flesch >= 65, passive < 8%, first sentence after H2 < 30 words
+
+guides/uk-protein-recommendations.html  [FAIL; baseline]
+  words=971 sentences=72 avg=13.49 max=36 flesch=77.1 passive=8.3%
+  longest sentences: 30w: If you have kidney disease, liver disease, a metabolic condi; 26w: Research on resistance-trained adults often lands around 1.6; 36w: Reviews and position stands commonly describe a wider range 
+  FAIL  readability: 3 sentence(s) over 25 words (longest 30): If you have kidney disease, liver disease, a metabolic condition or a history of
+  FAIL  readability: passive voice in 6 of 72 sentences (8.3%, limit under 8%)
+
+Summary: 1 page(s) checked, 0 pass, 1 fail, 0 missing; strict: 0 (0 fail); baseline: 1 (1 with threshold notes)

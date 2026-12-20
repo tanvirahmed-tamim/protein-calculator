@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "sources": [
     {
       "id": "dh-1991-drv",
@@ -18,60 +18,65 @@
       "title": "SACN Dietary Reference Values for Energy",
       "publisher": "Scientific Advisory Committee on Nutrition",
       "url": "https://www.gov.uk/government/publications/sacn-dietary-reference-values-for-energy",
-      "claim": "UK energy reference values for adults",
-      "value": "See report table 16",
-      "unit": "kcal/day",
-      "retrieved": "2026-12-11",
-      "verified": false,
-      "notes": "Landing page read: published 1 November 2011, 228-page PDF, adult values in table 16 on page 85. The PDF itself could not be read by the fetch tool."
+      "documentUrl": "https://assets.publishing.service.gov.uk/media/5a7edb37ed915d74e33f2d8f/SACN_Dietary_Reference_Values_for_Energy.pdf",
+      "claim": "UK energy reference values and definitions for BMR, PAL, TEE, NEAT and TEF",
+      "value": "Adult values in table 16; TEE = BMR x PAL; TEF usually assumed to be 10% of energy intake; 1 kcal = 4.18 kJ",
+      "unit": "kcal/day and definitions",
+      "retrieved": "2026-12-19",
+      "verified": true,
+      "notes": "Downloaded and read the 228-page PDF on 2026-12-19. Verified: BMR definition in paragraph 218 (standardised measure while awake and resting in a basal, postabsorptive state); PAL definition on page 29 and glossary page 177 (TEE/BMR; TEE = PAL x BMR); NEAT definition in paragraphs 224-226 and glossary page 177 (non-volitional activity such as fidgeting, muscle tone and posture maintenance); TEF in paragraphs 31 and 228 (ingestion, digestion, absorption and metabolism; usually assumed to be 10% of energy intake); kilocalorie glossary page 177 (1 kcal = 4.18 kJ); TEE glossary page 178. The report notes that its preferred term for spontaneous activity is SPA rather than NEAT."
     },
     {
       "id": "issn-2017",
       "title": "International Society of Sports Nutrition Position Stand: protein and exercise",
       "publisher": "Journal of the International Society of Sports Nutrition",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/",
+      "datePublished": "2017-06-20",
       "claim": "Protein intake for exercising adults",
       "value": "1.4-2.0 g/kg/day; 2.3-3.1 g/kg/day in a calorie deficit; 0.25 g/kg or 20-40 g per serving",
       "unit": "g/kg/day and g per serving",
       "retrieved": "2026-12-11",
       "verified": true,
-      "notes": "Abstract read via NCBI E-utilities. The brief listed PMID 28698222, which is Morton 2018, not ISSN. Correct ISSN protein stand is PMID 28642676. Also states servings every 3-4 hours and 700-3000 mg leucine per dose."
+      "notes": "Abstract read via NCBI E-utilities. The brief listed PMID 28698222, which is Morton 2018, not ISSN. Correct ISSN protein stand is PMID 28642676. Also states servings every 3-4 hours and 700-3000 mg leucine per dose. Publication date 2017-06-20 confirmed by NCBI esummary (epubdate and sortpubdate)."
     },
     {
       "id": "morton-2018",
       "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults",
       "publisher": "British Journal of Sports Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/",
+      "datePublished": "2018-03-01",
       "claim": "Protein intake and resistance-training gains",
-      "value": "1.62 g/kg/day plateau for fat-free mass gains",
+      "value": "1.62 g/kg/day plateau for fat-free mass gains (95% CI 1.03 to 2.20); about 2.2 g/kg/day may be prudent for maximising resistance-training gains",
       "unit": "g/kg/day",
       "retrieved": "2026-12-11",
       "verified": true,
-      "notes": "Abstract read via NCBI E-utilities. The journal page returned 403, so the PubMed record was used. 49 studies, 1863 participants."
+      "notes": "Abstract read via NCBI E-utilities. The journal page returned 403, so the PubMed record was used. 49 studies, 1863 participants. Publication date 2018-03-01 confirmed by NCBI esummary (pubdate 2018 Mar; sortpubdate 2018/03/01; epub 2017-07-11). Full text read on PMC (PMC5867436) on 2026-12-20: break point 1.62 g/kg/day (95% CI 1.03 to 2.20) and the authors suggest ~2.2 g/kg/day may be prudent for maximising resistance-training gains in fat-free mass."
     },
     {
       "id": "mifflin-1990",
       "title": "A new predictive equation for resting energy expenditure in healthy individuals",
       "publisher": "American Journal of Clinical Nutrition",
       "url": "https://pubmed.ncbi.nlm.nih.gov/2305711/",
+      "datePublished": "1990-02-01",
       "claim": "Mifflin-St Jeor resting energy expenditure equation",
       "value": "Men: 10W + 6.25H - 5A + 5; women: 10W + 6.25H - 5A - 161",
       "unit": "kcal/day",
       "retrieved": "2026-12-11",
       "verified": true,
-      "notes": "Abstract read via NCBI E-utilities. W in kg, H in cm, A in years."
+      "notes": "Abstract read via NCBI E-utilities. W in kg, H in cm, A in years. Publication date 1990-02-01 confirmed by NCBI esummary (pubdate 1990 Feb; sortpubdate 1990/02/01)."
     },
     {
       "id": "nhs-healthy-weight",
       "title": "Healthy weight",
       "publisher": "NHS",
       "url": "https://www.nhs.uk/live-well/healthy-weight/",
+      "datePublished": "2021-10-28",
       "claim": "NHS healthy weight hub",
       "value": "Hub page for adult and child weight advice",
       "unit": "",
       "retrieved": "2026-12-11",
       "verified": true,
-      "notes": "Landing page read. Links to managing weight and children's weight."
+      "notes": "Landing page read. Links to managing weight and children's weight. Publication date 2021-10-28 confirmed by the page's article:published_time meta tag (modified 2021-11-25)."
     },
     {
       "id": "nhs-bmi",
@@ -126,12 +131,13 @@
       "title": "Composition of foods integrated dataset (CoFID)",
       "publisher": "Public Health England",
       "url": "https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset-cofid",
+      "datePublished": "2015-03-25",
       "claim": "UK food composition data",
       "value": "McCance and Widdowson dataset, 2021 update",
       "unit": "",
       "retrieved": "2026-12-11",
       "verified": true,
-      "notes": "Page read. Published 25 March 2015, last updated 19 March 2021. Publisher is Public Health England, not the current Office for Health Improvement and Disparities."
+      "notes": "Page read. Published 25 March 2015, last updated 19 March 2021. Publication date 2015-03-25 also confirmed by the page's datePublished metadata. Publisher is Public Health England, not the current Office for Health Improvement and Disparities."
     },
     {
       "id": "bnf-protein",
@@ -146,16 +152,29 @@
       "notes": "Page read. Also records ACSM 1.2-2.0 g/kg/day, protein 4 kcal (17 kJ) per gram, and 20-25 g high-quality protein after exercise. Page last reviewed October 2023."
     },
     {
+      "id": "nhs-food-labels",
+      "title": "Food labels",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/",
+      "claim": "UK nutrition labels show energy in kJ and kcal, per 100 g or 100 ml and sometimes per portion or serving",
+      "value": "Back-of-pack labels must include energy in kJ and kcal; nutrition information is per 100 g or 100 ml and sometimes per portion; front-of-pack labels give energy in a serving or portion; a manufacturer's portion may differ from yours",
+      "unit": "kJ and kcal",
+      "retrieved": "2026-12-19",
+      "verified": true,
+      "notes": "Page read on 2026-12-19. The page was last reviewed 30 June 2026. Used for the glossary term serving size."
+    },
+    {
       "id": "fsa-supplements",
       "title": "Food supplements: guidance for businesses",
       "publisher": "Food Standards Agency",
       "url": "https://www.food.gov.uk/business-guidance/food-supplements",
+      "datePublished": "2018-07-02",
       "claim": "UK rules for food supplements",
       "value": "Supplements are regulated as food, not medicines",
       "unit": "",
       "retrieved": "2026-12-11",
       "verified": true,
-      "notes": "The brief URL returned 404. This is the current business guidance page. It covers definition, registration, labelling and record keeping."
+      "notes": "The brief URL returned 404. This is the current business guidance page. It covers definition, registration, labelling and record keeping. Publication date 2018-07-02 confirmed by the page's datePublished metadata."
     }
   ]
 }

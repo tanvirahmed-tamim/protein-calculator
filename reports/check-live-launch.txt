@@ -1,0 +1,109 @@
+Live check against https://proteincalculator.uk (25 pages)
+
+URL                                                LIVE   CF-CACHE     RESULT   DIFF
+------------------------------------------------------------------------------------
+https://proteincalculator.uk/                      200    DYNAMIC      MATCH   
+https://proteincalculator.uk/goal-protein-calculator 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/food-protein-calculator 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/protein-scoop-calculator 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/calorie-protein-calculator 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/tdee-calculator       200    DYNAMIC      MATCH   
+https://proteincalculator.uk/bmi-calculator        200    DYNAMIC      MATCH   
+https://proteincalculator.uk/calculators           200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides                200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides/uk-protein-recommendations 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides/protein-per-meal 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides/bmi-limitations 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/about                 200    DYNAMIC      MATCH   
+https://proteincalculator.uk/authors               200    DYNAMIC      MISSING  local file missing: dist/authors.html
+https://proteincalculator.uk/methodology           200    DYNAMIC      MISSING  local file missing: dist/methodology.html
+https://proteincalculator.uk/sources               200    DYNAMIC      MISSING  local file missing: dist/sources.html
+https://proteincalculator.uk/editorial-policy      200    DYNAMIC      MISSING  local file missing: dist/editorial-policy.html
+https://proteincalculator.uk/contact               200    DYNAMIC      MATCH   
+https://proteincalculator.uk/privacy               200    DYNAMIC      MATCH   
+https://proteincalculator.uk/disclaimer            200    DYNAMIC      MATCH   
+https://proteincalculator.uk/glossary              200    DYNAMIC      MATCH   
+https://proteincalculator.uk/guides/protein-intake-chart-by-weight 200    DYNAMIC      STALE    title, description, canonical, h1
+https://proteincalculator.uk/energy/tdee-activity-levels-explained 200    DYNAMIC      STALE    title, description, canonical, h1
+https://proteincalculator.uk/energy/calories-in-protein-grams 200    DYNAMIC      STALE    title, description, canonical, h1
+https://proteincalculator.uk/protein-powder/measure-protein-powder-without-a-scoop 200    DYNAMIC      STALE    title, description, canonical, h1
+
+Summary: 17 MATCH, 4 STALE, 4 MISSING
+
+Details
+
+https://proteincalculator.uk/authors
+  local file missing: dist/authors.html; live HTTP 200
+
+https://proteincalculator.uk/methodology
+  local file missing: dist/methodology.html; live HTTP 200
+
+https://proteincalculator.uk/sources
+  local file missing: dist/sources.html; live HTTP 200
+
+https://proteincalculator.uk/editorial-policy
+  local file missing: dist/editorial-policy.html; live HTTP 200
+
+https://proteincalculator.uk/guides/protein-intake-chart-by-weight  [STALE]
+  final url: https://proteincalculator.uk/guides/protein-intake-chart-by-weight
+  cf-cache-status: DYNAMIC
+  title:
+    local: 'Protein Intake Chart by Weight (kg and Stone) | UK'
+    live : 'Free Protein Calculator UK | How Much Protein Do You Need?'
+  description:
+    local: 'Find your daily protein by body weight in kg or stone. See the UK reference intake and higher ranges for training, from 40 to 150 kg.'
+    live : 'Free protein calculator UK: get a daily protein target in kg or st/lb, compare it with the UK RNI. No sign-up, no account.'
+  canonical:
+    local: 'https://proteincalculator.uk/guides/protein-intake-chart-by-weight'
+    live : 'https://proteincalculator.uk/'
+  h1:
+    local: 'Protein intake by weight: chart and daily targets'
+    live : 'How much protein do you need each day?'
+
+https://proteincalculator.uk/energy/tdee-activity-levels-explained  [STALE]
+  final url: https://proteincalculator.uk/energy/tdee-activity-levels-explained
+  cf-cache-status: DYNAMIC
+  title:
+    local: 'TDEE Activity Levels Explained, with UK Job Examples'
+    live : 'Free Protein Calculator UK | How Much Protein Do You Need?'
+  description:
+    local: 'Not sure which TDEE activity level to pick? See what sedentary, light, moderate and very active mean, with UK job examples.'
+    live : 'Free protein calculator UK: get a daily protein target in kg or st/lb, compare it with the UK RNI. No sign-up, no account.'
+  canonical:
+    local: 'https://proteincalculator.uk/energy/tdee-activity-levels-explained'
+    live : 'https://proteincalculator.uk/'
+  h1:
+    local: 'TDEE calculator activity level explained'
+    live : 'How much protein do you need each day?'
+
+https://proteincalculator.uk/energy/calories-in-protein-grams  [STALE]
+  final url: https://proteincalculator.uk/energy/calories-in-protein-grams
+  cf-cache-status: DYNAMIC
+  title:
+    local: 'How Many Calories in 30 g of Protein? (Quick Answer)'
+    live : 'Free Protein Calculator UK | How Much Protein Do You Need?'
+  description:
+    local: '30 g of protein is 120 calories (4 kcal per gram). See tables for 10 to 100 g, protein powder, and why real foods have more.'
+    live : 'Free protein calculator UK: get a daily protein target in kg or st/lb, compare it with the UK RNI. No sign-up, no account.'
+  canonical:
+    local: 'https://proteincalculator.uk/energy/calories-in-protein-grams'
+    live : 'https://proteincalculator.uk/'
+  h1:
+    local: 'How many calories is 30g of protein?'
+    live : 'How much protein do you need each day?'
+
+https://proteincalculator.uk/protein-powder/measure-protein-powder-without-a-scoop  [STALE]
+  final url: https://proteincalculator.uk/protein-powder/measure-protein-powder-without-a-scoop
+  cf-cache-status: DYNAMIC
+  title:
+    local: 'How to Measure Protein Powder Without a Scoop'
+    live : 'Free Protein Calculator UK | How Much Protein Do You Need?'
+  description:
+    local: 'No scoop? Weigh your protein powder on kitchen scales. See why a tablespoon is a poor guide and how to find your serving.'
+    live : 'Free protein calculator UK: get a daily protein target in kg or st/lb, compare it with the UK RNI. No sign-up, no account.'
+  canonical:
+    local: 'https://proteincalculator.uk/protein-powder/measure-protein-powder-without-a-scoop'
+    live : 'https://proteincalculator.uk/'
+  h1:
+    local: 'How to measure protein powder without a scoop'
+    live : 'How much protein do you need each day?'

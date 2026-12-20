@@ -42,9 +42,10 @@
       "url": "https://proteincalculator.uk/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://proteincalculator.uk/icon-512.png",
-        "width": 512,
-        "height": 512
+        "url": "https://proteincalculator.uk/img/brand/logo.svg",
+        "width": 48,
+        "height": 48,
+        "encodingFormat": "image/svg+xml"
       },
       "image": "https://proteincalculator.uk/og-image.png",
       "email": "hello@proteincalculator.uk",
@@ -91,7 +92,7 @@
       },
       "inLanguage": "en-GB",
       "datePublished": "2026-11-01",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-19",
       "author": {
         "@id": "https://proteincalculator.uk/#organization"
       },
@@ -256,13 +257,7 @@
   <header class="site-header">
     <div class="container-page flex min-h-16 items-center justify-between gap-3">
       <a class="inline-flex min-h-11 items-center gap-2.5 " href="./" aria-label="proteincalculator.uk home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="img/brand/logo-wordmark.svg" width="420" height="64" alt="proteincalculator.uk">
             </a>
 
       <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
@@ -372,7 +367,7 @@
         <div class="quick-answer">
           <p class="quick-answer-label" id="quick-answer-heading">Quick answer</p>
           <p class="quick-answer-text">TDEE is an estimate of the calories you burn in a day. It combines your resting energy needs with the energy used by movement, exercise and digestion. A common starting point is a 300 to 500 kcal daily deficit for fat loss, or a 200 to 300 kcal surplus for gradual weight gain. Treat the number as a starting estimate and adjust it using your own weight trend over two to four weeks.</p>
-          <p class="mt-3 text-xs text-muted">Last updated <time datetime="2026-12-11">11 December 2026</time>. Educational estimate, not medical advice.</p>
+          <p class="mt-3 text-xs text-muted">Last updated <time datetime="2026-12-19">19 December 2026</time>. Educational estimate, not medical advice.</p>
         </div>
       </section>
 
@@ -548,6 +543,7 @@
             </tbody>
           </table>
         </div>
+        <p class="mt-4 text-sm leading-relaxed text-muted">Not sure which level fits your week? <a class="prose-link" href="energy/tdee-activity-levels-explained">See activity levels explained with UK job examples</a>.</p>
       </section>
 
       <section aria-labelledby="method-heading" class="border-t border-line py-12">
@@ -629,7 +625,7 @@
           <li><a class="prose-link" href="https://www.gov.uk/government/publications/sacn-dietary-reference-values-for-energy" rel="noopener">GOV.UK: SACN dietary reference values</a></li>
           <li><a class="prose-link" href="https://www.nhs.uk/live-well/healthy-weight/" rel="noopener">NHS: healthy weight</a></li>
         </ul>
-        <p class="mt-4 text-xs text-muted">Last updated <time datetime="2026-12-11">11 December 2026</time>.</p>
+        <p class="mt-4 text-xs text-muted">Last updated <time datetime="2026-12-19">19 December 2026</time>.</p>
       </section>
     </div>
   </main>
@@ -639,13 +635,7 @@
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
           <a class="inline-flex min-h-11 items-center gap-2.5 " href="./" aria-label="proteincalculator.uk home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="img/brand/logo-wordmark.svg" width="420" height="64" alt="proteincalculator.uk">
             </a>
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">Free UK nutrition calculators for protein, energy, body metrics and supplements. Written for healthy adults, with sources shown and no medical claims.</p>
           <p class="mt-3 text-xs leading-relaxed text-muted">No accounts. No cookies. No analytics. Calculations run in your browser.</p>
@@ -690,5 +680,6 @@
   </footer>
 
   <script src="js/calculators.js" defer></script>
+  
 </body>
 </html>

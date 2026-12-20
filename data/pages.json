@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-20",
   "pages": [
     {
       "slug": "/",
@@ -22,7 +22,8 @@
       "owner": "/",
       "status": "draft",
       "launchBatch": 1,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/goal-protein-calculator",
@@ -53,7 +54,8 @@
       "owner": "/goal-protein-calculator",
       "status": "draft",
       "launchBatch": 1,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/food-protein-calculator",
@@ -73,7 +75,8 @@
       "owner": "/food-protein-calculator",
       "status": "draft",
       "launchBatch": 1,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/protein-scoop-calculator",
@@ -97,7 +100,8 @@
       "owner": "/protein-scoop-calculator",
       "status": "draft",
       "launchBatch": 1,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/calorie-protein-calculator",
@@ -118,7 +122,8 @@
       "owner": "/calorie-protein-calculator",
       "status": "draft",
       "launchBatch": 1,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/tdee-calculator",
@@ -139,7 +144,8 @@
       "owner": "/tdee-calculator",
       "status": "draft",
       "launchBatch": 1,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/bmi-calculator",
@@ -161,7 +167,8 @@
       "owner": "/bmi-calculator",
       "status": "draft",
       "launchBatch": 1,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/calculators",
@@ -172,7 +179,8 @@
       "owner": "/calculators",
       "status": "draft",
       "launchBatch": 1,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/guides",
@@ -183,7 +191,8 @@
       "owner": "/guides",
       "status": "draft",
       "launchBatch": 2,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/guides/uk-protein-recommendations",
@@ -200,7 +209,8 @@
       "owner": "/guides/uk-protein-recommendations",
       "status": "draft",
       "launchBatch": 2,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/guides/protein-per-meal",
@@ -215,7 +225,8 @@
       "owner": "/guides/protein-per-meal",
       "status": "draft",
       "launchBatch": 2,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/guides/bmi-limitations",
@@ -232,7 +243,8 @@
       "owner": "/guides/bmi-limitations",
       "status": "draft",
       "launchBatch": 2,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/about",
@@ -243,7 +255,8 @@
       "owner": "/about",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/authors",
@@ -254,7 +267,8 @@
       "owner": "/authors",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "trust-pending"
     },
     {
       "slug": "/methodology",
@@ -265,7 +279,8 @@
       "owner": "/methodology",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "trust-pending"
     },
     {
       "slug": "/sources",
@@ -276,7 +291,8 @@
       "owner": "/sources",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "trust-pending"
     },
     {
       "slug": "/editorial-policy",
@@ -287,7 +303,8 @@
       "owner": "/editorial-policy",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "trust-pending"
     },
     {
       "slug": "/contact",
@@ -298,7 +315,8 @@
       "owner": "/contact",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/privacy",
@@ -309,7 +327,8 @@
       "owner": "/privacy",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/disclaimer",
@@ -320,7 +339,8 @@
       "owner": "/disclaimer",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
     },
     {
       "slug": "/glossary",
@@ -331,7 +351,106 @@
       "owner": "/glossary",
       "status": "draft",
       "launchBatch": 3,
-      "lastSubstantiveEdit": null
+      "lastSubstantiveEdit": null,
+      "phase": "live"
+    },
+    {
+      "slug": "/guides/protein-intake-chart-by-weight",
+      "file": "guides/protein-intake-chart-by-weight.html",
+      "type": "guide",
+      "primaryKeyword": "protein intake by weight",
+      "ownedKeywords": [
+        "protein intake chart by weight",
+        "protein intake by body weight",
+        "recommended protein intake by weight",
+        "daily protein intake by weight",
+        "protein requirement by body weight",
+        "g of protein per kg of body weight"
+      ],
+      "owner": "/guides/protein-intake-chart-by-weight",
+      "status": "live",
+      "phase": "new-pages-1",
+      "launchBatch": null,
+      "lastSubstantiveEdit": "2026-12-20",
+      "wordRange": [
+        1300,
+        1700
+      ]
+    },
+    {
+      "slug": "/energy/tdee-activity-levels-explained",
+      "file": "energy/tdee-activity-levels-explained.html",
+      "type": "guide",
+      "primaryKeyword": "tdee calculator activity level explained",
+      "ownedKeywords": [
+        "how to determine activity level for tdee",
+        "activity level for tdee",
+        "tdee activity level multiplier",
+        "what counts as light exercise",
+        "tdee moderate activity",
+        "very active tdee",
+        "sedentary lifestyle tdee",
+        "do you add exercise calories to tdee",
+        "physical activity level calculator",
+        "what activity level am i"
+      ],
+      "owner": "/energy/tdee-activity-levels-explained",
+      "status": "live",
+      "phase": "new-pages-1",
+      "launchBatch": null,
+      "lastSubstantiveEdit": "2026-12-20",
+      "wordRange": [
+        1500,
+        1900
+      ]
+    },
+    {
+      "slug": "/energy/calories-in-protein-grams",
+      "file": "energy/calories-in-protein-grams.html",
+      "type": "guide",
+      "primaryKeyword": "how many calories is 30g of protein",
+      "ownedKeywords": [
+        "how many calories in each gram of protein",
+        "how many calories in 30g of protein powder",
+        "how many calories in 30g of whey protein",
+        "how to convert grams of protein into calories",
+        "what does 30g of protein look like",
+        "how many calories is 20 grams of protein",
+        "how many calories is 50g of protein",
+        "how many calories in 10g protein"
+      ],
+      "owner": "/energy/calories-in-protein-grams",
+      "status": "live",
+      "phase": "new-pages-1",
+      "launchBatch": null,
+      "lastSubstantiveEdit": "2026-12-20",
+      "wordRange": [
+        1100,
+        1500
+      ]
+    },
+    {
+      "slug": "/protein-powder/measure-protein-powder-without-a-scoop",
+      "file": "protein-powder/measure-protein-powder-without-a-scoop.html",
+      "type": "guide",
+      "primaryKeyword": "how to measure protein powder without a scoop",
+      "ownedKeywords": [
+        "how many tablespoons in a scoop of protein powder",
+        "how to measure 30g protein powder",
+        "can i use a tablespoon instead of a protein powder scoop",
+        "how many cups is a scoop of protein powder",
+        "measure protein powder with kitchen scales",
+        "how to measure protein powder"
+      ],
+      "owner": "/protein-powder/measure-protein-powder-without-a-scoop",
+      "status": "live",
+      "phase": "new-pages-1",
+      "launchBatch": null,
+      "lastSubstantiveEdit": "2026-12-20",
+      "wordRange": [
+        1100,
+        1400
+      ]
     }
   ]
 }

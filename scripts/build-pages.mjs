@@ -9,6 +9,26 @@ const MODIFIED = "2026-12-11";
 const UPDATED_LABEL = "11 December 2026";
 const OG_IMAGE = `${SITE}/og-image.png`;
 
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+];
+
+function formatDateLabel(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${day} ${MONTH_NAMES[month - 1]} ${year}`;
+}
+
 const calculators = [
   {
     slug: "",
@@ -98,6 +118,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "index",
+    modified: "2026-12-19",
     breadcrumb: [{ name: "Home" }],
     about: ["Daily protein intake", "Reference Nutrient Intake", "Protein requirements"],
     mentions: ["Muscle protein synthesis", "Body weight", "Physical activity"],
@@ -124,6 +145,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "goal-protein-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -154,6 +176,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "food-protein-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -184,6 +207,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "calorie-protein-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -214,6 +238,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "tdee-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -274,6 +299,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "protein-scoop-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -409,6 +435,7 @@ const pages = [
     keywords:
       "protein UK diet, how much protein, protein RNI, protein foods UK, plant protein",
     published: "2026-11-18",
+    modified: "2026-12-19",
     section: "Protein",
     tags: ["Protein", "UK diet", "Healthy eating"],
     quickAnswer:
@@ -489,6 +516,7 @@ const pages = [
     keywords:
       "protein per meal, protein timing, high protein breakfast UK, protein meal ideas",
     published: "2026-11-27",
+    modified: "2026-12-19",
     section: "Meal planning",
     tags: ["Protein", "Meals", "Muscle"],
     quickAnswer:
@@ -505,6 +533,342 @@ const pages = [
       {
         q: "What is a high-protein breakfast in the UK?",
         a: "Two or three eggs on toast, Greek yoghurt with oats and seeds, or a bowl of porridge made with milk and topped with nuts are simple options. Each can provide roughly 20 g of protein."
+      }
+    ]
+  },
+  {
+    file: "guides/protein-intake-chart-by-weight.html",
+    slug: "guides/protein-intake-chart-by-weight",
+    title: "Protein Intake Chart by Weight (kg and Stone) | UK",
+    description:
+      "Find your daily protein by body weight in kg or stone. See the UK reference intake and higher ranges for training, from 40 to 150 kg.",
+    ogTitle: "Protein Intake Chart by Weight (kg and Stone) | UK",
+    ogDescription:
+      "Daily protein targets by body weight in kilograms and stones, with five g/kg ranges.",
+    nav: "guides",
+    kind: "article",
+    noindex: false,
+    schema: "part8",
+    appName: "Protein intake by weight lookup",
+    script: "calc-chart.js",
+    hero: {
+      src: "/img/ch1-og.jpg",
+      alt: "Line chart of daily protein targets from 40 to 150 kg across five g/kg ranges",
+      caption: "Protein intake by body weight: chart and daily targets"
+    },
+    diagrams: [
+      {
+        id: "ch2",
+        src: "/img/ch2-heat-strip.svg",
+        width: 900,
+        height: 900,
+        alt: "Full chart of daily protein grams from 40 to 150 kg across five g/kg ranges",
+        caption: "The full chart: 40 to 150 kg in 5 kg steps across all five ranges. Values match the table and CSV."
+      }
+    ],
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Guides", file: "guides.html" },
+      { name: "Protein intake chart by weight" }
+    ],
+    about: ["Protein", "Body weight", "Dietary reference value"],
+    mentions: ["Stone (unit)", "Kilogram"],
+    keywords:
+      "protein intake by weight, protein intake chart by weight, recommended protein intake by weight, g of protein per kg, UK protein chart",
+    published: "2026-12-19",
+    modified: "2026-12-19",
+    section: "Protein",
+    tags: ["Protein", "UK diet", "Body weight"],
+    quickAnswer:
+      "This protein intake by weight chart shows daily grams for adults from 40 to 150 kg. Five ranges cover the UK RNI at 0.75 g/kg, an active level at 1.2 g/kg, a training level at 1.6 g/kg and upper levels at 2.0 and 2.2 g/kg. Pick the range that fits your week, then multiply it by your weight.",
+    faqs: [
+      {
+        q: "How much protein should I eat by weight?",
+        a: "Multiply your body weight in kilograms by the g/kg figure you choose. For example, 0.75 g/kg gives 60 g at 80 kg, and 1.6 g/kg gives 128 g."
+      },
+      {
+        q: "What is the recommended protein intake by weight for adults?",
+        a: "The UK RNI is 0.75 g per kg per day. Active adults often use 1.2 to 2.2 g/kg. The chart shows five ranges from 0.75 to 2.2 g/kg."
+      },
+      {
+        q: "Why does the protein intake chart by weight stop at 150 kg?",
+        a: "The chart covers 40 to 150 kg to keep the table useful for most adults. For a higher weight, multiply your weight in kilograms by the g/kg figure."
+      },
+      {
+        q: "How many grams is 1 g, 2 g and 3 g protein per kg?",
+        a: "At 1 g/kg, a 75 kg adult gets 75 g. At 2 g/kg it is 150 g, and at 3 g/kg it is 225 g."
+      },
+      {
+        q: "How much protein if I weigh 100 kg?",
+        a: "At 100 kg, 0.75 g/kg gives 75 g and 1.2 g/kg gives 120 g. Higher ranges give 160 g at 1.6 g/kg, 200 g at 2.0 g/kg and 220 g at 2.2 g/kg."
+      },
+      {
+        q: "Does the chart apply to women and men?",
+        a: "Yes. The g/kg approach works for both. The UK RNI is 56 g a day for men and 45 g for women."
+      },
+      {
+        q: "Should I use body weight or lean body mass?",
+        a: "The chart uses total body weight because it is simple to measure. People with a very high or very low body fat level may want advice from a dietitian."
+      },
+      {
+        q: "What if I train with weights or want to lose fat?",
+        a: "Training and a calorie deficit raise protein needs for many people. The 1.6 to 2.2 g/kg columns give a practical starting point, and a dietitian can tailor it."
+      },
+      {
+        q: "How much protein for a 6 ft man?",
+        a: "Height does not set protein needs. Body weight does. A 6 ft man who weighs 80 kg would use the 80 kg row, whatever his height."
+      }
+    ]
+  },
+  {
+    file: "energy/tdee-activity-levels-explained.html",
+    slug: "energy/tdee-activity-levels-explained",
+    title: "TDEE Activity Levels Explained, with UK Job Examples",
+    description:
+      "Not sure which TDEE activity level to pick? See what sedentary, light, moderate and very active mean, with UK job examples.",
+    ogTitle: "TDEE Activity Levels Explained, with UK Job Examples",
+    ogDescription:
+      "What the five TDEE activity multipliers mean and how to choose the right one.",
+    nav: "guides",
+    kind: "article",
+    noindex: false,
+    schema: "part8",
+    appName: "TDEE activity level calculator",
+    script: "calc-tdee-levels.js",
+    hero: {
+      src: "/img/ac1-og.jpg",
+      alt: "Five-step staircase from a desk chair to a dumbbell showing TDEE activity levels",
+      caption: "TDEE calculator activity level explained"
+    },
+    diagrams: [
+      {
+        id: "ac2",
+        src: "/img/ac2-activity-ladder.svg",
+        width: 900,
+        height: 480,
+        alt: "Five activity levels with multipliers and calories for a 75 kg man",
+        caption: "The five activity multipliers and example TDEE values for a 75 kg man with a BMR of 1,673.75 kcal."
+      }
+    ],
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "TDEE calculator", file: "tdee-calculator.html" },
+      { name: "Activity levels" }
+    ],
+    about: ["Total Daily Energy Expenditure", "Basal metabolic rate", "Physical activity level"],
+    mentions: ["Non-exercise activity thermogenesis", "Mifflin-St Jeor equation"],
+    keywords:
+      "tdee calculator activity level explained, tdee activity level multiplier, what activity level am i, tdee moderate activity",
+    published: "2026-12-19",
+    modified: "2026-12-19",
+    section: "Energy",
+    tags: ["Energy", "Calories", "Activity"],
+    quickAnswer:
+      "Most TDEE calculators use five activity multipliers: 1.2 for sedentary, 1.375 for light, 1.55 for moderate, 1.725 for very active and 1.9 for extra active. Pick the level that matches a typical week. For a 35-year-old man at 75 kg and 175 cm, BMR is about 1,674 kcal and moderate TDEE is about 2,594 kcal.",
+    faqs: [
+      {
+        q: "What are the five TDEE activity multipliers?",
+        a: "The multipliers run from 1.2 for sedentary to 1.9 for extra active. Light uses 1.375, moderate 1.55 and very active 1.725. The calculator multiplies BMR by one of these numbers."
+      },
+      {
+        q: "How do I know which activity level to pick?",
+        a: "Match the level to a typical week, including work, walking, chores and training. If you sit between two levels, start with the lower one and adjust after two or three weeks."
+      },
+      {
+        q: "What counts as light exercise?",
+        a: "Light activity usually means one to three exercise sessions a week. It can include brisk walks, gentle cycling, yoga or light strength training, alongside ordinary daily movement."
+      },
+      {
+        q: "Is a desk job with gym three times a week moderate?",
+        a: "It can be. A desk job with strength training three times a week often fits the moderate level, especially if you also walk or cycle regularly."
+      },
+      {
+        q: "Should I add exercise calories to TDEE?",
+        a: "No, not when the multiplier already includes your training. Choose one method and stay consistent. Adding workouts again can overstate your daily energy needs."
+      },
+      {
+        q: "What if I work from home and rarely leave the house?",
+        a: "A working from home routine with little walking often fits the sedentary level. Add a daily walk or short workouts and your average week may move up one level."
+      },
+      {
+        q: "What counts as very active?",
+        a: "A very active level applies to people who train six or seven days a week. It also suits some people with physically demanding jobs, though individual estimates still vary."
+      },
+      {
+        q: "Can I average my activity over a week?",
+        a: "Yes. Multiply each day's TDEE by its frequency, add the results and divide by seven. A weekly average handles rest days and busy days well."
+      },
+      {
+        q: "How accurate is a physical activity level calculator?",
+        a: "It gives a planning estimate, not a measurement. Real energy needs vary with body composition, movement and routine. Track weight and energy for a few weeks and adjust."
+      }
+    ]
+  },
+  {
+    file: "energy/calories-in-protein-grams.html",
+    slug: "energy/calories-in-protein-grams",
+    title: "How Many Calories in 30 g of Protein? (Quick Answer)",
+    description:
+      "30 g of protein is 120 calories (4 kcal per gram). See tables for 10 to 100 g, protein powder, and why real foods have more.",
+    ogTitle: "How Many Calories in 30 g of Protein? (Quick Answer)",
+    ogDescription:
+      "Protein provides 4 kcal per gram. See calories and kilojoules for common gram amounts.",
+    nav: "guides",
+    kind: "article",
+    noindex: false,
+    schema: "part8",
+    appName: "Protein calories calculator",
+    script: "calc-protein-kcal.js",
+    hero: {
+      src: "/img/ca1-og.jpg",
+      alt: "Balance scale with a gram weight and a flame icon showing calories in protein",
+      caption: "How many calories is 30g of protein?"
+    },
+    diagrams: [
+      {
+        id: "ca2",
+        src: "/img/ca2-protein-calories.svg",
+        width: 900,
+        height: 480,
+        alt: "Calories in 5 to 100 grams of protein at 4 kilocalories per gram",
+        caption: "Calories in protein from 5 g to 100 g at 4 kcal per gram, with 30 g highlighted at 120 kcal."
+      }
+    ],
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Calorie and protein calculator", file: "calorie-protein-calculator.html" },
+      { name: "Calories in protein" }
+    ],
+    about: ["Protein", "Kilocalorie"],
+    mentions: ["Kilojoule", "Whey protein"],
+    keywords:
+      "how many calories is 30g of protein, calories in protein, 4 kcal per gram, protein powder calories",
+    published: "2026-12-19",
+    modified: "2026-12-19",
+    section: "Energy",
+    tags: ["Energy", "Protein", "Calories"],
+    quickAnswer:
+      "Protein provides about 4 kcal per gram, or 17 kJ per gram. So 30 g of pure protein gives about 120 kcal and 510 kJ. If you are weighing protein powder, read the label: 30 g of powder usually contains less protein and may include carbohydrate and fat.",
+    faqs: [
+      {
+        q: "How many calories are in 1 gram of protein?",
+        a: "Protein provides about 4 kcal per gram, or 17 kJ per gram. Multiply any protein gram amount by these figures to estimate its energy."
+      },
+      {
+        q: "How many calories is 30g of protein?",
+        a: "30 g of protein gives about 120 kcal, or 510 kJ. Multiply 30 by 4 for kcal and by 17 for kJ."
+      },
+      {
+        q: "Is 30 g of protein powder the same as 30 g of protein?",
+        a: "No. Powder weight includes protein, carbohydrate, fat and other ingredients. Check the label for protein per serving and total calories."
+      },
+      {
+        q: "How many calories is 20 grams of protein?",
+        a: "20 g of protein gives about 80 kcal. It also provides about 340 kJ."
+      },
+      {
+        q: "How many calories in 10g protein?",
+        a: "10 g of protein gives about 40 kcal, or 170 kJ."
+      },
+      {
+        q: "How many calories is 50g of protein?",
+        a: "50 g of protein gives about 200 kcal, or 850 kJ."
+      },
+      {
+        q: "Do protein calories count towards my daily total?",
+        a: "Yes. Protein supplies 4 kcal per gram, so it counts toward your daily calorie intake like carbohydrate and fat. Use the calorie and protein calculator to see the split."
+      },
+      {
+        q: "How do I convert protein grams on a label into calories?",
+        a: "Multiply the protein grams by 4 to estimate kcal, or by 17 to estimate kJ. The label may already show total calories per serving."
+      },
+      {
+        q: "Why do kcal and kJ give different numbers?",
+        a: "They are two units for the same energy. The British Nutrition Foundation lists protein as 4 kcal and 17 kJ per gram."
+      }
+    ]
+  },
+  {
+    file: "protein-powder/measure-protein-powder-without-a-scoop.html",
+    slug: "protein-powder/measure-protein-powder-without-a-scoop",
+    title: "How to Measure Protein Powder Without a Scoop",
+    description:
+      "No scoop? Weigh your protein powder on kitchen scales. See why a tablespoon is a poor guide and how to find your serving.",
+    ogTitle: "How to Measure Protein Powder Without a Scoop",
+    ogDescription:
+      "Calibrate a kitchen spoon with scales, then use your own grams per spoon.",
+    nav: "guides",
+    kind: "article",
+    noindex: false,
+    schema: "part8",
+    appName: "Spoon calculator for your own powder",
+    script: "calc-measure.js",
+    hero: {
+      src: "/img/me1-og.jpg",
+      alt: "Kitchen scale, bowl, level spoon and shaker for measuring protein powder",
+      caption: "How to measure protein powder without a scoop"
+    },
+    diagrams: [
+      {
+        id: "me2",
+        src: "/img/me2-spoon-compare.svg",
+        width: 900,
+        height: 360,
+        alt: "A level spoon and a heaped spoon of protein powder next to scales",
+        caption: "Level and heaped spoons differ. Check your own spoon on scales."
+      }
+    ],
+    breadcrumb: [
+      { name: "Home", file: "index.html" },
+      { name: "Protein scoop calculator", file: "protein-scoop-calculator.html" },
+      { name: "Measure without a scoop" }
+    ],
+    about: ["Protein powder", "Kitchen scales"],
+    mentions: ["Tablespoon", "Whey protein"],
+    keywords:
+      "how to measure protein powder without a scoop, protein powder tablespoon, protein powder grams, protein serving size",
+    published: "2026-12-19",
+    modified: "2026-12-19",
+    section: "Supplements",
+    tags: ["Supplements", "Protein", "Measurement"],
+    quickAnswer:
+      "To measure protein powder without a scoop, use a kitchen scale first. Put a clean container on the scale, tare it, then add powder until you reach the serving size on the label. If you have no scale, calibrate a dry spoon by weighing it once and noting the grams it holds.",
+    faqs: [
+      {
+        q: "Can I use a tablespoon instead of a protein powder scoop?",
+        a: "Yes, if you know how many grams your tablespoon holds for that powder. Weigh a level spoonful once, then use that figure to measure servings."
+      },
+      {
+        q: "How many tablespoons in a scoop of protein powder?",
+        a: "There is no fixed number, because scoop capacity and powder density vary by brand. Check the label serving in grams."
+      },
+      {
+        q: "How do I measure 30g protein powder?",
+        a: "Weigh 30 g of powder on kitchen scales, or divide 30 by the grams in one level spoon."
+      },
+      {
+        q: "How many cups is a scoop of protein powder?",
+        a: "It varies by scoop and powder. Cup sizes also vary, so weighing gives a more reliable result than a cup."
+      },
+      {
+        q: "Can I measure protein powder with a regular kitchen spoon?",
+        a: "Yes, as a rough guide. Level the spoon and check its weight on scales once."
+      },
+      {
+        q: "How do I measure protein powder without any scales?",
+        a: "Use a level spoon and accept some variation. Without scales you cannot know exact grams, so keep the measure consistent."
+      },
+      {
+        q: "Do different whey powders need different measures?",
+        a: "Yes. Whey concentrate, isolate and blends can differ in density. Check each new tub with a level spoon."
+      },
+      {
+        q: "How do I calibrate a spoon with kitchen scales?",
+        a: "Zero the scales with the empty spoon on them. Fill and level the spoon, weigh it, and repeat for an average."
+      },
+      {
+        q: "Are protein powders food supplements?",
+        a: "In the UK, food supplements count as food, not medicines. Check the label for serving, protein and warnings."
       }
     ]
   },
@@ -558,6 +922,7 @@ const pages = [
       "Plain-English definitions of the protein, energy and UK nutrition terms used on this site.",
     nav: "glossary",
     kind: "glossary",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Glossary" }
@@ -675,8 +1040,10 @@ const ROOT_ASSETS = new Set([
   "llms.txt"
 ]);
 
+const DATA_ASSETS = new Set(["data/protein-by-weight-uk.csv"]);
+
 function siteFileExists(sitePath) {
-  if (ROOT_ASSETS.has(sitePath) || sitePath.startsWith("js/")) return true;
+  if (ROOT_ASSETS.has(sitePath) || DATA_ASSETS.has(sitePath) || sitePath.startsWith("js/") || sitePath.startsWith("img/")) return true;
   return pages.some((page) => page.file === sitePath);
 }
 
@@ -686,7 +1053,7 @@ function siteFileExists(sitePath) {
 // relative to the current page so the preview server serves them.
 function relativizeLinks(html, file) {
   const dir = posix.dirname(file);
-  return html.replace(/\b(href|src|action)="([^"]*)"/g, (match, attr, value) => {
+  const rebased = html.replace(/\b(href|src|action)="([^"]*)"/g, (match, attr, value) => {
     if (!value) return match;
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return match;
     const splitAt = value.search(/[?#]/);
@@ -711,6 +1078,19 @@ function relativizeLinks(html, file) {
     const relative = posix.relative(dir, sitePath) || sitePath;
     return `${attr}="${relative}${suffix}"`;
   });
+  return rebased.replace(/\bsrcset="([^"]*)"/g, (match, value) => {
+    const parts = value.split(",").map((part) => {
+      const trimmed = part.trim();
+      if (!trimmed) return trimmed;
+      const [url, ...descriptor] = trimmed.split(/\s+/);
+      if (!url || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(url)) return trimmed;
+      const sitePath = url.startsWith("/") ? url.slice(1) : url;
+      if (!siteFileExists(sitePath)) return trimmed;
+      const relative = posix.relative(dir, sitePath) || sitePath;
+      return [relative, ...descriptor].join(" ");
+    });
+    return `srcset="${parts.join(", ")}"`;
+  });
 }
 
 const navigationItems = [
@@ -721,13 +1101,7 @@ const navigationItems = [
 
 function logoMarkup(extraClass = "") {
   return `<a class="inline-flex min-h-11 items-center gap-2.5 ${extraClass}" href="index.html" aria-label="${BRAND} home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="/img/brand/logo-wordmark.svg" width="420" height="64" alt="${BRAND}">
             </a>`;
 }
 
@@ -876,11 +1250,13 @@ function breadcrumbMarkup(items) {
 
 function quickAnswerMarkup(page) {
   if (!page.quickAnswer) return "";
+  const modified = page.modified || MODIFIED;
+  const modifiedLabel = page.modified ? formatDateLabel(page.modified) : UPDATED_LABEL;
   return `<section class="pb-8" aria-labelledby="quick-answer-heading">
         <div class="quick-answer">
           <p class="quick-answer-label" id="quick-answer-heading">Quick answer</p>
           <p class="quick-answer-text">${escapeHtml(page.quickAnswer)}</p>
-          <p class="mt-3 text-xs text-muted">Last updated <time datetime="${MODIFIED}">${UPDATED_LABEL}</time>. Educational estimate, not medical advice.</p>
+          <p class="mt-3 text-xs text-muted">Last updated <time datetime="${modified}">${modifiedLabel}</time>. Educational estimate, not medical advice.</p>
         </div>
       </section>`;
 }
@@ -929,9 +1305,10 @@ function buildGraph(page) {
     url: `${SITE}/`,
     logo: {
       "@type": "ImageObject",
-      url: `${SITE}/icon-512.png`,
-      width: 512,
-      height: 512
+      url: `${SITE}/img/brand/logo.svg`,
+      width: 48,
+      height: 48,
+      encodingFormat: "image/svg+xml"
     },
     image: OG_IMAGE,
     email: EMAIL,
@@ -969,7 +1346,7 @@ function buildGraph(page) {
     isPartOf: { "@id": `${SITE}/#website` },
     inLanguage: "en-GB",
     datePublished: page.published || PUBLISHED,
-    dateModified: MODIFIED,
+    dateModified: page.modified || MODIFIED,
     author: { "@id": `${SITE}/#organization` },
     publisher: { "@id": `${SITE}/#organization` },
     primaryImageOfPage: { "@id": `${url}#primaryimage` },
@@ -999,16 +1376,26 @@ function buildGraph(page) {
     webpage.mainEntity = { "@id": `${url}#app` };
   }
 
+  const primaryImageUrl = page.hero ? `${SITE}${page.hero.src}` : OG_IMAGE;
   const image = {
     "@type": "ImageObject",
     "@id": `${url}#primaryimage`,
-    url: OG_IMAGE,
+    url: primaryImageUrl,
     width: 1200,
     height: 630,
-    caption: `${page.ogTitle} | ${BRAND}`
+    caption: page.hero ? page.hero.caption : `${page.ogTitle} | ${BRAND}`
   };
 
-  const graph = [organization, website, webpage, image, breadcrumbSchema(page)];
+  const diagramNodes = (page.diagrams || []).map((diagram) => ({
+    "@type": "ImageObject",
+    "@id": `${url}#diagram-${diagram.id}`,
+    url: `${SITE}${diagram.src}`,
+    width: diagram.width,
+    height: diagram.height,
+    caption: diagram.caption
+  }));
+
+  const graph = [organization, website, webpage, image, ...diagramNodes, breadcrumbSchema(page)];
 
   if (page.appKey && pageSchema[page.appKey]) {
     graph.push(...normaliseSchema(pageSchema[page.appKey]));
@@ -1042,7 +1429,7 @@ function buildGraph(page) {
   }
 
   if (page.kind === "guides") {
-    const posts = pages.filter((item) => item.kind === "article");
+    const posts = pages.filter((item) => item.kind === "article" && !item.noindex);
     graph.push({
       "@type": "CollectionPage",
       "@id": `${url}#collection`,
@@ -1075,9 +1462,14 @@ function buildGraph(page) {
       description: page.description,
       url,
       mainEntityOfPage: { "@id": `${url}#webpage` },
-      image: { "@id": `${url}#primaryimage` },
+      image: (page.diagrams || []).length
+        ? [
+            { "@id": `${url}#primaryimage` },
+            ...page.diagrams.map((diagram) => ({ "@id": `${url}#diagram-${diagram.id}` }))
+          ]
+        : { "@id": `${url}#primaryimage` },
       datePublished: page.published,
-      dateModified: MODIFIED,
+      dateModified: page.modified || MODIFIED,
       author: { "@id": `${SITE}/#organization` },
       publisher: { "@id": `${SITE}/#organization` },
       inLanguage: "en-GB",
@@ -1178,25 +1570,43 @@ const glossaryTerms = [
     id: "bmr",
     term: "Basal metabolic rate (BMR)",
     definition:
-      "The energy your body uses at rest for breathing, circulation, temperature control and cell repair. It is the largest part of most people's daily energy use."
+      "The energy your body uses while awake, resting and in a postabsorptive state, when food and physical activity have minimal influence. It comes from a standardised measure of metabolism and forms a major part of daily energy use."
   },
   {
     id: "tdee",
     term: "Total Daily Energy Expenditure (TDEE)",
     definition:
-      "An estimate of all the calories you burn in a day. It combines BMR, everyday movement, exercise and the energy used to digest food."
+      "The total amount of energy you use in a day, often called total energy expenditure (TEE). It combines basal metabolic rate, physical activity and the thermic effect of food. Estimates often write it as BMR × PAL."
   },
   {
     id: "neat",
     term: "Non-exercise activity thermogenesis (NEAT)",
     definition:
-      "The energy used for movement that is not planned exercise, such as walking, standing, fidgeting and household tasks."
+      "The additional energy your body uses for spontaneous, non-volitional movement during everyday activities, such as fidgeting, maintaining posture and muscle tone. It does not include planned or volitional exercise."
   },
   {
-    id: "tef",
+    id: "physical-activity-level",
+    term: "Physical activity level (PAL)",
+    definition:
+      "Physical activity level (PAL) expresses daily total energy expenditure as a multiple of basal metabolic rate. You calculate it as TEE divided by BMR, and you can estimate energy needs as PAL × BMR."
+  },
+  {
+    id: "thermic-effect-of-food",
     term: "Thermic effect of food (TEF)",
     definition:
-      "The energy used to digest, absorb and process food. It is a small part of daily energy use and varies with the mix of nutrients eaten."
+      "The energy your body uses to ingest, digest, absorb and metabolise food and nutrients. It varies with food composition, and it usually equates to about 10% of energy intake."
+  },
+  {
+    id: "kilocalorie",
+    term: "Kilocalorie (kcal)",
+    definition:
+      "A unit used to measure the energy value of food, usually called a calorie in everyday speech. One kilocalorie (1 kcal) equals 4.18 kilojoules (kJ). People often report energy expenditure and food energy in kcal."
+  },
+  {
+    id: "serving-size",
+    term: "Serving size",
+    definition:
+      "The amount of a food or drink that a label treats as one portion. UK labels give values per 100 g or 100 ml, and sometimes per portion. The manufacturer's idea of a portion may differ from yours."
   },
   {
     id: "calorie-deficit",
@@ -1315,14 +1725,19 @@ function renderPage(page) {
   }
 
   const canonical = pageUrl(page);
+  const ogImage = page.hero ? `${SITE}${page.hero.src}` : OG_IMAGE;
+  const ogImageType = page.hero ? "image/jpeg" : "image/png";
+  const ogImageAlt = page.hero ? page.hero.alt : page.ogTitle;
   const isArticle = page.kind === "article";
   const ogType = isArticle ? "article" : "website";
-  const robots = "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
+  const robots = page.noindex
+    ? "noindex,follow"
+    : "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1";
   const graph = buildGraph(page);
 
   const articleMeta = isArticle
     ? `  <meta property="article:published_time" content="${page.published}">
-  <meta property="article:modified_time" content="${MODIFIED}">
+  <meta property="article:modified_time" content="${page.modified || MODIFIED}">
   <meta property="article:author" content="${BRAND}">
   <meta property="article:section" content="${page.section}">
 ${page.tags
@@ -1352,16 +1767,16 @@ ${page.tags
   <meta property="og:title" content="${escapeHtml(page.ogTitle)}">
   <meta property="og:description" content="${escapeHtml(page.ogDescription)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${OG_IMAGE}">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:type" content="${ogImageType}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${escapeHtml(page.ogTitle)}">
+  <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeHtml(page.ogTitle)}">
   <meta name="twitter:description" content="${escapeHtml(page.ogDescription)}">
-  <meta name="twitter:image" content="${OG_IMAGE}">
+  <meta name="twitter:image" content="${ogImage}">
 ${articleMeta}  <link rel="stylesheet" href="output.css">
   <script type="application/ld+json">
 ${JSON.stringify(graph, null, 2)}
@@ -1379,6 +1794,7 @@ ${main}
   ${renderFooter()}
 
   ${page.kind === "calculator" ? '<script src="js/calculators.js" defer></script>' : ""}
+  ${page.script ? `<script src="js/${page.script}" defer></script>` : ""}
 </body>
 </html>
 `;
@@ -1394,24 +1810,6 @@ for (const legacy of [
 ]) {
   rmSync(resolve(legacy), { force: true });
 }
-function xmlEscape(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
-}
-
-function buildSitemap() {
-  const entries = pages
-    .map((page) => {
-      const loc = pageUrl(page);
-      const lastmod = page.updated || MODIFIED;
-      return `  <url>\n    <loc>${xmlEscape(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
-    })
-    .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
-}
-
 for (const page of pages) {
   if (page.kind === "article") {
     const fragment = readFileSync(
@@ -1428,10 +1826,44 @@ for (const page of pages) {
   written += 1;
 }
 
+// Hand the four new pages' front matter to scripts/build_schema.py, which
+// builds their JSON-LD from this plus the visible page content. The handoff
+// file is temporary and removed after the schema step.
+const schemaFrontMatter = pages
+  .filter((page) => page.schema === "part8")
+  .map((page) => ({
+    file: page.file,
+    slug: page.slug,
+    fragment: `src/pages/${page.file.replace(/\.html$/, "")}.main.html`,
+    title: page.title,
+    description: page.description,
+    published: page.published,
+    modified: page.modified,
+    section: page.section,
+    tags: page.tags,
+    keywords: page.keywords,
+    about: page.about,
+    mentions: page.mentions,
+    breadcrumb: page.breadcrumb,
+    hero: page.hero,
+    diagrams: page.diagrams,
+    appName: page.appName
+  }));
+writeFileSync(
+  resolve("dist/.schema-frontmatter.json"),
+  `${JSON.stringify({ pages: schemaFrontMatter }, null, 2)}\n`
+);
+
 for (const file of ["llms.txt", "robots.txt"]) {
   copyFileSync(resolve("src", file), resolve("dist", file));
 }
-writeFileSync(resolve("dist/sitemap.xml"), buildSitemap());
+// Static lookup data for the interactive protein-by-weight chart.
+mkdirSync(resolve("dist/data"), { recursive: true });
+copyFileSync(
+  resolve("src/data/protein-by-weight-uk.csv"),
+  resolve("dist/data/protein-by-weight-uk.csv")
+);
+// sitemap.xml is generated afterwards by scripts/build_sitemap.py.
 
 // Agentic Resource Discovery (ARD v0.91) manifest. Static JSON so agents can
 // discover the site's agentic resources without parsing the HTML. ARD only
@@ -1459,5 +1891,5 @@ const ardJson = `${JSON.stringify(ardManifest, null, 2)}\n`;
 writeFileSync(resolve(ardDir, "ard.json"), ardJson);
 writeFileSync(resolve(ardDir, "ai-catalog.json"), ardJson);
 console.log(
-  `Generated ${written} pages in dist/ with llms.txt, robots.txt, sitemap.xml and ARD manifest`
+  `Generated ${written} pages in dist/ with llms.txt, robots.txt and ARD manifest`
 );

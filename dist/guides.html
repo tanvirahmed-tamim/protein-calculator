@@ -42,9 +42,10 @@
       "url": "https://proteincalculator.uk/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://proteincalculator.uk/icon-512.png",
-        "width": 512,
-        "height": 512
+        "url": "https://proteincalculator.uk/img/brand/logo.svg",
+        "width": 48,
+        "height": 48,
+        "encodingFormat": "image/svg+xml"
       },
       "image": "https://proteincalculator.uk/og-image.png",
       "email": "hello@proteincalculator.uk",
@@ -186,6 +187,18 @@
         },
         {
           "@id": "https://proteincalculator.uk/guides/protein-per-meal#article"
+        },
+        {
+          "@id": "https://proteincalculator.uk/guides/protein-intake-chart-by-weight#article"
+        },
+        {
+          "@id": "https://proteincalculator.uk/energy/tdee-activity-levels-explained#article"
+        },
+        {
+          "@id": "https://proteincalculator.uk/energy/calories-in-protein-grams#article"
+        },
+        {
+          "@id": "https://proteincalculator.uk/protein-powder/measure-protein-powder-without-a-scoop#article"
         }
       ]
     },
@@ -193,7 +206,7 @@
       "@type": "ItemList",
       "@id": "https://proteincalculator.uk/guides#article-list",
       "name": "UK nutrition guides",
-      "numberOfItems": 3,
+      "numberOfItems": 7,
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -212,6 +225,30 @@
           "position": 3,
           "name": "How to Spread Protein Across the Day | UK Meal Ideas",
           "url": "https://proteincalculator.uk/guides/protein-per-meal"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Protein Intake Chart by Weight (kg and Stone) | UK",
+          "url": "https://proteincalculator.uk/guides/protein-intake-chart-by-weight"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "TDEE Activity Levels Explained, with UK Job Examples",
+          "url": "https://proteincalculator.uk/energy/tdee-activity-levels-explained"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "How Many Calories in 30 g of Protein? (Quick Answer)",
+          "url": "https://proteincalculator.uk/energy/calories-in-protein-grams"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "How to Measure Protein Powder Without a Scoop",
+          "url": "https://proteincalculator.uk/protein-powder/measure-protein-powder-without-a-scoop"
         }
       ]
     }
@@ -225,13 +262,7 @@
   <header class="site-header">
     <div class="container-page flex min-h-16 items-center justify-between gap-3">
       <a class="inline-flex min-h-11 items-center gap-2.5 " href="./" aria-label="proteincalculator.uk home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="img/brand/logo-wordmark.svg" width="420" height="64" alt="proteincalculator.uk">
             </a>
 
       <nav aria-label="Primary" class="hidden items-center gap-0.5 lg:flex">
@@ -456,13 +487,7 @@
       <div class="grid gap-8 md:grid-cols-12">
         <div class="md:col-span-4">
           <a class="inline-flex min-h-11 items-center gap-2.5 " href="./" aria-label="proteincalculator.uk home">
-              <svg class="h-9 w-9 shrink-0" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <rect width="48" height="48" rx="12" fill="#0f766e"></rect>
-                <path d="M16 36.5V11.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"></path>
-                <path d="M16 14h8.4a7.1 7.1 0 0 1 0 14.2H16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
-                <circle cx="36" cy="36.5" r="3.25" fill="#fbbf24"></circle>
-              </svg>
-              <span class="text-[15px] font-semibold tracking-tight sm:text-base">protein<span class="font-normal">calculator</span><span class="text-primary">.uk</span></span>
+              <img class="h-9 w-auto shrink-0" src="img/brand/logo-wordmark.svg" width="420" height="64" alt="proteincalculator.uk">
             </a>
           <p class="mt-3 max-w-sm text-sm leading-relaxed text-muted">Free UK nutrition calculators for protein, energy, body metrics and supplements. Written for healthy adults, with sources shown and no medical claims.</p>
           <p class="mt-3 text-xs leading-relaxed text-muted">No accounts. No cookies. No analytics. Calculations run in your browser.</p>
@@ -506,6 +531,7 @@
     </div>
   </footer>
 
+  
   
 </body>
 </html>

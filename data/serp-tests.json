@@ -1,0 +1,59 @@
+{
+  "updated": "2026-12-19",
+  "implemented": "A",
+  "notes": "Option A title and meta are live on the four new pages. Options B and C titles and B metas are held here for CTR testing after 4 weeks live. The brief supplies no meta C. Test one element at a time when Search Console CTR is under 2 per cent at a top-10 position.",
+  "pages": [
+    {
+      "slug": "/guides/protein-intake-chart-by-weight",
+      "file": "guides/protein-intake-chart-by-weight.html",
+      "titles": {
+        "A": "Protein Intake Chart by Weight (kg and Stone) | UK",
+        "B": "Protein Intake by Weight: UK Chart for 40–150 kg",
+        "C": "How Much Protein for Your Weight? Free UK Chart"
+      },
+      "metas": {
+        "A": "Find your daily protein by body weight in kg or stone. See the UK reference intake and higher ranges for training, from 40 to 150 kg.",
+        "B": "Protein by body weight, from 40 to 150 kg, in kg and stone. Check the UK reference intake and the higher ranges used for training."
+      }
+    },
+    {
+      "slug": "/energy/tdee-activity-levels-explained",
+      "file": "energy/tdee-activity-levels-explained.html",
+      "titles": {
+        "A": "TDEE Activity Levels Explained, with UK Job Examples",
+        "B": "Which TDEE Activity Level Am I? Simple UK Guide",
+        "C": "TDEE Activity Level: How to Choose (Light to Extra)"
+      },
+      "metas": {
+        "A": "Not sure which TDEE activity level to pick? See what sedentary, light, moderate and very active mean, with UK job examples.",
+        "B": "Desk job and gym three times a week? Learn how to choose your TDEE activity level, with UK examples and a simple four-step check."
+      }
+    },
+    {
+      "slug": "/energy/calories-in-protein-grams",
+      "file": "energy/calories-in-protein-grams.html",
+      "titles": {
+        "A": "How Many Calories in 30 g of Protein? (Quick Answer)",
+        "B": "Calories in Protein: 10 g, 20 g, 30 g and More",
+        "C": "30 g of Protein: Calories in Powder, Food and Pure Protein"
+      },
+      "metas": {
+        "A": "30 g of protein is 120 calories (4 kcal per gram). See tables for 10 to 100 g, protein powder, and why real foods have more.",
+        "B": "How many calories are in 30 g of protein? Protein gives 4 kcal per gram. Get the quick table, plus powder and food examples."
+      }
+    },
+    {
+      "slug": "/protein-powder/measure-protein-powder-without-a-scoop",
+      "file": "protein-powder/measure-protein-powder-without-a-scoop.html",
+      "titles": {
+        "A": "How to Measure Protein Powder Without a Scoop",
+        "B": "No Protein Scoop? 3 Easy Ways to Measure Powder",
+        "C": "Measure Protein Powder Without a Scoop (Grams and Spoons)"
+      },
+      "metas": {
+        "A": "No scoop? Weigh your protein powder on kitchen scales. See why a tablespoon is a poor guide and how to find your serving.",
+        "B": "Lost your scoop? Measure protein powder with kitchen scales or a calibrated spoon. Includes a quick grams-to-spoons calculator."
+      }
+    }
+  ]
+}
