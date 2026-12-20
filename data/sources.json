@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-19",
   "sources": [
     {
       "id": "dh-1991-drv",
@@ -18,12 +18,13 @@
       "title": "SACN Dietary Reference Values for Energy",
       "publisher": "Scientific Advisory Committee on Nutrition",
       "url": "https://www.gov.uk/government/publications/sacn-dietary-reference-values-for-energy",
-      "claim": "UK energy reference values for adults",
-      "value": "See report table 16",
-      "unit": "kcal/day",
-      "retrieved": "2026-12-11",
-      "verified": false,
-      "notes": "Landing page read: published 1 November 2011, 228-page PDF, adult values in table 16 on page 85. The PDF itself could not be read by the fetch tool."
+      "documentUrl": "https://assets.publishing.service.gov.uk/media/5a7edb37ed915d74e33f2d8f/SACN_Dietary_Reference_Values_for_Energy.pdf",
+      "claim": "UK energy reference values and definitions for BMR, PAL, TEE, NEAT and TEF",
+      "value": "Adult values in table 16; TEE = BMR x PAL; TEF usually assumed to be 10% of energy intake; 1 kcal = 4.18 kJ",
+      "unit": "kcal/day and definitions",
+      "retrieved": "2026-12-19",
+      "verified": true,
+      "notes": "Downloaded and read the 228-page PDF on 2026-12-19. Verified: BMR definition in paragraph 218 (standardised measure while awake and resting in a basal, postabsorptive state); PAL definition on page 29 and glossary page 177 (TEE/BMR; TEE = PAL x BMR); NEAT definition in paragraphs 224-226 and glossary page 177 (non-volitional activity such as fidgeting, muscle tone and posture maintenance); TEF in paragraphs 31 and 228 (ingestion, digestion, absorption and metabolism; usually assumed to be 10% of energy intake); kilocalorie glossary page 177 (1 kcal = 4.18 kJ); TEE glossary page 178. The report notes that its preferred term for spontaneous activity is SPA rather than NEAT."
     },
     {
       "id": "issn-2017",
@@ -144,6 +145,18 @@
       "retrieved": "2026-12-11",
       "verified": true,
       "notes": "Page read. Also records ACSM 1.2-2.0 g/kg/day, protein 4 kcal (17 kJ) per gram, and 20-25 g high-quality protein after exercise. Page last reviewed October 2023."
+    },
+    {
+      "id": "nhs-food-labels",
+      "title": "Food labels",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/how-to-read-food-labels/",
+      "claim": "UK nutrition labels show energy in kJ and kcal, per 100 g or 100 ml and sometimes per portion or serving",
+      "value": "Back-of-pack labels must include energy in kJ and kcal; nutrition information is per 100 g or 100 ml and sometimes per portion; front-of-pack labels give energy in a serving or portion; a manufacturer's portion may differ from yours",
+      "unit": "kJ and kcal",
+      "retrieved": "2026-12-19",
+      "verified": true,
+      "notes": "Page read on 2026-12-19. The page was last reviewed 30 June 2026. Used for the glossary term serving size."
     },
     {
       "id": "fsa-supplements",

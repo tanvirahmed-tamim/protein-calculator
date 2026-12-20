@@ -9,6 +9,26 @@ const MODIFIED = "2026-12-11";
 const UPDATED_LABEL = "11 December 2026";
 const OG_IMAGE = `${SITE}/og-image.png`;
 
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+];
+
+function formatDateLabel(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${day} ${MONTH_NAMES[month - 1]} ${year}`;
+}
+
 const calculators = [
   {
     slug: "",
@@ -98,6 +118,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "index",
+    modified: "2026-12-19",
     breadcrumb: [{ name: "Home" }],
     about: ["Daily protein intake", "Reference Nutrient Intake", "Protein requirements"],
     mentions: ["Muscle protein synthesis", "Body weight", "Physical activity"],
@@ -124,6 +145,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "goal-protein-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -154,6 +176,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "food-protein-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -184,6 +207,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "calorie-protein-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -214,6 +238,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "tdee-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -274,6 +299,7 @@ const pages = [
     nav: "calculators",
     kind: "calculator",
     appKey: "protein-scoop-calculator",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Calculators", file: "calculators.html" },
@@ -409,6 +435,7 @@ const pages = [
     keywords:
       "protein UK diet, how much protein, protein RNI, protein foods UK, plant protein",
     published: "2026-11-18",
+    modified: "2026-12-19",
     section: "Protein",
     tags: ["Protein", "UK diet", "Healthy eating"],
     quickAnswer:
@@ -489,6 +516,7 @@ const pages = [
     keywords:
       "protein per meal, protein timing, high protein breakfast UK, protein meal ideas",
     published: "2026-11-27",
+    modified: "2026-12-19",
     section: "Meal planning",
     tags: ["Protein", "Meals", "Muscle"],
     quickAnswer:
@@ -831,6 +859,7 @@ const pages = [
       "Plain-English definitions of the protein, energy and UK nutrition terms used on this site.",
     nav: "glossary",
     kind: "glossary",
+    modified: "2026-12-19",
     breadcrumb: [
       { name: "Home", file: "index.html" },
       { name: "Glossary" }
@@ -1151,11 +1180,13 @@ function breadcrumbMarkup(items) {
 
 function quickAnswerMarkup(page) {
   if (!page.quickAnswer) return "";
+  const modified = page.modified || MODIFIED;
+  const modifiedLabel = page.modified ? formatDateLabel(page.modified) : UPDATED_LABEL;
   return `<section class="pb-8" aria-labelledby="quick-answer-heading">
         <div class="quick-answer">
           <p class="quick-answer-label" id="quick-answer-heading">Quick answer</p>
           <p class="quick-answer-text">${escapeHtml(page.quickAnswer)}</p>
-          <p class="mt-3 text-xs text-muted">Last updated <time datetime="${MODIFIED}">${UPDATED_LABEL}</time>. Educational estimate, not medical advice.</p>
+          <p class="mt-3 text-xs text-muted">Last updated <time datetime="${modified}">${modifiedLabel}</time>. Educational estimate, not medical advice.</p>
         </div>
       </section>`;
 }
@@ -1453,25 +1484,43 @@ const glossaryTerms = [
     id: "bmr",
     term: "Basal metabolic rate (BMR)",
     definition:
-      "The energy your body uses at rest for breathing, circulation, temperature control and cell repair. It is the largest part of most people's daily energy use."
+      "The energy your body uses while awake, resting and in a postabsorptive state, when food and physical activity have minimal influence. It comes from a standardised measure of metabolism and forms a major part of daily energy use."
   },
   {
     id: "tdee",
     term: "Total Daily Energy Expenditure (TDEE)",
     definition:
-      "An estimate of all the calories you burn in a day. It combines BMR, everyday movement, exercise and the energy used to digest food."
+      "The total amount of energy you use in a day, often called total energy expenditure (TEE). It combines basal metabolic rate, physical activity and the thermic effect of food. Estimates often write it as BMR × PAL."
   },
   {
     id: "neat",
     term: "Non-exercise activity thermogenesis (NEAT)",
     definition:
-      "The energy used for movement that is not planned exercise, such as walking, standing, fidgeting and household tasks."
+      "The additional energy your body uses for spontaneous, non-volitional movement during everyday activities, such as fidgeting, maintaining posture and muscle tone. It does not include planned or volitional exercise."
   },
   {
-    id: "tef",
+    id: "physical-activity-level",
+    term: "Physical activity level (PAL)",
+    definition:
+      "Physical activity level (PAL) expresses daily total energy expenditure as a multiple of basal metabolic rate. You calculate it as TEE divided by BMR, and you can estimate energy needs as PAL × BMR."
+  },
+  {
+    id: "thermic-effect-of-food",
     term: "Thermic effect of food (TEF)",
     definition:
-      "The energy used to digest, absorb and process food. It is a small part of daily energy use and varies with the mix of nutrients eaten."
+      "The energy your body uses to ingest, digest, absorb and metabolise food and nutrients. It varies with food composition, and it usually equates to about 10% of energy intake."
+  },
+  {
+    id: "kilocalorie",
+    term: "Kilocalorie (kcal)",
+    definition:
+      "A unit used to measure the energy value of food, usually called a calorie in everyday speech. One kilocalorie (1 kcal) equals 4.18 kilojoules (kJ). People often report energy expenditure and food energy in kcal."
+  },
+  {
+    id: "serving-size",
+    term: "Serving size",
+    definition:
+      "The amount of a food or drink that a label treats as one portion. UK labels give values per 100 g or 100 ml, and sometimes per portion. The manufacturer's idea of a portion may differ from yours."
   },
   {
     id: "calorie-deficit",

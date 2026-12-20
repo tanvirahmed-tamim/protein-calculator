@@ -16,7 +16,8 @@ drafts and stay `noindex` until the owner sends `LAUNCH <slug>` for each page.
 | ID | URL | Result | Verified |
 | --- | --- | --- | --- |
 | dh-1991-drv | assets.publishing.service.gov.uk PDF | Fetch tool cannot read PDFs. RNI corroborated by BNF. | no |
-| sacn-2011-energy | gov.uk landing page | Landing page read. Energy figures are inside the PDF. | no |
+| sacn-2011-energy | gov.uk landing page + linked PDF | 228-page PDF downloaded and read. BMR, PAL, TEE, NEAT and TEF definitions, TEF ~10% of intake and 1 kcal = 4.18 kJ confirmed. | yes |
+| nhs-food-labels | nhs.uk food labels | Page read (last reviewed 30 June 2026). Energy in kJ and kcal per 100 g/ml and sometimes per portion; manufacturer portions may differ. | yes |
 | issn-2017 | pubmed.ncbi.nlm.nih.gov/28642676 | Abstract read. Correct PMID is 28642676, not 28698222. | yes |
 | morton-2018 | pubmed.ncbi.nlm.nih.gov/28698222 | Abstract read. 1.62 g/kg plateau confirmed. | yes |
 | mifflin-1990 | pubmed.ncbi.nlm.nih.gov/2305711 | Abstract read. Equation confirmed. | yes |
@@ -582,6 +583,85 @@ H2s were already in place.
   `data/serp-tests.json`.
 - Change one element at a time (title, then meta) and allow at least 4 weeks
   before the next change.
+
+## New pages pass: Part 6
+
+Existing-page edits for cannibalisation control and inbound links, plus the
+glossary terms and source checks. All four new pages stay `noindex,follow`
+drafts. No existing calculator hooks or multipliers were removed.
+
+### Touched sections
+
+| Page | Change |
+| --- | --- |
+| `/` | Kept the 5-row weight-band range table; added a sentence after the disclaimer linking `full protein chart by body weight` to `/guides/protein-intake-chart-by-weight`. |
+| `/goal-protein-calculator` | Added a sentence after the goal comparison table linking `protein chart for every weight (kg and stone)` to the chart page. |
+| `/guides/uk-protein-recommendations` | Added a 5-row RNI-by-weight table (60, 70, 80, 90, 100 kg with stones/pounds and 45, 53, 60, 68, 75 g) and a link to the chart page. |
+| `/tdee-calculator` | Kept the activity multiplier table and one-line definitions; added `See activity levels explained with UK job examples` linking to `/energy/tdee-activity-levels-explained`. |
+| `/calorie-protein-calculator` | Renamed the H2 to `Energy per gram: protein, carbs, fat and alcohol`; kept the energy-factor table; added a sentence linking `calories in 30 g of protein` to `/energy/calories-in-protein-grams`. |
+| `/protein-scoop-calculator` | Kept the product comparison and cost sections; added a two-sentence paragraph with a link to `/protein-powder/measure-protein-powder-without-a-scoop`. |
+| `/food-protein-calculator` | Added one contextual link to the powder measuring page after the reference table. |
+| `/guides/protein-per-meal` | Added one contextual link to the calories-in-protein page after the daily-total paragraph. |
+| `/glossary` | Updated BMR, TDEE, NEAT and TEF; added PAL, kilocalorie and serving size. Each of the seven entries has one source link; `#tef` is replaced by `#thermic-effect-of-food`; the required IDs are present and the `DefinedTerm` JSON-LD is synced. NHS food labels added to the source list. |
+
+Updated dates on the nine touched pages are now `2026-12-19` (19 December 2026).
+Untouched pages remain `2026-12-11` (11 December 2026). `data/pages.json` is
+unchanged: `lastSubstantiveEdit` is still null on every row, so the sitemap
+still has 0 `lastmod` values.
+
+### Brief discrepancies adapted
+
+- `/` had no separate "weight-band section"; the 5-row range table in "UK
+  protein reference ranges" is kept and the sentence was added after it.
+- `/goal-protein-calculator` had no "Protein goal by body weight" section; the
+  link was added after the table in "How the three goals compare".
+- `/guides/uk-protein-recommendations` had no RNI-by-weight table to shorten;
+  a 5-row table was added in the RNI section with the chart link.
+- `/tdee-calculator` used the heading "Activity multipliers", not "Which
+  activity level should you choose?". The table, multipliers and one-line
+  definitions were already present and kept unchanged; the link sentence was
+  added after the table.
+- `/calorie-protein-calculator` had the H2 "How the macro maths works"; it was
+  renamed to the exact required wording. The table was kept.
+- `/protein-scoop-calculator` had no "How do you measure protein powder without
+  a scoop?" section; a two-sentence paragraph with the measure link was added
+  after the product comparison table. The scoops-per-tub table and
+  calories-per-scoop formula were kept.
+
+### Source verification
+
+- `sacn-2011-energy`: the 228-page PDF was downloaded and read on 19 December
+  2026. BMR (paragraph 218), PAL (page 29 and glossary page 177), TEE = PAL x
+  BMR, NEAT (paragraphs 224-226 and glossary page 177), TEF (paragraphs 31 and
+  228; usually about 10% of intake) and 1 kcal = 4.18 kJ (glossary page 177)
+  were checked. Recorded in `data/sources.json` with `verified: true`.
+- `nhs-food-labels`: NHS Food labels page read on 19 December 2026 (last
+  reviewed 30 June 2026). Energy in kJ and kcal, per 100 g or 100 ml and
+  sometimes per portion, and the difference between manufacturer and personal
+  portions were checked. Added to `data/sources.json` with `verified: true`.
+- `data/keyword-map.csv` and `data/topical-map.csv`: recorded the four new
+  slugs as owners of their Part 4 keywords and marked the old weight, energy,
+  measuring and per-meal sections on edited pages as link-only. Both CSVs still
+  parse with 7 and 11 columns.
+
+### Validation
+
+- `npm.cmd run build`: 21 pages built, 5 scripts copied, sitemap written with
+  17 URLs, 0 lastmod, 4 noindex drafts and 4 missing trust pages skipped.
+- `python scripts/validate.py --root dist --save reports/validator-part6.txt`:
+  **21 pages, 20 fail(s), 88 warning(s)**. This matches the Part 5 baseline.
+  `glossary.html` is PASS (0 fail, 0 warn). Touched existing pages keep their
+  baseline fails and warnings. New pages: chart 2 warns, TDEE 2, calories 2,
+  powder 3 (the 7 literal keyword warns and 2 expected powder placeholders).
+- `python scripts/readability.py --root dist --all --save reports/readability-part6.txt --report-only`:
+  21 pages checked, 8 pass, 13 fail, 4 missing; strict 4 (0 fail), baseline 17
+  (13 with threshold notes). Glossary is PASS (964 words, Flesch 65.2).
+- `python scripts/tfidf_check.py --root dist --all --save reports/tfidf-part6.txt --report-only`:
+  21 pages checked (4 strict: 0 fail, 0 warn; 17 baseline: 12 with threshold
+  notes), 4 missing.
+- `python scripts/build_sitemap.py --dry-run`: 17 URLs, 0 lastmod, 4 noindex
+  and 4 missing trust pages skipped.
+- `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
 
 ## Open decisions and blockers
 
