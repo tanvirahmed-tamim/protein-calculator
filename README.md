@@ -202,6 +202,14 @@ The production site is a Cloudflare Pages project called `protein-calculator`, c
 
 Pushes to `main` build and deploy automatically. Only `main` is production: pushing to a feature branch or opening a pull request does not change the live site until the pull request is merged into `main`.
 
+Automatic Git deployments depend on the Cloudflare GitHub integration. On 20 December 2026 the repository had no GitHub webhook and a merge to `main` did not start a Pages build, so production was updated with a direct upload:
+
+```sh
+npm run deploy
+```
+
+That runs `npm run build` and then `npx wrangler pages deploy dist --project-name protein-calculator --branch main --commit-dirty=true`. Reconnect the Git integration in the Pages dashboard to restore push-to-deploy. Until then, use `npm run deploy` after merging to `main`.
+
 Do not leave the build command or output directory blank. With blank settings Pages uploads the repository root, which has no `index.html`, so every deployment returns 404 even though the build succeeds.
 
 To deploy the current local build without a Git push:

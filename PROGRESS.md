@@ -1057,6 +1057,21 @@ Before merging, the build was made portable for the Pages build image:
 PR #1 was then merged into `main` so Cloudflare Pages could build and deploy
 the 21-page site, including the four indexable new pages and the 21-URL sitemap.
 
+The merge did not start a Pages build because the repository has no GitHub
+webhook for the Cloudflare integration. Production was updated with a direct
+upload from the merged build:
+
+```sh
+npx wrangler pages deploy dist --project-name protein-calculator --branch main --commit-dirty=true
+```
+
+Result: deployment `0c0dd400` on branch `main`, source `ecf1a3f`. Live check:
+**21 MATCH, 0 STALE, 4 MISSING** (the four trust pages still have no local
+file). The live sitemap now has 21 URLs, and all four new URLs return their own
+title, canonical and `index,follow` robots tag. `npm run deploy` now wraps the
+build and direct upload. Reconnect the Git integration in the Pages dashboard to
+restore automatic push-to-deploy.
+
 ## Open decisions and blockers
 
 - Q-01 author and reviewer names: waived by the owner for the four new pages on

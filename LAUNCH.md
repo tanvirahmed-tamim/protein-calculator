@@ -93,3 +93,12 @@ not change the live site. The build was made portable first (`scripts/py.mjs`,
 `scripts/build_images.py`), then PR #1 was merged into `main` to trigger the
 Pages build. `npm run build` now succeeds on hosts without Pillow by keeping
 the committed images in `dist/img/`.
+
+The merge did not trigger a Pages build because the repository has no GitHub
+webhook for the Cloudflare integration. Production was updated with
+`npx wrangler pages deploy dist --project-name protein-calculator --branch main
+--commit-dirty=true` (deployment `0c0dd400`, source `ecf1a3f`). Live check after
+deploy: **21 MATCH, 0 STALE, 4 MISSING** (trust pages). The live sitemap has 21
+URLs and the four new URLs serve their own canonicals and `index,follow` robots
+tags. Use `npm run deploy` for future releases until the Git integration is
+reconnected in the Pages dashboard.
