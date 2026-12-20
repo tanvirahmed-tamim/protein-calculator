@@ -841,6 +841,64 @@ content. All four pages stay `noindex,follow` drafts.
   and 4 missing trust pages skipped.
 - `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
 
+## New pages pass: Part 9
+
+Launch control and final checks. All four pages and their edits stay
+`noindex,follow`; the sitemap has 17 existing URLs and no new URLs.
+
+### Launch control
+
+- `LAUNCH.md`: rows for all four pages with blockers, trust-page dependencies
+  and the exact command `python3 scripts/launch.py <slug>`, plus the pre-launch
+  gates and post-launch owner steps.
+- `scripts/launch.py` (standard library only): checks the slug and phase,
+  trust pages locally and live, placeholder markers (`[V]`, `NEEDS`,
+  `TODO_OWNER`), named `Person` author and `reviewedBy` shown on the page,
+  verified sources, and validator 0 FAIL for the page (WARNs are listed; add
+  `--strict-warnings` to block on them). On success it flips only that page's
+  `noindex` to `false` in `scripts/build-pages.mjs`, sets `status: "live"` in
+  `data/pages.json`, rebuilds pages/schema/sitemap and verifies the robots tag
+  and sitemap URL. `--dry-run` checks gates without writing.
+- Dry-run on the current tree blocks as expected: the four trust pages are
+  missing locally and Article `author`/`reviewedBy` are absent until Q-01; the
+  two keyword warnings are reported.
+
+### Validation
+
+- `python scripts/validate.py --root dist --save reports/validator-part9.txt`:
+  **21 pages, 20 fail(s), 88 warning(s)** (same pre-existing baseline; no FAIL
+  on the four new pages). New-page warnings (9 total):
+  - `/guides/protein-intake-chart-by-weight`: primary keyword missing from
+    title (`protein intake by weight`); missing from meta description.
+  - `/energy/tdee-activity-levels-explained`: primary keyword missing from
+    title (`tdee calculator activity level explained`); missing from meta
+    description.
+  - `/energy/calories-in-protein-grams`: primary keyword missing from title
+    (`how many calories is 30g of protein`); missing from meta description.
+  - `/protein-powder/measure-protein-powder-without-a-scoop`: placeholder
+    `NEEDS MEASUREMENT` on a draft page; placeholder `NEEDS PHOTO` on a draft
+    page; primary keyword missing from meta description (`how to measure
+    protein powder without a scoop`).
+  - The other 79 warnings are pre-existing baseline warnings on existing pages
+    and `data/pages.json`; every WARN is listed in `reports/validator-part9.txt`.
+- `python scripts/readability.py --root dist --all --save reports/readability-part9.txt --report-only`:
+  21 pages checked, 8 pass, 13 fail, 4 missing; strict 4 (0 fail, 0 warn),
+  baseline 17 (13 with threshold notes). New pages: chart 1,113 words/Flesch
+  101.2; TDEE 1,168/71.6; calories 1,021/85.3; measure 1,043/82.9.
+- `python scripts/tfidf_check.py --root dist --all --save reports/tfidf-part9.txt --report-only`:
+  21 pages checked (4 strict: 0 fail, 0 warn; 17 baseline: 12 with threshold
+  notes), 4 missing. New pages pass strict with 100% keyword coverage;
+  primary density 0.24%, 0.13%, 0.31%, 0.15%; max sibling similarity 0.22,
+  0.26, 0.16, 0.14; similarity to `/` and `/goal-protein-calculator` is at
+  most 0.22 (limit 0.55).
+- `python scripts/check_live.py --timeout 15 --save reports/check-live-part9.txt`:
+  pre-merge baseline 17 MATCH, 4 STALE (the four new URLs currently return the
+  home page with canonical `/` and index robots), 4 MISSING (trust pages have
+  no local file yet). Rerun after merge and deploy as the brief requires.
+- `python scripts/build_sitemap.py --dry-run`: 17 URLs, 0 lastmod, 4 noindex
+  and 4 missing trust pages skipped.
+- `python scripts/tests/test_validate.py`: 5 of 5 fixtures pass.
+
 ## Open decisions and blockers
 
 - Q-01 author and reviewer names: open, blocks visible bylines.
