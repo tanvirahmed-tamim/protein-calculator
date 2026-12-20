@@ -85,3 +85,11 @@ python scripts/check_live.py
 2. Run `check_live.py` to confirm the live robots tags changed to indexable and
    the canonical URLs match.
 3. Review CTR after 4 weeks (Part 5).
+
+## Deployment fix
+
+Cloudflare Pages builds production from `main`, so the feature branch push did
+not change the live site. The build was made portable first (`scripts/py.mjs`,
+`scripts/build_images.py`), then PR #1 was merged into `main` to trigger the
+Pages build. `npm run build` now succeeds on hosts without Pillow by keeping
+the committed images in `dist/img/`.

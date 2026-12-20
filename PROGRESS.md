@@ -1036,6 +1036,27 @@ omitted.
 - Merge/deploy is needed before the live host serves the new indexable pages;
   run `check_live.py` after deploy.
 
+### Deployment fix (20 December 2026)
+
+The new URLs still served the home page on production because the work was only
+on `new-pages-1`; Cloudflare Pages builds production from `main`, so pushing a
+feature branch did not deploy anything.
+
+Before merging, the build was made portable for the Pages build image:
+
+- `scripts/py.mjs` launches Python via `python`, `python3` or `py` (or
+  `PYTHON`), so `npm run build` works on Windows and Linux build hosts.
+- `scripts/build_images.py` regenerates the SVG diagrams with the standard
+  library and only regenerates the raster hero/OG images when Pillow is
+  installed; otherwise it keeps the committed images in `dist/img/`.
+- `package.json` build scripts now call `scripts/py.mjs` and
+  `scripts/build_images.py`.
+- `README.md` updated for 21 pages, the five build steps, the new scripts and
+  the production-branch deployment rule.
+
+PR #1 was then merged into `main` so Cloudflare Pages could build and deploy
+the 21-page site, including the four indexable new pages and the 21-URL sitemap.
+
 ## Open decisions and blockers
 
 - Q-01 author and reviewer names: waived by the owner for the four new pages on

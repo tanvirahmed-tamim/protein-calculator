@@ -20,19 +20,25 @@ The site is generated. `src/pages/*.main.html` holds the page fragments and `scr
 | Protein guide | `dist/guides/uk-protein-recommendations.html` | UK RNI, active-adult ranges, portions and a sample day |
 | Protein per meal | `dist/guides/protein-per-meal.html` | Per-meal targets with UK breakfast, lunch and dinner ideas |
 | BMI limits | `dist/guides/bmi-limitations.html` | What BMI measures, UK thresholds and what it cannot show |
+| Protein intake chart | `dist/guides/protein-intake-chart-by-weight.html` | Daily protein targets by weight from 40 to 150 kg across five g/kg ranges, with a 1 kg lookup table |
+| TDEE activity levels | `dist/energy/tdee-activity-levels-explained.html` | What the five TDEE activity multipliers mean, with UK job examples |
+| Protein calories | `dist/energy/calories-in-protein-grams.html` | Calories and kilojoules for common protein gram amounts at 4 kcal per gram |
+| Powder without a scoop | `dist/protein-powder/measure-protein-powder-without-a-scoop.html` | Weigh-and-calibrate method for measuring protein powder without a branded scoop |
 | About | `dist/about.html` | Editorial approach, sources, funding and corrections |
 | Contact | `dist/contact.html` | Email contact for corrections, sources and accessibility |
 | Glossary | `dist/glossary.html` | Plain-English definitions of the nutrition terms used on the site |
 | Disclaimer | `dist/disclaimer.html` | Medical and educational disclaimer |
 | Privacy | `dist/privacy.html` | Privacy notice |
 
-Every page is `index,follow`. `sitemap.xml` lists all 17 clean URLs.
+Every page is `index,follow`. `sitemap.xml` lists all 21 built pages. Four planned trust pages (`/authors`, `/methodology`, `/sources`, `/editorial-policy`) are still missing locally and are skipped by the sitemap.
 
 ## Requirements
 
 - Node.js 20 or newer
 - npm
-- Python 3.11 or newer with `beautifulsoup4` and `lxml` for the validator
+- Python 3.11 or newer
+- `beautifulsoup4` and `lxml` for the validator
+- Pillow only to regenerate the raster hero/OG images; generated images are committed under `dist/img/`
 
 ## Install
 
@@ -40,6 +46,8 @@ Every page is `index,follow`. `sitemap.xml` lists all 17 clean URLs.
 npm install
 python -m pip install beautifulsoup4 lxml
 ```
+
+Pillow is optional for a normal build. Install it with `python -m pip install Pillow` when changing the hero backgrounds or `scripts/make_og.py`.
 
 PowerShell on Windows may block `npm.ps1`. If so, use `npm.cmd install` instead.
 
@@ -65,12 +73,15 @@ The preview is at `http://localhost:4173`. Page-to-page links are clean relative
 npm run build
 ```
 
-This runs four steps in order:
+This runs five steps in order:
 
 1. `build:icons` renders favicons, PNG icons, the Apple touch icon and `og-image.png` from `src/mark.svg` using the dev-only `sharp` dependency.
-2. `build:pages` assembles all pages from `src/pages/**/*.main.html` using the shared shell in `scripts/build-pages.mjs`. It adds metadata, JSON-LD, the header, the native calculators disclosure, the footer, breadcrumbs and quick-answer blocks, rebases internal links and assets for the current page depth, generates `dist/sitemap.xml` from the page list, and copies `llms.txt` and `robots.txt` to `dist/`.
-3. `build:js` syntax-checks `src/js/calculators.js` and copies it to `dist/js/`. Only calculator pages load it.
-4. `build:css` compiles and minifies `src/input.css` to `dist/output.css`. It runs last so Tailwind sees every class in the generated HTML.
+2. `build:images` regenerates the four in-article SVG diagrams and, when Pillow is installed, the four hero/OG raster images from `src/img/src/*-bg.png`. If Pillow is unavailable (for example on a Pages build image), the committed images in `dist/img/` are kept so the build still succeeds without network installs.
+3. `build:pages` assembles all pages from `src/pages/**/*.main.html` using the shared shell in `scripts/build-pages.mjs`. It adds metadata, JSON-LD, the header, the native calculators disclosure, the footer, breadcrumbs and quick-answer blocks, rebases internal links and assets for the current page depth, then runs `scripts/build_schema.py` to generate per-page JSON-LD and `scripts/build_sitemap.py` to write `dist/sitemap.xml` from the built pages and `data/pages.json`. It also copies `llms.txt` and `robots.txt` to `dist/`.
+4. `build:js` syntax-checks `src/js/calculators.js` and copies the calculator scripts to `dist/js/`. Only calculator pages load JavaScript.
+5. `build:css` compiles and minifies `src/input.css` to `dist/output.css`. It runs last so Tailwind sees every class in the generated HTML.
+
+The Python steps are launched through `scripts/py.mjs`, which uses `python`, `python3` or `py` (or the `PYTHON` environment variable) so the same commands work on Windows and Linux build hosts.
 
 ## Check
 
@@ -125,6 +136,7 @@ data/
   pages.json             Page inventory, keyword ownership and launch batches
   sources.json           Verified source rows and corrected URLs
   entities.json          Wikidata and Wikipedia entity map
+  pending-links.json     Planned internal links waiting for target pages
 src/
   input.css              Tailwind entry point, theme tokens and components
   js/calculators.js      All calculator logic (IIFE, no modules)
@@ -134,12 +146,24 @@ src/
   robots.txt             Crawler rules copied to dist/
 scripts/
   build-pages.mjs        Assemble pages, metadata, schema and shared shell
+  build_schema.py        Generate per-page JSON-LD from fragments and visible content
+  build_sitemap.py       Build dist/sitemap.xml from indexable built pages
+  build_images.py        Generate diagrams and (with Pillow) hero/OG images
+  make_og.py             Composite 1200x630 hero/OG images with Pillow
+  make_diagrams.py       Draw in-article SVG diagrams from page data
+  make_backgrounds.py    Draw flat-vector hero backgrounds with Pillow
   copy-js.mjs            Syntax-check and copy the calculator JavaScript
   generate-icons.mjs     Render icons and the Open Graph image with sharp
   serve.mjs              Optional local HTTP preview server
+  py.mjs                 Cross-platform Python launcher for npm scripts
   validate.py            Authoritative validator for dist/
+  readability.py         Readability and sentence checks
+  tfidf_check.py         Keyword density and sibling similarity checks
+  check_live.py          Compare live URLs with the local build
+  launch.py              Launch gate checks for future pages
+  apply_pending_links.py Dry-run/apply planned internal links
   tests/test_validate.py Validator fixture harness
-dist/                    Deployable output (HTML, CSS, JS, icons, sitemap, llms.txt)
+dist/                    Deployable output (HTML, CSS, JS, images, sitemap, llms.txt)
 ```
 
 ## Deployment
@@ -163,7 +187,7 @@ location / {
 
 That makes `/bmi-calculator` serve `bmi-calculator.html` and keeps the self-referencing canonical valid. Optionally add a 301 from each `.html` path to its clean form so the address bar matches the canonical.
 
-`sitemap.xml` is generated from the page list on every build and lists all 17 pages. All pages are indexable, so the validator requires the sitemap to match real page files and fails if a listed page is noindex.
+`sitemap.xml` is generated from the built pages and `data/pages.json` on every build and lists all 21 built pages with `lastmod` only where `lastSubstantiveEdit` is set. All built pages are indexable, so the validator requires the sitemap to match real page files and fails if a listed page is noindex. The four missing trust pages are skipped until they are built.
 
 ### Cloudflare Pages
 
@@ -176,7 +200,7 @@ The production site is a Cloudflare Pages project called `protein-calculator`, c
 | Build output directory | `dist` |
 | Root directory | `/` |
 
-Pushes to `main` build and deploy automatically. `pass-1-2-fixes` can stay as a working branch, but only `main` is production.
+Pushes to `main` build and deploy automatically. Only `main` is production: pushing to a feature branch or opening a pull request does not change the live site until the pull request is merged into `main`.
 
 Do not leave the build command or output directory blank. With blank settings Pages uploads the repository root, which has no `index.html`, so every deployment returns 404 even though the build succeeds.
 
