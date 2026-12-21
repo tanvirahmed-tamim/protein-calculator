@@ -1,5 +1,5 @@
 Validator report for D:\Projects\Protein-Calculator\dist
-Date: 2026-12-20
+Date: 2026-12-22
 
 FILE                                                       STATUS  FAIL WARN
 ------------------------------------------------------------------------------
@@ -132,7 +132,7 @@ guides/uk-protein-recommendations.html
   WARN  primary keyword missing from any h2: uk protein recommendations
 
 guides.html
-  WARN  5 of 27 sentences are over 25 words (19%)
+  WARN  8 of 33 sentences are over 25 words (24%)
   WARN  primary keyword missing from h1: uk protein and nutrition guides
   WARN  primary keyword missing from meta description: uk protein and nutrition guides
   WARN  primary keyword missing from first 100 words: uk protein and nutrition guides

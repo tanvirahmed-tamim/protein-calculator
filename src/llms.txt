@@ -20,6 +20,10 @@ This site is an educational reference, not a medical service. The calculators us
 - [Protein in the UK diet](https://proteincalculator.uk/guides/uk-protein-recommendations): What the 0.75 g/kg RNI means, who may need more, realistic UK portions, plant-based planning and a sample day.
 - [How to spread protein across the day](https://proteincalculator.uk/guides/protein-per-meal): Per-meal protein targets and UK breakfast, lunch, dinner and snack ideas.
 - [What BMI can and cannot tell you](https://proteincalculator.uk/guides/bmi-limitations): How BMI is calculated, the UK categories, lower ethnic thresholds and the limits of a single number.
+- [Protein intake chart by weight](https://proteincalculator.uk/guides/protein-intake-chart-by-weight): Daily protein targets by body weight from 40 to 150 kg across five ranges, with a 1 kg table in kilograms and stone.
+- [TDEE activity levels explained](https://proteincalculator.uk/energy/tdee-activity-levels-explained): What the five TDEE activity multipliers mean and how to choose the right one, with UK job examples.
+- [Calories in protein grams](https://proteincalculator.uk/energy/calories-in-protein-grams): Protein provides 4 kcal per gram. Calories and kilojoules for common gram amounts, including 30 g.
+- [How to measure protein powder without a scoop](https://proteincalculator.uk/protein-powder/measure-protein-powder-without-a-scoop): Weigh and calibrate your own spoon when the branded scoop is missing, using the serving size on the label.
 
 ## Reference
 
@@ -52,5 +56,5 @@ This site is an educational reference, not a medical service. The calculators us
 
 - Language: British English, en-GB.
 - Audience: healthy adults aged 18 and over in the United Kingdom.
-- Last site update: 11 December 2026.
+- Last site update: 20 December 2026.
 - Sitemap: https://proteincalculator.uk/sitemap.xml

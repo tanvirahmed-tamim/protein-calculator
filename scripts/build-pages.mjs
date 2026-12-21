@@ -576,7 +576,7 @@ const pages = [
     keywords:
       "protein intake by weight, protein intake chart by weight, recommended protein intake by weight, g of protein per kg, UK protein chart",
     published: "2026-12-19",
-    modified: "2026-12-19",
+    modified: "2026-12-20",
     section: "Protein",
     tags: ["Protein", "UK diet", "Body weight"],
     quickAnswer:
@@ -660,7 +660,7 @@ const pages = [
     keywords:
       "tdee calculator activity level explained, tdee activity level multiplier, what activity level am i, tdee moderate activity",
     published: "2026-12-19",
-    modified: "2026-12-19",
+    modified: "2026-12-20",
     section: "Energy",
     tags: ["Energy", "Calories", "Activity"],
     quickAnswer:
@@ -744,7 +744,7 @@ const pages = [
     keywords:
       "how many calories is 30g of protein, calories in protein, 4 kcal per gram, protein powder calories",
     published: "2026-12-19",
-    modified: "2026-12-19",
+    modified: "2026-12-20",
     section: "Energy",
     tags: ["Energy", "Protein", "Calories"],
     quickAnswer:
@@ -828,7 +828,7 @@ const pages = [
     keywords:
       "how to measure protein powder without a scoop, protein powder tablespoon, protein powder grams, protein serving size",
     published: "2026-12-19",
-    modified: "2026-12-19",
+    modified: "2026-12-20",
     section: "Supplements",
     tags: ["Supplements", "Protein", "Measurement"],
     quickAnswer:

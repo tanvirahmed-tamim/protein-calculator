@@ -77,7 +77,7 @@ the published output.
 - The Node checker was retired in Part 4 once the Python validator had more
   coverage. `npm run check` now runs `scripts/validate.py`.
 - The sitemap is generated from the full page list on every build and lists all
-  17 pages. Every page is `index,follow`, so the validator fails if a sitemap
+  21 pages. Every page is `index,follow`, so the validator fails if a sitemap
   entry points at a noindex page.
 - The owner asked for clean links on hover. Internal page links and assets are
   therefore rebased to relative paths, with `.html` stripped from page links.
